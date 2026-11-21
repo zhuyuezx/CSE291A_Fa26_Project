@@ -45,19 +45,23 @@ def completion_body(prompt, limit):
 
 def measure(url, body, on_first_token=None):
     start = time.perf_counter()
-    record = {"ok": False, "ttft_s": None}
+    record = {"ok": False, "ttft_s": None, "sse_line_bytes": 0}
     try:
         with requests.post(url.rstrip("/") + "/completion", json=body,
                            stream=True, timeout=(5, 180)) as response:
             record["endpoint"] = response.headers.get("X-Endpoint")
-            for metric, header in (
-                ("queue_s", "X-Queue-Seconds"),
-                ("estimated_completion_s", "X-Estimated-Completion-Seconds"),
+            record["client_request_body_bytes"] = len(response.request.body)
+            for metric, header, convert in (
+                ("queue_s", "X-Queue-Seconds", float),
+                ("estimated_completion_s", "X-Estimated-Completion-Seconds", float),
+                ("router_decision_s", "X-Router-Decision-Seconds", float),
+                ("upstream_request_body_bytes", "X-Upstream-Request-Bytes", int),
             ):
                 if header in response.headers:
-                    record[metric] = float(response.headers[header])
+                    record[metric] = convert(response.headers[header])
             response.raise_for_status()
             for line in response.iter_lines(chunk_size=1):
+                record["sse_line_bytes"] += len(line)
                 if not line.startswith(b"data:"):
                     continue
                 event = json.loads(line[5:])
@@ -144,13 +148,22 @@ def grid(args):
         sys.exit(1)
 
 
-def load(args):
+def make_trace(args):
     times = arrivals(args.n, args.rate, args.pattern, args.cv, random.Random(args.seed))
     workload_rng = random.Random(args.seed)
     trace = []
     for index, arrival in enumerate(times):
-        workload = WORKLOADS[index] if index < len(WORKLOADS) else workload_rng.choice(WORKLOADS)
+        if args.mix is not None:
+            workload = workload_rng.choices(WORKLOADS, weights=args.mix)[0]
+        else:
+            workload = WORKLOADS[index] if index < len(WORKLOADS) else workload_rng.choice(WORKLOADS)
         trace.append((index, arrival, workload, make_request(workload, index + 1)))
+    return trace
+
+
+def load(args, trace=None):
+    if trace is None:
+        trace = make_trace(args)
 
     def send(entry):
         index, arrival, workload, body = entry
@@ -158,7 +171,9 @@ def load(args):
         sent = time.perf_counter() - start
         result = measure(args.url, dict(body, workload=workload))
         return dict(result, request_id=index, workload=workload, arrival_s=arrival,
-                    sent_s=sent, max_output_tokens=body["n_predict"])
+                    sent_s=sent, max_output_tokens=body["n_predict"],
+                    release_lag_s=max(0.0, sent - arrival),
+                    turnaround_s=max(0.0, sent - arrival) + result["e2e_s"])
 
     start = time.perf_counter()
     with ThreadPoolExecutor(max_workers=args.n) as pool:
@@ -167,17 +182,40 @@ def load(args):
     elapsed = (max(row["sent_s"] + row["e2e_s"] for row in records)
                - min(row["sent_s"] for row in records))
     summary = {"offered_rps": args.rate, "pattern": args.pattern, "seed": args.seed,
+               "mix": args.mix, "deadline_s": args.deadline,
                "successes": len(ok), "failures": len(records) - len(ok),
+               "deadline_fraction": sum(r["turnaround_s"] <= args.deadline for r in ok) / len(records),
                "throughput_rps": len(ok) / elapsed if elapsed > 0 else None}
-    for key in ("ttft_s", "e2e_s"):
-        values = sorted(row[key] for row in ok)
+    for key in ("ttft_s", "e2e_s", "turnaround_s", "router_decision_s", "release_lag_s"):
+        source = records if key in ("router_decision_s", "release_lag_s") else ok
+        values = sorted(row[key] for row in source if key in row)
         summary["p95_" + key] = values[math.ceil(.95 * len(values)) - 1] if values else None
+    for key in ("client_request_body_bytes", "upstream_request_body_bytes", "sse_line_bytes"):
+        values = [row[key] for row in records if key in row]
+        summary[key] = sum(values) if values else None
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps({"summary": summary, "requests": records}, indent=2),
                         encoding="utf-8")
     print(json.dumps(summary), flush=True)
-    if len(ok) != len(records):
-        sys.exit(1)
+    return summary
+
+
+def replay_options(parser):
+    parser.add_argument("--n", type=int, default=12)
+    parser.add_argument("--rate", type=float, default=2)
+    parser.add_argument("--cv", type=float, default=3)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--deadline", type=float, default=10.0)
+    parser.add_argument("--mix", nargs=3, type=float, metavar=("SHORT", "PREFILL", "DECODE"))
+
+
+def validate_replay_options(parser, args):
+    if args.n < 1 or not all(math.isfinite(x) and x > 0
+                             for x in (args.rate, args.cv, args.deadline)):
+        parser.error("n, rate, cv and deadline must be finite and positive")
+    if args.mix is not None and (not all(math.isfinite(x) and x >= 0 for x in args.mix)
+                                 or not 0 < sum(args.mix) < math.inf):
+        parser.error("mix weights must be finite, nonnegative and have a positive finite total")
 
 
 def main():
@@ -193,20 +231,15 @@ def main():
         command.add_argument("--reps", type=int, default=3)
     replay = commands.add_parser("load")
     replay.add_argument("--url", default="http://127.0.0.1:8090")
-    replay.add_argument("--n", type=int, default=12)
-    replay.add_argument("--rate", type=float, default=2)
     replay.add_argument("--pattern", choices=("poisson", "bursty"), default="bursty")
-    replay.add_argument("--cv", type=float, default=3)
-    replay.add_argument("--seed", type=int, default=0)
+    replay_options(replay)
     for command in (profiler, measure_grid, replay):
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "load":
-        if args.n < 1 or not math.isfinite(args.rate) or args.rate <= 0:
-            parser.error("n and rate must be positive")
-        if not math.isfinite(args.cv) or args.cv <= 0:
-            parser.error("cv must be positive")
-        load(args)
+        validate_replay_options(parser, args)
+        if load(args)["failures"]:
+            sys.exit(1)
     else:
         endpoints = [entry.partition("=") for entry in args.endpoint]
         if args.reps < 1 or any(not name or not sep or not url for name, sep, url in endpoints):

@@ -64,12 +64,16 @@ class Router:
 
 
 class Handler(BaseHTTPRequestHandler):
-    def route_headers(self, status, content_type, endpoint, queued, estimate):
+    def route_headers(self, status, content_type, endpoint, queued, estimate,
+                      decision_s, upstream_bytes=None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("X-Endpoint", endpoint)
         self.send_header("X-Queue-Seconds", str(queued))
         self.send_header("X-Estimated-Completion-Seconds", str(estimate))
+        self.send_header("X-Router-Decision-Seconds", str(decision_s))
+        if upstream_bytes is not None:
+            self.send_header("X-Upstream-Request-Bytes", str(upstream_bytes))
         self.end_headers()
 
     def do_POST(self):
@@ -86,7 +90,9 @@ class Handler(BaseHTTPRequestHandler):
             workload = body.pop("workload")
             if body.get("stream") is not True:
                 raise ValueError("stream must be true")
+            decision_start = time.perf_counter()
             endpoint, job, estimate = router.reserve(workload)
+            decision_s = time.perf_counter() - decision_start
         except (AttributeError, KeyError, TypeError, ValueError) as exc:
             self.send_error(400, str(exc))
             return
@@ -97,14 +103,15 @@ class Handler(BaseHTTPRequestHandler):
             url = router.endpoints[endpoint]["url"].rstrip("/") + "/completion"
             with requests.post(url, json=body, stream=True, timeout=(5, 120)) as upstream:
                 upstream.raise_for_status()
-                self.route_headers(200, "text/event-stream", endpoint, queued, estimate)
+                self.route_headers(200, "text/event-stream", endpoint, queued, estimate,
+                                   decision_s, len(upstream.request.body))
                 sent_headers = True
                 for line in upstream.iter_lines(chunk_size=None):
                     self.wfile.write(line + b"\n")
                     self.wfile.flush()
         except requests.RequestException:
             if not sent_headers:
-                self.route_headers(502, "text/plain", endpoint, queued, estimate)
+                self.route_headers(502, "text/plain", endpoint, queued, estimate, decision_s)
         except (BrokenPipeError, ConnectionResetError):
             pass
         finally:

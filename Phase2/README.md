@@ -83,6 +83,22 @@ python Phase2/crossover.py --profile results/profile.json --background arm --wor
 
 Select the background worker after inspecting the idle profile. The harness waits for the background request's first token, then releases the matched foreground requests at scheduled offsets. The logs include start skew, the observed winner, the realized token lengths, and the background completion time. The remaining-time proxy uses a completion observed afterward and serves as a retrospective diagnostic. Compare the workloads both at idle and in the achieved range of backlog. A result near a tie needs repeated pairs.
 
+## Paired live baseline replays
+
+Start with a profile that contains repeated successful measurements of each workload on each endpoint. Run one comparison on the router host:
+
+```bash
+python Phase2/live_pilot.py --profile results/profile.json \
+  --out-dir results/dev-live --patterns poisson bursty --rate MEASURED_RPS \
+  --n 16 --reps 2 --seed 13 --deadline DEADLINE_SECONDS --mix 4 3 3
+```
+
+Choose `MEASURED_RPS` after measuring capacity. Select the deadline before comparing policies, then keep it fixed across the pair. The driver starts a fresh router for every replay and runs the same schedule and request bodies for each policy in randomized order. The policies are ECT with one profiling observation per cell, ECT with all observations per cell, round-robin, least-outstanding, and each fixed endpoint. The calibration comparison deliberately varies the amount of information. It tests whether there is a gap for a future equal-budget method to close.
+
+Run another comparison with a new output directory and seed and a held-out mixture such as `--mix 2 5 3`. The three weights are short, prefill-heavy, and decode-heavy. For a brief smoke test, pass `--policies ect-sparse ect-dense`. Each `summary.json` gives the run order, calibration device-seconds, tail latencies, throughput, deadline attainment, failures, and the names of per-request trace files. If both ECT variants run, the driver verifies paired request identities and reports their differences. Requests that fail remain in the results. If a router cannot drain its queues, the driver preserves the trace and stops the suite to avoid overlapping the next run.
+
+Deadline attainment is measured from scheduled arrival and counts every failed or late request against the denominator. The traces include local release lag and the time spent making the route decision, including the queue-state lock. The byte counters cover HTTP request bodies and SSE line payloads through the terminal event. The transfer probe measures separate application-layer round trips.
+
 ## Offline calibration checks
 
 Use the same captured arrival trace and independent queue trajectories for each replay. The simulator uses a held-out measured service sample for every request. Its one-step oracle can see the realized times in its own queue and serves as a diagnostic reference. The checked-in inputs contain the 18 single-request measurements and the 12-request bursty schedule from the Windows pilot. These commands can reproduce the replay without running llama.cpp or provisioning AWS.
