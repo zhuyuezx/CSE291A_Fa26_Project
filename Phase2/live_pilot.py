@@ -40,8 +40,9 @@ def calibration(profile):
 
 
 def replay(args, trace, profile, policy):
+    audit = [] if args.audit_routing else None
     with ThreadingHTTPServer(("127.0.0.1", 0), ReplayHandler) as server:
-        server.router = Router(profile, policy)
+        server.router = Router(profile, policy, audit)
         thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05})
         thread.start()
         try:
@@ -52,10 +53,39 @@ def replay(args, trace, profile, policy):
                 summary["router_drained"] = router.changed.wait_for(
                     lambda: all(not queue for queue in router.queues.values()), timeout=5
                 )
-            return summary
+                return summary, list(audit) if audit is not None else None
         finally:
             server.shutdown()
             thread.join()
+
+
+def state_scores(state, profile):
+    scores = {}
+    for name, queue in state["queues"].items():
+        service = profile[name]["service_s"]
+        queued = [service[workload] for workload in queue["workloads"]]
+        remaining = sum(queued)
+        if queue["elapsed_s"] is not None:
+            remaining -= min(queued[0], queue["elapsed_s"])
+        scores[name] = remaining + service[state["workload"]]
+    return scores
+
+
+def write_audit(path, states, sparse, dense, policy, actual_table):
+    disagreements = 0
+    for state in states:
+        left, right = state_scores(state, sparse), state_scores(state, dense)
+        active = left if actual_table == "sparse" else right
+        if active != state["scores_s"]:
+            raise RuntimeError("queue snapshot does not reproduce recorded dispatch scores")
+        if policy == "ect" and state["endpoint"] != min(active, key=active.get):
+            raise RuntimeError("queue snapshot does not reproduce the recorded ECT decision")
+        state["sparse_scores_s"], state["dense_scores_s"] = left, right
+        state["sparse_endpoint"] = min(left, key=left.get)
+        state["dense_endpoint"] = min(right, key=right.get)
+        disagreements += state["sparse_endpoint"] != state["dense_endpoint"]
+    path.write_text(json.dumps(states, indent=2) + "\n", encoding="utf-8")
+    return disagreements
 
 
 def paired_comparison(out_dir, first, second):
@@ -82,6 +112,14 @@ def paired_comparison(out_dir, first, second):
     for metric in ("p95_e2e_s", "p95_turnaround_s"):
         a, b = first[metric], second[metric]
         comparison["first_minus_second_" + metric] = a - b if a is not None and b is not None else None
+    if "routing_audit_file" in first and "routing_audit_file" in second:
+        orders = []
+        for row in (first, second):
+            states = json.loads((out_dir / row["routing_audit_file"]).read_text(encoding="utf-8"))
+            orders.append([state["request_id"] for state in states])
+        expected = {str(row["request_id"]) for row in left}
+        complete = all(len(order) == len(expected) and set(order) == expected for order in orders)
+        comparison["identical_reservation_order"] = orders[0] == orders[1] if complete else None
     return comparison
 
 
@@ -113,7 +151,13 @@ def run(args, profile, policies):
                     policy = "ect"
                 else:
                     policy = label.removeprefix("fixed:")
-                summary = replay(replay_args, trace, table, policy)
+                summary, states = replay(replay_args, trace, table, policy)
+                if states is not None:
+                    path = replay_args.out.with_suffix(".routing.json")
+                    differences = write_audit(path, states, sparse, dense, policy,
+                                              "sparse" if label == "ect-sparse" else "dense")
+                    summary.update(routing_audit_file=path.name, observed_decisions=len(states),
+                                   profile_disagreements_at_observed_states=differences)
                 row = dict(summary, repeat=repeat, policy=label, trace_file=replay_args.out.name)
                 manifest["runs"].append(row)
                 out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -141,6 +185,8 @@ def main():
     parser.add_argument("--reps", type=int, default=1)
     parser.add_argument("--policies", nargs="+",
                         help="defaults to both ECT variants, round robin, least outstanding and each fixed endpoint")
+    parser.add_argument("--audit-routing", action="store_true",
+                        help="save reservation order and evaluate both ECT profiles on each observed queue state")
     replay_options(parser)
     args = parser.parse_args()
     validate_replay_options(parser, args)

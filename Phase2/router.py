@@ -15,18 +15,20 @@ import requests
 @dataclass(eq=False)
 class Job:
     service_s: float
+    workload: str
     started: float | None = None
 
 
 class Router:
-    def __init__(self, endpoints, policy):
+    def __init__(self, endpoints, policy, audit=None):
         self.endpoints = endpoints
         self.policy = policy
         self.queues = {name: deque() for name in endpoints}
         self.changed = Condition()
         self.turn = 0
+        self.audit = audit
 
-    def reserve(self, workload):
+    def reserve(self, workload, request_id=None):
         with self.changed:
             now = time.monotonic()
             service = {name: endpoint["service_s"][workload]
@@ -47,7 +49,18 @@ class Router:
                 self.turn += 1
             else:
                 name = self.policy
-            job = Job(service[name])
+            if self.audit is not None:
+                self.audit.append({
+                    "request_id": request_id, "workload": workload, "endpoint": name,
+                    "scores_s": scores,
+                    "queues": {
+                        key: {"workloads": [job.workload for job in queue],
+                              "elapsed_s": (now - queue[0].started
+                                            if queue and queue[0].started is not None else None)}
+                        for key, queue in self.queues.items()
+                    },
+                })
+            job = Job(service[name], workload)
             self.queues[name].append(job)
             return name, job, scores[name]
 
@@ -91,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
             if body.get("stream") is not True:
                 raise ValueError("stream must be true")
             decision_start = time.perf_counter()
-            endpoint, job, estimate = router.reserve(workload)
+            endpoint, job, estimate = router.reserve(workload, self.headers.get("X-Pilot-Request-Id"))
             decision_s = time.perf_counter() - decision_start
         except (AttributeError, KeyError, TypeError, ValueError) as exc:
             self.send_error(400, str(exc))

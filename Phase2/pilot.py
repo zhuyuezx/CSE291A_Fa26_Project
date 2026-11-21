@@ -44,11 +44,12 @@ def completion_body(prompt, limit):
     }
 
 
-def measure(url, body, on_first_token=None):
+def measure(url, body, on_first_token=None, request_id=None):
     start = time.perf_counter()
     record = {"ok": False, "ttft_s": None, "sse_line_bytes": 0}
+    headers = {"X-Pilot-Request-Id": str(request_id)} if request_id is not None else None
     try:
-        with requests.post(url.rstrip("/") + "/completion", json=body,
+        with requests.post(url.rstrip("/") + "/completion", json=body, headers=headers,
                            stream=True, timeout=(5, 180)) as response:
             record["endpoint"] = response.headers.get("X-Endpoint")
             record["client_request_body_bytes"] = len(response.request.body)
@@ -177,7 +178,8 @@ def load(args, trace=None):
         index, arrival, workload, body = entry
         time.sleep(max(0, start + arrival - time.perf_counter()))
         sent = time.perf_counter() - start
-        result = measure(args.url, dict(body, workload=workload))
+        request_id = index if getattr(args, "audit_routing", False) else None
+        result = measure(args.url, dict(body, workload=workload), request_id=request_id)
         return dict(result, request_id=index, workload=workload, arrival_s=arrival,
                     sent_s=sent, max_output_tokens=body["n_predict"],
                     release_lag_s=max(0.0, sent - arrival),

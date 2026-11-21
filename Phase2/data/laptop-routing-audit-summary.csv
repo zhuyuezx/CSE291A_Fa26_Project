@@ -1,0 +1,5 @@
+policy,router_reservation_order,observed_decisions,profile_disagreements_at_observed_states
+ect-dense,0 4 5 2 3 1,6,0
+round-robin,0 4 2 1 5 3,6,0
+ect-dense-control,0 5 2 4 3 1,6,0
+ect-sparse,0 4 3 5 1 2,6,0

@@ -126,6 +126,8 @@ Each `summary.json` gives the run order, calibration device-seconds, tail latenc
 
 Deadline attainment is measured from scheduled arrival and counts every failed or late request against the denominator. The traces include local release lag and the time spent making the route decision, including the queue-state lock. The byte counters cover HTTP request bodies and SSE line payloads through the terminal event. The transfer probe measures separate application-layer round trips.
 
+Use `--audit-routing` for diagnostic runs. Each replay saves the actual reservation order, queued workload classes, and elapsed service of each active head at the time of the decision. The driver recomputes the actual scores from that state, checks them against the live router, and evaluates both profiles on that same state. `profile_disagreements_at_observed_states` counts choices sensitive to the calibration table. The paired summary reports whether the same requests were reserved in the same order. These are diagnostic comparisons under estimated service. Use unaudited runs for router-overhead measurements because capturing the queue adds work inside the decision lock.
+
 ## Offline calibration checks
 
 Use the same captured arrival trace and independent queue trajectories for each replay. The simulator uses a held-out measured service sample for every request. Its one-step oracle can see the realized times in its own queue and serves as a diagnostic reference. The checked-in inputs contain the 18 single-request measurements and the 12-request bursty schedule from the Windows pilot. These commands can reproduce the replay without running llama.cpp or provisioning AWS.
