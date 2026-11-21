@@ -5,6 +5,7 @@ Option 3. We route text and image requests for [Qwen3.5](https://huggingface.co/
 - **Phase 1 report:** [`Phase1/report/phase1_report.pdf`](Phase1/report/phase1_report.pdf)
 - **Phase 1 results:** [`Phase1/results/findings.md`](Phase1/results/findings.md) (key findings), [`Phase1/results/results.md`](Phase1/results/results.md) (all tables and figures)
 - **Related work and benchmarks:** [`reference/README.md`](reference/README.md)
+- **Phase 2 device-routing pilot:** [`Phase2/README.md`](Phase2/README.md)
 
 ## Team
 

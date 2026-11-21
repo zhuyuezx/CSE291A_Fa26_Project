@@ -1,0 +1,131 @@
+"""Single-slot request routing for a fixed-model llama.cpp fleet."""
+
+import argparse
+from collections import deque
+from dataclasses import dataclass
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+from threading import Condition
+import time
+
+import requests
+
+
+@dataclass(eq=False)
+class Job:
+    service_s: float
+    started: float | None = None
+
+
+class Router:
+    def __init__(self, endpoints, policy):
+        self.endpoints = endpoints
+        self.policy = policy
+        self.queues = {name: deque() for name in endpoints}
+        self.changed = Condition()
+        self.turn = 0
+
+    def reserve(self, workload):
+        with self.changed:
+            now = time.monotonic()
+            service = {name: endpoint["service_s"][workload]
+                       for name, endpoint in self.endpoints.items()}
+            scores = {}
+            for name, queue in self.queues.items():
+                queued = sum(job.service_s for job in queue)
+                if queue and queue[0].started is not None:
+                    queued -= min(queue[0].service_s, now - queue[0].started)
+                scores[name] = queued + service[name]
+            if self.policy == "ect":
+                name = min(scores, key=scores.get)
+            elif self.policy == "least-outstanding":
+                name = min(self.queues, key=lambda n: len(self.queues[n]))
+            elif self.policy == "round-robin":
+                names = tuple(self.endpoints)
+                name = names[self.turn % len(names)]
+                self.turn += 1
+            else:
+                name = self.policy
+            job = Job(service[name])
+            self.queues[name].append(job)
+            return name, job, scores[name]
+
+    def start(self, name, job):
+        with self.changed:
+            self.changed.wait_for(lambda: self.queues[name][0] is job)
+            job.started = time.monotonic()
+            return job.started
+
+    def finish(self, name):
+        with self.changed:
+            self.queues[name].popleft()
+            self.changed.notify_all()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def route_headers(self, status, content_type, endpoint, queued, estimate):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("X-Endpoint", endpoint)
+        self.send_header("X-Queue-Seconds", str(queued))
+        self.send_header("X-Estimated-Completion-Seconds", str(estimate))
+        self.end_headers()
+
+    def do_POST(self):
+        if self.path != "/completion":
+            self.send_error(404)
+            return
+        router = self.server.router
+        arrived = time.monotonic()
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 65536:
+                raise ValueError("expected a JSON body of at most 64 KiB")
+            body = json.loads(self.rfile.read(size))
+            workload = body.pop("workload")
+            if body.get("stream") is not True:
+                raise ValueError("stream must be true")
+            endpoint, job, estimate = router.reserve(workload)
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            self.send_error(400, str(exc))
+            return
+
+        queued = router.start(endpoint, job) - arrived
+        sent_headers = False
+        try:
+            url = router.endpoints[endpoint]["url"].rstrip("/") + "/completion"
+            with requests.post(url, json=body, stream=True, timeout=(5, 120)) as upstream:
+                upstream.raise_for_status()
+                self.route_headers(200, "text/event-stream", endpoint, queued, estimate)
+                sent_headers = True
+                for line in upstream.iter_lines(chunk_size=None):
+                    self.wfile.write(line + b"\n")
+                    self.wfile.flush()
+        except requests.RequestException:
+            if not sent_headers:
+                self.route_headers(502, "text/plain", endpoint, queued, estimate)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            router.finish(endpoint)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", required=True, type=Path)
+    parser.add_argument("--policy", default="ect")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", default=8090, type=int)
+    args = parser.parse_args()
+    endpoints = json.loads(args.profile.read_text(encoding="utf-8"))
+    if not endpoints or args.policy not in {*endpoints, "ect", "least-outstanding", "round-robin"}:
+        parser.error("expected a nonempty profile and a named endpoint or supported policy")
+    with ThreadingHTTPServer((args.host, args.port), Handler) as server:
+        server.router = Router(endpoints, args.policy)
+        print(f"{args.policy} router listening at {args.host}:{args.port}", flush=True)
+        server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
