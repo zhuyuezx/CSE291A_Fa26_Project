@@ -36,6 +36,22 @@ Repeat with `--pattern poisson` and a separate output file. Restart the router w
 
 ## First AWS session
 
+The Ubuntu 24.04 permission preflight passed in `us-west-2a`. [CloudShell result](data/aws-pilot-preflight.txt)
+
+Upload the current `pilot-kit.tar.gz` to the standard CloudShell environment. To launch the paid pilot, run:
+
+```bash
+cd ~
+tar -xzf pilot-kit.tar.gz Phase2/aws_pilot.sh
+bash Phase2/aws_pilot.sh "$PWD/pilot-kit.tar.gz"
+```
+
+The launcher needs a default subnet in `us-west-2a` and permission to create and remove its EC2 key pair and security groups. It checks the final launch options with dry runs before starting the three instances. The CloudShell IPv4 address can reach the router over SSH. The router reaches workers and their inference and telemetry ports over private addresses. The pilot downloads a pinned model and runtime, measures matched hardware behavior, then runs the audited sparse, dense, and dense-repeat comparisons. It collects logs and JSON traces into `results.tar.gz` in the run directory printed by the launcher.
+
+The launcher terminates instances tagged for its own run after collection. Each instance has a second shutdown path scheduled by cloud-init for 90 minutes after boot. Check the termination log and the pilot's tagged resources if cleanup reports an error. Once the launcher finishes, use CloudShell **Actions → Download file** with the exact archive path it prints. A 60–90 minute session is estimated at about $0.38–$0.57. [EC2 launch options](https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html) · [CloudShell file transfer](https://docs.aws.amazon.com/cloudshell/latest/userguide/getting-started.html#download-file)
+
+### Manual setup and measurements
+
 Use the two CPU endpoints (`c7g.xlarge` and `c7i.xlarge`) and the router host (`c7g.medium`) in one availability zone. Install the same Linux release and llama.cpp revision on both endpoints, verify that the model checksum matches, and use the same context, slot count, and CPU thread settings. Use private endpoint IPs in the profile and run the router and replay client on the router host. Set the endpoints' inference port to accept connections from the router host's security group.
 
 Profile the endpoints separately before routing. Compare the best idle endpoint with the other endpoint under contention using the same trace for all policies. Use the Windows smoke test to verify the measurement pipeline. Use the EC2 results to compare hardware, and repeat the AWS runs before making claims about tail latency. Export the profiles and raw replay JSON before stopping the instances.
