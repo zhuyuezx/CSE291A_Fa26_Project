@@ -46,6 +46,26 @@ In AWS CloudShell, run [the read-only preflight](aws_preflight.sh) with `bash aw
 
 The preflight defaults to Canonical Ubuntu 24.04 Server. Inspection of the pinned Linux release archives found a glibc 2.38 marker in the Arm bundle. Amazon Linux 2023 ships glibc 2.34. To use Amazon Linux 2023, pass `al2023` as the fourth preflight argument and build the same llama.cpp source revision on both endpoints. For either image, check `llama-server --version` and the model checksum before profiling. [Canonical AMI parameters](https://documentation.ubuntu.com/aws/aws-how-to/instances/build-cloudformation-templates/) · [AL2023 toolchain](https://docs.aws.amazon.com/linux/al2023/ug/glibc-gcc-and-binutils.html)
 
+On each Ubuntu worker, use [the endpoint launcher](start_endpoint.sh) to fetch the pinned archive for its architecture, verify the archive and model hashes, and serve the model in one CPU-only slot. The release archives need the host's OpenMP and OpenSSL libraries. With outbound internet access and the Phase 2 files copied to the instance, run the following in a worker shell. Replace `WORKER_PRIVATE_IP` with that worker's private IP. Use the same flags on both instances.
+
+```bash
+sudo apt-get update
+sudo apt-get install -y curl libgomp1 libssl3t64 python3-venv
+python3 -m venv .measure
+.measure/bin/python -m pip install requests psutil
+mkdir -p results
+bash Phase2/start_endpoint.sh WORKER_PRIVATE_IP 8081 4 >results/llama.log 2>&1 &
+worker_pid=$!
+.measure/bin/python Phase2/probe.py serve --host WORKER_PRIVATE_IP --port 8082 --pid "$worker_pid"
+```
+
+Allow probe port `8082` from the router security group for the measurement window. From the router host, use the `transfer` and `memory` modes to sample payload overhead and worker RSS. A transfer measurement includes client setup, HTTP round-trip time, body reception, and a fixed-size acknowledgment. RSS is sampled from the inference process. Run the memory sampler once with the model loaded and idle and again while replaying requests.
+
+```bash
+python Phase2/probe.py transfer --url http://WORKER_PRIVATE_IP:8082 --out results/arm-transfer.json
+python Phase2/probe.py memory --url http://WORKER_PRIVATE_IP:8082 --reps 20 --interval 0.5 --out results/arm-memory.json
+```
+
 From the router host, capture a matched warm matrix in addition to the three-class router profile:
 
 ```bash
@@ -54,7 +74,14 @@ python Phase2/pilot.py grid --endpoint arm=http://ARM_PRIVATE_IP:8081 \
   --output-grid 24 128 --reps 3 --seed 13 --out results/arm-x86-grid.json
 ```
 
-The grid repeats the same randomized order at each endpoint and records the actual token counts. Set the context limit high enough for the longest prompt plus its output budget. The health HTTP round trips are a small-payload baseline. Measure transfer of accumulated contexts and the inference process's peak/resident memory separately. The grid is a measurement artifact. Use the three-class `profile` command to create a router configuration.
+The grid repeats the same randomized order at each endpoint and records the actual token counts. Set the context limit high enough for the longest prompt plus its output budget. Use the three-class `profile` command to create a router configuration, then run synchronized idle and loaded pairs against the two workers directly:
+
+```bash
+python Phase2/pilot.py profile --endpoint arm=http://ARM_PRIVATE_IP:8081 --endpoint x86=http://X86_PRIVATE_IP:8081 --out results/profile.json
+python Phase2/crossover.py --profile results/profile.json --background arm --workload short decode --fractions 0 0.7 --reps 2 --out results/crossover.json
+```
+
+Select the background worker after inspecting the idle profile. The harness waits for the background request's first token, then releases the matched foreground requests at scheduled offsets. The logs include start skew, the observed winner, the realized token lengths, and the background completion time. The remaining-time proxy uses a completion observed afterward and serves as a retrospective diagnostic. Compare the workloads both at idle and in the achieved range of backlog. A result near a tie needs repeated pairs.
 
 ## Offline calibration checks
 

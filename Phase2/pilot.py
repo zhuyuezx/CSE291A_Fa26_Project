@@ -43,7 +43,7 @@ def completion_body(prompt, limit):
     }
 
 
-def measure(url, body):
+def measure(url, body, on_first_token=None):
     start = time.perf_counter()
     record = {"ok": False, "ttft_s": None}
     try:
@@ -63,6 +63,8 @@ def measure(url, body):
                 event = json.loads(line[5:])
                 if event.get("content") and record["ttft_s"] is None:
                     record["ttft_s"] = time.perf_counter() - start
+                    if on_first_token is not None:
+                        on_first_token()
                 if event.get("stop") is True:
                     timings = event["timings"]
                     record.update(

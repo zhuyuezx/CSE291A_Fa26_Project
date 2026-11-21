@@ -1,1 +1,2 @@
 Phase2/aws_preflight.sh text eol=lf
+Phase2/start_endpoint.sh text eol=lf
