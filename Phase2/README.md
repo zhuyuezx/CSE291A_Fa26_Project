@@ -2,6 +2,8 @@
 
 Profile one model on each CPU endpoint, then replay the same requests against five routing policies. Inference uses the native llama.cpp streaming completion API. The router keeps a FIFO queue per single-slot endpoint and accounts for each queued request in its estimated completion time.
 
+[Research objective and resource envelope](OBJECTIVE.md) · [Literature review](../reference/device-routing-literature.md)
+
 ## Local smoke test
 
 Use the `exp` Python environment with the dependencies in [Phase 1](../Phase1/requirements.txt). The Windows smoke test used llama.cpp [b12611](https://github.com/ggml-org/llama.cpp/releases/tag/b12611) and the [Qwen3.5-0.8B Q4_K_M GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf), SHA-256 `bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517`. Keep the binaries, model, and local traces under the ignored `models/` directory.
@@ -39,3 +41,30 @@ Use the two CPU endpoints (`c7g.xlarge` and `c7i.xlarge`) and the router host (`
 Profile the endpoints separately before routing. Compare the best idle endpoint with the other endpoint under contention using the same trace for all policies. Use the Windows smoke test to verify the measurement pipeline. Use the EC2 results to compare hardware, and repeat the AWS runs before making claims about tail latency. Export the profiles and raw replay JSON before stopping the instances.
 
 For the first session, budget 60–90 minutes across all three instances. Start with the text workloads and one model. Check that both endpoints pass warm-up and that the router can reach them before starting the load comparisons.
+
+In AWS CloudShell, run [the read-only preflight](aws_preflight.sh) with `bash aws_preflight.sh us-west-2 us-west-2a pilot`. The fleet argument can also be `three` or `four`. The preflight reports the applied quota, running instance shapes, availability, and dry-run launch status. Each successful dry run checks permissions for that individual request. The quota is shared across the Region, and actual capacity is confirmed at launch.
+
+The preflight defaults to Canonical Ubuntu 24.04 Server. Inspection of the pinned Linux release archives found a glibc 2.38 marker in the Arm bundle. Amazon Linux 2023 ships glibc 2.34. To use Amazon Linux 2023, pass `al2023` as the fourth preflight argument and build the same llama.cpp source revision on both endpoints. For either image, check `llama-server --version` and the model checksum before profiling. [Canonical AMI parameters](https://documentation.ubuntu.com/aws/aws-how-to/instances/build-cloudformation-templates/) · [AL2023 toolchain](https://docs.aws.amazon.com/linux/al2023/ug/glibc-gcc-and-binutils.html)
+
+From the router host, capture a matched warm matrix in addition to the three-class router profile:
+
+```bash
+python Phase2/pilot.py grid --endpoint arm=http://ARM_PRIVATE_IP:8081 \
+  --endpoint x86=http://X86_PRIVATE_IP:8081 --input-grid 128 512 1024 \
+  --output-grid 24 128 --reps 3 --seed 13 --out results/arm-x86-grid.json
+```
+
+The grid repeats the same randomized order at each endpoint and records the actual token counts. Set the context limit high enough for the longest prompt plus its output budget. The health HTTP round trips are a small-payload baseline. Measure transfer of accumulated contexts and the inference process's peak/resident memory separately. The grid is a measurement artifact. Use the three-class `profile` command to create a router configuration.
+
+## Offline calibration checks
+
+Use the same captured arrival trace and independent queue trajectories for each replay. The simulator uses a held-out measured service sample for every request. Its one-step oracle can see the realized times in its own queue and serves as a diagnostic reference.
+
+```powershell
+python -m unittest discover -s Phase2 -p test_simulate.py
+python Phase2/simulate.py --profile models/phase2/pilot-results/profiles.json --trace models/phase2/pilot-results/ect-bursty.json --out models/phase2/pilot-results/sim-two.json
+python Phase2/simulate.py --profile models/phase2/pilot-results/profiles.json --trace models/phase2/pilot-results/ect-bursty.json --replica cpu4-replica=cpu4 --replica cpu1-replica=cpu1 --out models/phase2/pilot-results/sim-four.json
+python Phase2/calibration_sweep.py --profile models/phase2/pilot-results/profiles.json --out models/phase2/pilot-results/sim-calibration-sensitivity.json
+```
+
+The four-endpoint case duplicates measured service distributions and labels the synthetic replicas in its output. Use the simulator to test mechanisms and then compare it with independent AWS replays before drawing hardware or deployment conclusions.

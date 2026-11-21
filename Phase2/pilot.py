@@ -28,8 +28,12 @@ def make_request(workload, request_id):
     }[workload]
     if workload == "prefill":
         prompt = length_prompt(1024, seed=request_id, task="summary").split("] ", 1)[1]
+    return completion_body(f"Request {request_id}: {prompt}", limit)
+
+
+def completion_body(prompt, limit):
     return {
-        "prompt": f"Request {request_id}: {prompt}",
+        "prompt": prompt,
         "n_predict": limit,
         "ignore_eos": True,
         "cache_prompt": False,
@@ -100,6 +104,44 @@ def profile(args):
     args.out.write_text(json.dumps(endpoints, indent=2), encoding="utf-8")
 
 
+def grid(args):
+    jobs = [
+        (input_size, output_size, seed, completion_body(
+            f"Request {seed}: " + length_prompt(input_size, seed, task="summary").split("] ", 1)[1],
+            output_size,
+        ))
+        for input_size in args.input_grid
+        for output_size in args.output_grid
+        for seed in range(args.reps)
+    ]
+    random.Random(args.seed).shuffle(jobs)
+    evidence = {}
+    for entry in args.endpoint:
+        name, url = entry.split("=", 1)
+        warmup = measure(url, make_request("short", 0))
+        if not warmup["ok"]:
+            raise RuntimeError(f"{name} warm-up failed: {warmup['error']}")
+        health_rtt = []
+        for _ in range(5):
+            start = time.perf_counter()
+            requests.get(url.rstrip("/") + "/health", timeout=5).raise_for_status()
+            health_rtt.append(time.perf_counter() - start)
+        samples = []
+        for inputs, outputs, seed, body in jobs:
+            started = time.time()
+            record = measure(url, body)
+            samples.append(dict(record, target_input_tokens=inputs,
+                                target_output_tokens=outputs, prompt_seed=seed,
+                                start_unix_s=started))
+        evidence[name] = {"url": url, "health_rtt_s": health_rtt, "samples": samples}
+        print(f"{name}: {sum(row['ok'] for row in samples)}/{len(samples)}", flush=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps({"order_seed": args.seed, "endpoints": evidence},
+                                  indent=2) + "\n", encoding="utf-8")
+    if any(not row["ok"] for endpoint in evidence.values() for row in endpoint["samples"]):
+        sys.exit(1)
+
+
 def load(args):
     times = arrivals(args.n, args.rate, args.pattern, args.cv, random.Random(args.seed))
     workload_rng = random.Random(args.seed)
@@ -140,8 +182,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     profiler = commands.add_parser("profile")
-    profiler.add_argument("--endpoint", action="append", required=True, metavar="NAME=URL")
-    profiler.add_argument("--reps", type=int, default=3)
+    measure_grid = commands.add_parser("grid")
+    measure_grid.add_argument("--input-grid", nargs="+", type=int, default=[128, 512, 1024])
+    measure_grid.add_argument("--output-grid", nargs="+", type=int, default=[24, 128])
+    measure_grid.add_argument("--seed", type=int, default=0)
+    for command in (profiler, measure_grid):
+        command.add_argument("--endpoint", action="append", required=True, metavar="NAME=URL")
+        command.add_argument("--reps", type=int, default=3)
     replay = commands.add_parser("load")
     replay.add_argument("--url", default="http://127.0.0.1:8090")
     replay.add_argument("--n", type=int, default=12)
@@ -149,19 +196,27 @@ def main():
     replay.add_argument("--pattern", choices=("poisson", "bursty"), default="bursty")
     replay.add_argument("--cv", type=float, default=3)
     replay.add_argument("--seed", type=int, default=0)
-    for command in (profiler, replay):
+    for command in (profiler, measure_grid, replay):
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if args.command == "profile":
-        if args.reps < 1 or any("=" not in entry for entry in args.endpoint):
-            parser.error("provide at least one repetition and specify endpoints as NAME=URL")
-        profile(args)
-    else:
+    if args.command == "load":
         if args.n < 1 or not math.isfinite(args.rate) or args.rate <= 0:
             parser.error("n and rate must be positive")
         if not math.isfinite(args.cv) or args.cv <= 0:
             parser.error("cv must be positive")
         load(args)
+    else:
+        endpoints = [entry.partition("=") for entry in args.endpoint]
+        if args.reps < 1 or any(not name or not sep or not url for name, sep, url in endpoints):
+            parser.error("provide at least one repetition and specify endpoints as NAME=URL")
+        if len({name for name, _, _ in endpoints}) != len(endpoints):
+            parser.error("endpoint names must be distinct")
+        if args.command == "grid":
+            if any(size < 1 for size in (*args.input_grid, *args.output_grid)):
+                parser.error("input and output grid sizes must be positive")
+            grid(args)
+        else:
+            profile(args)
 
 
 if __name__ == "__main__":
