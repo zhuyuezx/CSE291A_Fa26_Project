@@ -58,13 +58,13 @@ The grid repeats the same randomized order at each endpoint and records the actu
 
 ## Offline calibration checks
 
-Use the same captured arrival trace and independent queue trajectories for each replay. The simulator uses a held-out measured service sample for every request. Its one-step oracle can see the realized times in its own queue and serves as a diagnostic reference.
+Use the same captured arrival trace and independent queue trajectories for each replay. The simulator uses a held-out measured service sample for every request. Its one-step oracle can see the realized times in its own queue and serves as a diagnostic reference. The checked-in inputs contain the 18 single-request measurements and the 12-request bursty schedule from the Windows pilot. These commands can reproduce the replay without running llama.cpp or provisioning AWS.
 
 ```powershell
 python -m unittest discover -s Phase2 -p test_simulate.py
-python Phase2/simulate.py --profile models/phase2/pilot-results/profiles.json --trace models/phase2/pilot-results/ect-bursty.json --out models/phase2/pilot-results/sim-two.json
-python Phase2/simulate.py --profile models/phase2/pilot-results/profiles.json --trace models/phase2/pilot-results/ect-bursty.json --replica cpu4-replica=cpu4 --replica cpu1-replica=cpu1 --out models/phase2/pilot-results/sim-four.json
-python Phase2/calibration_sweep.py --profile models/phase2/pilot-results/profiles.json --out models/phase2/pilot-results/sim-calibration-sensitivity.json
+python Phase2/simulate.py --profile Phase2/data/laptop-profile-snapshot.json --trace Phase2/data/pilot-bursty-trace.json --out models/phase2/pilot-results/sim-two.json
+python Phase2/simulate.py --profile Phase2/data/laptop-profile-snapshot.json --trace Phase2/data/pilot-bursty-trace.json --replica cpu4-replica=cpu4 --replica cpu1-replica=cpu1 --out models/phase2/pilot-results/sim-four.json
+python Phase2/calibration_sweep.py --profile Phase2/data/laptop-profile-snapshot.json --out models/phase2/pilot-results/sim-calibration-sensitivity.json
 ```
 
 The four-endpoint case duplicates measured service distributions and labels the synthetic replicas in its output. Use the simulator to test mechanisms and then compare it with independent AWS replays before drawing hardware or deployment conclusions.
