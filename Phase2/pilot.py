@@ -1,12 +1,13 @@
 """Profile llama.cpp endpoints and replay a fixed, open-loop text workload."""
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 from pathlib import Path
 import random
-from statistics import median
+from statistics import median, pstdev
 import sys
 import time
 
@@ -150,6 +151,13 @@ def grid(args):
 
 def make_trace(args):
     times = arrivals(args.n, args.rate, args.pattern, args.cv, random.Random(args.seed))
+    if getattr(args, "match_trace_rate", False):
+        first, last = times[0], times[-1]
+        if not math.isfinite(last) or last <= first:
+            raise ValueError("matching the trace rate needs a positive finite interarrival span")
+        # Preserve the relative gaps and give both patterns the same measured span.
+        step = 1 / args.rate
+        times = [step + step * (len(times) - 1) * ((t - first) / (last - first)) for t in times]
     workload_rng = random.Random(args.seed)
     trace = []
     for index, arrival in enumerate(times):
@@ -183,9 +191,18 @@ def load(args, trace=None):
                - min(row["sent_s"] for row in records))
     summary = {"offered_rps": args.rate, "pattern": args.pattern, "seed": args.seed,
                "mix": args.mix, "deadline_s": args.deadline,
+               "matched_trace_rate": getattr(args, "match_trace_rate", False),
+               "workload_counts": dict(Counter(row["workload"] for row in records)),
                "successes": len(ok), "failures": len(records) - len(ok),
                "deadline_fraction": sum(r["turnaround_s"] <= args.deadline for r in ok) / len(records),
                "throughput_rps": len(ok) / elapsed if elapsed > 0 else None}
+    arrival_span = records[-1]["arrival_s"] - records[0]["arrival_s"]
+    summary["realized_interarrival_rps"] = (len(records) - 1) / arrival_span if arrival_span > 0 else None
+    if arrival_span > 0:
+        gaps = [b["arrival_s"] - a["arrival_s"] for a, b in zip(records, records[1:])]
+        summary["realized_interarrival_cv"] = pstdev(gaps) * summary["realized_interarrival_rps"]
+    else:
+        summary["realized_interarrival_cv"] = None
     for key in ("ttft_s", "e2e_s", "turnaround_s", "router_decision_s", "release_lag_s"):
         source = records if key in ("router_decision_s", "release_lag_s") else ok
         values = sorted(row[key] for row in source if key in row)
@@ -207,6 +224,8 @@ def replay_options(parser):
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--deadline", type=float, default=10.0)
     parser.add_argument("--mix", nargs=3, type=float, metavar=("SHORT", "PREFILL", "DECODE"))
+    parser.add_argument("--match-trace-rate", action="store_true",
+                        help="rescale interarrival gaps so the finite schedule has the requested mean rate")
 
 
 def validate_replay_options(parser, args):
@@ -216,6 +235,8 @@ def validate_replay_options(parser, args):
     if args.mix is not None and (not all(math.isfinite(x) and x >= 0 for x in args.mix)
                                  or not 0 < sum(args.mix) < math.inf):
         parser.error("mix weights must be finite, nonnegative and have a positive finite total")
+    if args.match_trace_rate and args.n < 2:
+        parser.error("matching the trace rate requires at least two requests")
 
 
 def main():

@@ -44,6 +44,22 @@ For the first session, budget 60–90 minutes across all three instances. Start 
 
 In AWS CloudShell, run [the read-only preflight](aws_preflight.sh) with `bash aws_preflight.sh us-west-2 us-west-2a pilot`. The fleet argument can also be `three` or `four`. The preflight reports the applied quota, running instance shapes, availability, and dry-run launch status. Each successful dry run checks permissions for that individual request. The quota is shared across the Region, and actual capacity is confirmed at launch.
 
+From a committed `fengfei` checkout, build a small file to upload and extract on the experiment hosts. It includes the Phase 1 workload code and checked-in text fixture used by the pilot. The endpoint launcher fetches and verifies the model and Linux archive on each worker.
+
+```bash
+git archive --format=tar.gz --output=models/phase2/pilot-kit.tar.gz HEAD Phase2 Phase1/harness Phase1/requirements.txt Phase1/data/gsm8k_test_n100_seed0.jsonl reference/device-routing-literature.md
+```
+
+After copying the archive to the selected host, extract it with `tar -xzf pilot-kit.tar.gz`. On the Ubuntu router, create and activate the measurement environment before running commands in the following sections:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y python3-venv
+python3 -m venv .measure
+source .measure/bin/activate
+python -m pip install -r Phase1/requirements.txt
+```
+
 The preflight defaults to Canonical Ubuntu 24.04 Server. Inspection of the pinned Linux release archives found a glibc 2.38 marker in the Arm bundle. Amazon Linux 2023 ships glibc 2.34. To use Amazon Linux 2023, pass `al2023` as the fourth preflight argument and build the same llama.cpp source revision on both endpoints. For either image, check `llama-server --version` and the model checksum before profiling. [Canonical AMI parameters](https://documentation.ubuntu.com/aws/aws-how-to/instances/build-cloudformation-templates/) · [AL2023 toolchain](https://docs.aws.amazon.com/linux/al2023/ug/glibc-gcc-and-binutils.html)
 
 On each Ubuntu worker, use [the endpoint launcher](start_endpoint.sh) to fetch the pinned archive for its architecture, verify the archive and model hashes, and serve the model in one CPU-only slot. The release archives need the host's OpenMP and OpenSSL libraries. With outbound internet access and the Phase 2 files copied to the instance, run the following in a worker shell. Replace `WORKER_PRIVATE_IP` with that worker's private IP. Use the same flags on both instances.
@@ -85,17 +101,28 @@ Select the background worker after inspecting the idle profile. The harness wait
 
 ## Paired live baseline replays
 
-Start with a profile that contains repeated successful measurements of each workload on each endpoint. Run one comparison on the router host:
+Start with a profile that contains repeated successful measurements of each workload on each endpoint. Before selecting replay rates, use a separate development seed to measure how quickly each idle endpoint serves the intended mix with one request outstanding at a time. The same requests run on every endpoint, and the output records each observation and checks that the realized token lengths match.
+
+```bash
+python Phase2/capacity.py --profile results/profile.json --mix 4 3 3 \
+  --reps 2 --seed 31 --out results/dev-capacity.json
+```
+
+Use `sum_isolated_serial_rps` to set the initial scale for low and high offered loads, for example at 50% and 85% of that sum. This reference measures direct service under the selected mix. Verify that the replay actually exercises both lightly loaded and queued states using the realized arrival rate and measured queue delays. Depending on which endpoint receives which workload, the fleet can reach a different rate when it runs together. Run the capacity check separately for a held-out mix if the goal is to match relative load across mixes. Use the same absolute offered rate if the goal is to isolate the effect of changing the mix.
+
+Run a comparison on the router host:
 
 ```bash
 python Phase2/live_pilot.py --profile results/profile.json \
-  --out-dir results/dev-live --patterns poisson bursty --rate MEASURED_RPS \
+  --out-dir results/dev-live --patterns poisson bursty --rate MEASURED_RPS --match-trace-rate \
   --n 16 --reps 2 --seed 13 --deadline DEADLINE_SECONDS --mix 4 3 3
 ```
 
-Choose `MEASURED_RPS` after measuring capacity. Select the deadline before comparing policies, then keep it fixed across the pair. The driver starts a fresh router for every replay and runs the same schedule and request bodies for each policy in randomized order. The policies are ECT with one profiling observation per cell, ECT with all observations per cell, round-robin, least-outstanding, and each fixed endpoint. The calibration comparison deliberately varies the amount of information. It tests whether there is a gap for a future equal-budget method to close.
+Choose `MEASURED_RPS` after measuring capacity. With `--match-trace-rate`, the driver rescales the sampled interarrival gaps to give both finite traces the same mean rate. The scale preserves relative gaps within each trace. Short draws from the bursty distribution can otherwise have a realized mean far from the nominal rate. Select the deadline before comparing policies, then keep it fixed across the pair. The driver starts a fresh router for every replay and runs the same schedule and request bodies for each policy in randomized order. The policies are ECT with one profiling observation per cell, ECT with all observations per cell, round-robin, least-outstanding, and each fixed endpoint. The calibration comparison deliberately varies the amount of information. It tests whether there is a gap for a future equal-budget method to close.
 
-Run another comparison with a new output directory and seed and a held-out mixture such as `--mix 2 5 3`. The three weights are short, prefill-heavy, and decode-heavy. For a brief smoke test, pass `--policies ect-sparse ect-dense`. Each `summary.json` gives the run order, calibration device-seconds, tail latencies, throughput, deadline attainment, failures, and the names of per-request trace files. If both ECT variants run, the driver verifies paired request identities and reports their differences. Requests that fail remain in the results. If a router cannot drain its queues, the driver preserves the trace and stops the suite to avoid overlapping the next run.
+Run another comparison with a new output directory and seed and a held-out mixture such as `--mix 2 5 3`. The three weights are short, prefill-heavy, and decode-heavy. For the calibration check, pass `--policies ect-sparse ect-dense ect-dense-control` to include a repeated run of dense ECT with the same trace and profile in the randomized order. `paired_dense_control` records variation in p95, deadline attainment, and route assignments when the profile stays fixed. Compare that variation with `paired_calibration` across repeated blocks. If the control also changes assignments, quantify that variability before attributing route changes to the profile. Increase the number of requests and repeats for tail estimates used in the final analysis. With 16 requests, the nearest-rank p95 is the sample maximum.
+
+Each `summary.json` gives the run order, calibration device-seconds, tail latencies, throughput, deadline attainment, failures, realized interarrival rate and coefficient of variation, workload counts, and the names of per-request trace files. The driver verifies paired request identities and reports their differences. Requests that fail remain in the results. If a router cannot drain its queues, the driver preserves the trace and stops the suite to avoid overlapping the next run.
 
 Deadline attainment is measured from scheduled arrival and counts every failed or late request against the denominator. The traces include local release lag and the time spent making the route decision, including the queue-state lock. The byte counters cover HTTP request bodies and SSE line payloads through the terminal event. The transfer probe measures separate application-layer round trips.
 

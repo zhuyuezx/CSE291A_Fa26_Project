@@ -1,0 +1,3 @@
+pattern,seed,nominal_rps,realized_rps,requests,sparse_dense_different_routes,sparse_minus_dense_p95_e2e_s,dense_control_different_routes,dense_minus_control_p95_e2e_s
+poisson,19,1.4,0.757734542167118,6,0,-0.07076599996071309,1,-0.41225919988937676
+bursty,19,1.4,175.40790628511567,6,0,0.41393209993839264,2,-0.3264406999805942

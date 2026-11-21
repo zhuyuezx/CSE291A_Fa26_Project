@@ -58,28 +58,31 @@ def replay(args, trace, profile, policy):
             thread.join()
 
 
-def paired_calibration(out_dir, sparse, dense):
+def paired_comparison(out_dir, first, second):
     left, right = [
         json.loads((out_dir / row["trace_file"]).read_text(encoding="utf-8"))["requests"]
-        for row in (sparse, dense)
+        for row in (first, second)
     ]
     fields = ("request_id", "arrival_s", "workload", "max_output_tokens")
     if ([tuple(row[key] for key in fields) for row in left] !=
             [tuple(row[key] for key in fields) for row in right]):
-        raise ValueError("calibration comparisons must share the same planned requests")
+        raise ValueError("paired comparisons must share the same planned requests")
     placements = [(a["endpoint"], b["endpoint"]) for a, b in zip(left, right)
                   if a.get("endpoint") is not None and b.get("endpoint") is not None]
-    sparse_p95, dense_p95 = sparse["p95_e2e_s"], dense["p95_e2e_s"]
-    return {
-        "repeat": sparse["repeat"],
-        "pattern": sparse["pattern"],
+    comparison = {
+        "repeat": first["repeat"],
+        "pattern": first["pattern"],
+        "first_policy": first["policy"],
+        "second_policy": second["policy"],
         "requests": len(left),
         "comparable_routes": len(placements),
         "different_routes": sum(a != b for a, b in placements),
-        "sparse_minus_dense_p95_e2e_s": (sparse_p95 - dense_p95
-                                        if sparse_p95 is not None and dense_p95 is not None else None),
-        "dense_minus_sparse_deadline_fraction": dense["deadline_fraction"] - sparse["deadline_fraction"],
+        "second_minus_first_deadline_fraction": second["deadline_fraction"] - first["deadline_fraction"],
     }
+    for metric in ("p95_e2e_s", "p95_turnaround_s"):
+        a, b = first[metric], second[metric]
+        comparison["first_minus_second_" + metric] = a - b if a is not None and b is not None else None
+    return comparison
 
 
 def run(args, profile, policies):
@@ -88,7 +91,7 @@ def run(args, profile, policies):
     manifest = {
         "profile": str(args.profile), "endpoints": list(profile),
         "calibration_cost_device_s": costs, "requested_repeats": args.reps,
-        "runs": [], "paired_calibration": [],
+        "runs": [], "paired_calibration": [], "paired_dense_control": [],
     }
     out = args.out_dir / "summary.json"
     order = random.Random(args.seed)
@@ -106,7 +109,7 @@ def run(args, profile, policies):
                 replay_args.out = args.out_dir / f"replay-{index:03d}.json"
                 print(f"repeat {repeat + 1}, {pattern}, {label}", flush=True)
                 table = sparse if label == "ect-sparse" else dense
-                if label in ("ect-sparse", "ect-dense"):
+                if label in ("ect-sparse", "ect-dense", "ect-dense-control"):
                     policy = "ect"
                 else:
                     policy = label.removeprefix("fixed:")
@@ -118,10 +121,15 @@ def run(args, profile, policies):
                     raise RuntimeError(f"replay {index} did not drain; see {out}")
                 pair[label] = row
             if {"ect-sparse", "ect-dense"} <= pair.keys():
-                manifest["paired_calibration"].append(paired_calibration(
-                    args.out_dir, pair["ect-sparse"], pair["ect-dense"]
+                comparison = paired_comparison(args.out_dir, pair["ect-sparse"], pair["ect-dense"])
+                comparison["sparse_minus_dense_p95_e2e_s"] = comparison["first_minus_second_p95_e2e_s"]
+                comparison["dense_minus_sparse_deadline_fraction"] = comparison["second_minus_first_deadline_fraction"]
+                manifest["paired_calibration"].append(comparison)
+            if {"ect-dense", "ect-dense-control"} <= pair.keys():
+                manifest["paired_dense_control"].append(paired_comparison(
+                    args.out_dir, pair["ect-dense"], pair["ect-dense-control"]
                 ))
-                out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
@@ -144,8 +152,11 @@ def main():
     defaults = ["ect-sparse", "ect-dense", "round-robin", "least-outstanding",
                 *(f"fixed:{name}" for name in profile)]
     policies = args.policies or defaults
-    if any(label not in defaults for label in policies):
-        parser.error(f"choose from {', '.join(defaults)}")
+    choices = [*defaults, "ect-dense-control"]
+    if any(label not in choices for label in policies):
+        parser.error(f"choose from {', '.join(choices)}")
+    if "ect-dense-control" in policies and "ect-dense" not in policies:
+        parser.error("the dense control requires ect-dense in the same suite")
     if len(set(policies)) != len(policies) or len(set(args.patterns)) != len(args.patterns):
         parser.error("use --reps to repeat policies or traffic patterns")
     run(args, profile, policies)
