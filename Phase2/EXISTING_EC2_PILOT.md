@@ -118,3 +118,14 @@ The 48-token-capped protocol check completed 18/18 requests, with three length-l
 | Fixed ECT | 14.82 s | 38.59 s | 4/6 |
 
 Fixed ECT had the lowest mean on this trace. Global FIFO had the fastest slowest request. The code response used 231 output tokens under all three policies. Fixed ECT sent it to C1, where it finished in 11.87 s, while FIFO and Round Robin sent it to C2 and took about 23.4 s. The longest chat request generated 497 tokens on C1 and 477 on C2. These observations come from one six-request trace, where nearest-rank p95 equals the maximum. The reference fields were held out of the request body. These runs measured routing latency and completion reliability.
+
+### Round Robin and FIFO on an expanded-pool sample
+
+The matched replay sampled 30 held-out requests across all ten single-turn classes, using seed 43, a bursty offered rate of 0.35 requests/s, and the original output budgets. Inference used C1 and C2 with one active request per worker and the load generator on the team router. The first attempt applied a 180-second client read timeout. Three Round Robin requests timed out while queued and the runner stopped before FIFO. The paired retry used a common 600-second read timeout and retained the 25-second reporting deadline. Both queues drained and all 60 requests completed.
+
+| Policy | Mean end-to-end | p95 end-to-end | p95 router wait | p95 first token | Within 25 s | Throughput (req/s) | Goodput (req/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Round Robin | 59.67 s | 108.93 s | 91.58 s | 108.71 s | 4/30 | 0.147 | 0.020 |
+| Global FIFO | 68.36 s | 133.01 s | 118.59 s | 120.72 s | 4/30 | 0.135 | 0.018 |
+
+Round Robin's lower tail latency on this trace coincided with less time in router queues. It assigned 15 requests to each device. FIFO assigned 14 to C1 and 16 to C2. Three Round Robin replies and two FIFO replies finished at their original output limits. The trace tests an overloaded burst condition and provides one paired comparison. The 5,451-request single-turn plan is ready for a separate shared-fleet window. [Metric definitions and runner](README.md#baselines-on-the-teams-request-pool)

@@ -247,6 +247,12 @@ fleet-run fengfei-workloads /opt/fleet/venv/bin/python Phase2/workload_baselines
 
 Use `--generation-cap` for short protocol checks. Omitting that option preserves each pool row's output budget. The run saves the selected IDs and effective budgets in `trace-plan.json`, per-policy request records, and paired metrics in `summary.json`.
 
+Use `--policies round-robin fifo` to compare those two policies. The runner reports the mean, median, p95, and p99 of successful end-to-end latencies, measured from scheduled arrival. It also records time to first token, router queue wait, request release lag, and average time per output token after the first token. Throughput counts successful requests per elapsed second, including the final drain. Goodput counts only requests completed within the configured deadline. The deadline fraction uses all planned requests as its denominator. Breakdowns by task class and assigned worker include failures, token lengths, and finish reasons.
+
+Configure `--client-read-timeout` separately from `--deadline`. A request may finish after the deadline and contribute its latency while contributing zero deadline goodput. The read timeout limits how long the client waits for response data and can censor heavily queued requests.
+
+Use `--plan-only` to save the exact sample and schedule without contacting the workers. The expanded single-turn benchmark has 5,451 requests per policy. At 0.35 requests/s, the planned arrival spans for two sequential policies total about 8 hours and 39 minutes, plus queue drain. The runner also writes a progress journal in request order during long runs. The 102 multiturn sessions require a separate session replay.
+
 ## Expanded evaluation and update cadence
 
 The expanded pool keeps all 1,552 original `train` rows and all 1,553 original `test` rows. The supplement adds 4,000 held-out single-turn items: 1,000 from SVAMP, 1,500 from BoolQ validation, and 750 each from ARC-Easy and ARC-Challenge test. The original multiturn rows remain in the pool. The runner can replay 5,451 of the 5,553 test rows as single requests. The manifest records source URLs, file hashes, and each source's contribution. [SVAMP](https://github.com/arkilpatel/SVAMP) · [BoolQ](https://huggingface.co/datasets/google/boolq) · [AI2 ARC](https://huggingface.co/datasets/allenai/ai2_arc)

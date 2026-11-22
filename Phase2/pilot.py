@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 import json
 import math
 from pathlib import Path
@@ -49,7 +50,7 @@ def grid_body(inputs, outputs, seed):
     return completion_body(f"Request {seed}: {prompt}", outputs)
 
 
-def measure(url, body, on_first_token=None, request_id=None):
+def measure(url, body, on_first_token=None, request_id=None, *, read_timeout=180):
     start = time.perf_counter()
     record = {"ok": False, "ttft_s": None, "sse_line_bytes": 0}
     headers = {"X-Pilot-Request-Id": str(request_id)} if request_id is not None else None
@@ -58,8 +59,9 @@ def measure(url, body, on_first_token=None, request_id=None):
     text = []
     try:
         with requests.post(url.rstrip("/") + route, json=body, headers=headers,
-                           stream=True, timeout=(5, 180)) as response:
+                           stream=True, timeout=(5, read_timeout)) as response:
             record["endpoint"] = response.headers.get("X-Endpoint")
+            record["http_status"] = response.status_code
             record["client_request_body_bytes"] = len(response.request.body)
             for metric, header, convert in (
                 ("queue_s", "X-Queue-Seconds", float),
@@ -119,8 +121,10 @@ def measure(url, body, on_first_token=None, request_id=None):
                               and record.get("output_tokens", 0) > 0))
         if not record["ok"]:
             record["error"] = "stream ended without tokens and final timings"
+            record["error_kind"] = "IncompleteStream"
     except (requests.RequestException, ValueError, KeyError) as exc:
         record["error"] = str(exc)
+        record["error_kind"] = type(exc).__name__
     record["e2e_s"] = time.perf_counter() - start
     return record
 
@@ -212,15 +216,25 @@ def load(args, trace=None):
         time.sleep(max(0, start + arrival - time.perf_counter()))
         sent = time.perf_counter() - start
         request_id = index if getattr(args, "audit_routing", False) else None
-        result = measure(args.url, dict(body, workload=workload), request_id=request_id)
+        result = measure(args.url, dict(body, workload=workload), request_id=request_id,
+                         read_timeout=getattr(args, "client_read_timeout", 180))
         return dict(result, request_id=index, workload=workload, arrival_s=arrival,
                     sent_s=sent, max_output_tokens=body.get("n_predict", body.get("max_tokens")),
                     release_lag_s=max(0.0, sent - arrival),
                     turnaround_s=max(0.0, sent - arrival) + result["e2e_s"])
 
     start = time.perf_counter()
-    with ThreadPoolExecutor(max_workers=min(args.n, getattr(args, "max_inflight", args.n))) as pool:
-        records = list(pool.map(send, trace))
+    progress = getattr(args, "progress_path", None)
+    with ThreadPoolExecutor(max_workers=min(args.n, getattr(args, "max_inflight", args.n))) as pool, (
+            progress.open("x", encoding="utf-8", buffering=1) if progress is not None else nullcontext()
+    ) as journal:
+        records = []
+        for row in pool.map(send, trace):
+            records.append(row)
+            if journal is not None:
+                journal.write(json.dumps(row) + "\n")
+                if len(records) % 100 == 0:
+                    print(f"Recorded {len(records)}/{len(trace)} requests in {progress.name}", flush=True)
     ok = [row for row in records if row["ok"]]
     elapsed = (max(row["sent_s"] + row["e2e_s"] for row in records)
                - min(row["sent_s"] for row in records))

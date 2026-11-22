@@ -37,6 +37,12 @@ class WorkloadBaselineTest(unittest.TestCase):
                 self.assertEqual(len(matches), 3)
                 self.assertTrue(all(body["max_tokens"] == min(item["max_tokens"], 16) for body in matches))
             self.assertTrue(all(row["successes"] == 3 for row in report["runs"]))
+            for row in report["runs"]:
+                self.assertEqual(row["metrics"]["overall"]["within_deadline"], 3)
+                self.assertIsNotNone(row["metrics"]["overall"]["turnaround_s"]["p99"])
+                self.assertEqual(set(row["metrics"]["by_class"]), {"math", "knowledge", "rag_short"})
+                progress = (target / row["trace_file"]).with_suffix(".progress.jsonl")
+                self.assertEqual(len(progress.read_bytes().splitlines()), 3)
 
 
 if __name__ == "__main__":
