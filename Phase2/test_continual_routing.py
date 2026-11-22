@@ -8,7 +8,7 @@ from threading import Event
 import unittest
 from unittest.mock import patch
 
-from continual_routing import ContinualLearner, GaussianPrior, ModelRouter, group_samples, main
+from continual_routing import ContinualLearner, GaussianPrior, ModelRouter, ROOT, group_samples, main
 from test_online_experiment import fake_fleet
 
 
@@ -72,6 +72,29 @@ class ContinualRoutingTest(unittest.TestCase):
                               online["untrained_tail_completions"]), (4, 12, 1))
             self.assertGreater(sum(n for version, n in online["decision_versions"].items() if version != "0"), 0)
             self.assertEqual(frozen["decision_versions"], {"0": 13})
+
+    def test_real_pool_uses_disjoint_splits_and_compares_batch_sizes(self):
+        with fake_fleet(2) as (_, entries), TemporaryDirectory() as scratch:
+            endpoints = [entry.replace("w0=", "C1=").replace("w1=", "C2=") for entry in entries]
+            out = Path(scratch) / "experiment"
+            data = ROOT / "data" / "workloads"
+            argv = ["continual_routing.py", *endpoints, "--out-dir", str(out), "--data", str(data),
+                    "--classes", "knowledge", "rag_short", "--prior-n", "4", "--n", "7",
+                    "--rate", "35", "--deadline", "2", "--batch-sizes", "2", "3", "--policies",
+                    "bayes-frozen", "bayes-online", "--generation-cap", "16"]
+            with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+                main()
+            report = json.loads((out / "summary.json").read_bytes())
+            self.assertEqual(report["status"], "complete")
+            self.assertEqual(len(report["comparisons"]), 3)
+            samples = {row["id"]: row["split"] for line in (data / "pool.jsonl").read_bytes().splitlines()
+                       for row in (json.loads(line),)}
+            for role, split in (("prior", "train"), ("test", "test")):
+                plan = json.loads((out / f"{role}-trace-plan.json").read_bytes())
+                self.assertTrue(all(samples[row["id"]] == split for row in plan))
+            online = {row["batch_size"]: row for row in report["runs"] if "batch_size" in row}
+            self.assertEqual({size: row["published_updates"] for size, row in online.items()}, {2: 3, 3: 2})
+            self.assertTrue(all(row["untrained_tail_completions"] == 1 for row in online.values()))
 
 
 if __name__ == "__main__":

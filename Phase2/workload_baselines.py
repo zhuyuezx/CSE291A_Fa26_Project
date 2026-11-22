@@ -23,17 +23,28 @@ BASELINES = ("round-robin", "fifo", "ect")
 ROOT = Path(__file__).resolve().parent
 
 
-def select(pool, weights, n, seed, cover):
+def load_workloads(data, mix, classes=None):
+    pool_data = (data / "pool.jsonl").read_bytes()
+    pool = [json.loads(line) for line in pool_data.splitlines() if line.strip()]
+    weights = json.loads((data / "mixes.json").read_bytes())[mix]
+    if classes:
+        weights = {kind: weights[kind] for kind in classes}
+    if any(not math.isfinite(w) or w <= 0 for w in weights.values()):
+        raise ValueError("mix weights must be positive")
+    return pool, weights, hashlib.sha256(pool_data).hexdigest()
+
+
+def select(pool, weights, n, seed, cover, *, split="test"):
     groups = defaultdict(list)
     for row in pool:
-        if row["split"] == "test" and row["cls"] in weights and row["messages"]:
+        if row["split"] == split and row["cls"] in weights and row["messages"]:
             groups[row["cls"]].append(row)
     eligible = [kind for kind in weights if groups[kind]]
     unavailable = [kind for kind in weights if not groups[kind]]
     if not eligible or (cover and n < len(eligible)):
         raise ValueError("request count must cover selected single-turn classes")
     if sum(len(groups[kind]) for kind in eligible) < n:
-        raise ValueError("requested more held-out items than are available")
+        raise ValueError(f"requested more {split} items than are available")
     rng = random.Random(f"{seed}:items")
     for kind in eligible:
         rng.shuffle(groups[kind])
@@ -70,21 +81,14 @@ def prepare(args, endpoints, samples, profiles):
 
 
 def run(args, endpoints):
-    pool_data = (args.data / "pool.jsonl").read_bytes()
-    pool = [json.loads(line) for line in pool_data.splitlines() if line.strip()]
-    mixes = json.loads((args.data / "mixes.json").read_bytes())
-    weights = mixes[args.mix]
-    if args.classes:
-        weights = {kind: weights[kind] for kind in args.classes}
-    if any(not math.isfinite(w) or w <= 0 for w in weights.values()):
-        raise ValueError("mix weights must be positive")
+    pool, weights, digest = load_workloads(args.data, args.mix, args.classes)
     samples, unavailable = select(pool, weights, args.n, args.seed, args.cover_classes)
     profiles = json.loads(args.profiles.read_bytes())
     trace, planned, profile = prepare(args, endpoints, samples, profiles)
     args.out_dir.mkdir(parents=True, exist_ok=False)
     write_json(args.out_dir / "trace-plan.json", planned)
     report = args.out_dir / "summary.json"
-    manifest = {"status": "running", "dataset_sha256": hashlib.sha256(pool_data).hexdigest(),
+    manifest = {"status": "running", "dataset_sha256": digest,
                 "dataset_rows": len(pool), "split": "test", "mix": args.mix, "seed": args.seed,
                 "rate": args.rate, "pattern": args.pattern, "generation_cap": args.generation_cap,
                 "excluded_classes": unavailable, "classes": dict(Counter(row["class"] for row in planned)),

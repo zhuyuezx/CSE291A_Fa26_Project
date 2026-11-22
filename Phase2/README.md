@@ -246,3 +246,25 @@ fleet-run fengfei-workloads /opt/fleet/venv/bin/python Phase2/workload_baselines
 ```
 
 Use `--generation-cap` for short protocol checks. Omitting that option preserves each pool row's output budget. The run saves the selected IDs and effective budgets in `trace-plan.json`, per-policy request records, and paired metrics in `summary.json`.
+
+## Expanded evaluation and update cadence
+
+The expanded pool keeps all 1,552 original `train` rows and all 1,553 original `test` rows. The supplement adds 4,000 held-out single-turn items: 1,000 from SVAMP, 1,500 from BoolQ validation, and 750 each from ARC-Easy and ARC-Challenge test. The original multiturn rows remain in the pool. The runner can replay 5,451 of the 5,553 test rows as single requests. The manifest records source URLs, file hashes, and each source's contribution. [SVAMP](https://github.com/arkilpatel/SVAMP) · [BoolQ](https://huggingface.co/datasets/google/boolq) · [AI2 ARC](https://huggingface.co/datasets/allenai/ai2_arc)
+
+Rebuild the local pool from the saved source files with `tokenizers` and `pyarrow` installed. Add `--download` to fetch missing source files with verified hashes.
+
+```powershell
+python Phase2/data/expand_workloads.py --sources models/phase2/workload-expansion-sources --out-dir models/phase2/workloads-expanded
+```
+
+`continual_routing.py --data` learns the Bayesian prior from `train` prompts and times the disjoint `test` prompts before incorporating their observed completions. `--batch-sizes` compares multiple online learners, each initialized from an independent copy of the same offline posterior. All policies receive the same planned arrivals and original messages. To run both cadences on the entire eligible test stream, use:
+
+```bash
+fleet-run fengfei-update-cadence /opt/fleet/venv/bin/python Phase2/continual_routing.py \
+  --endpoint "C1=$CPU_ARM_URL" --endpoint "C2=$CPU_X86_URL" \
+  --data models/phase2/workloads-expanded --out-dir results/update-cadence \
+  --prior-n 96 --n 5451 --prior-rate "$PRIOR_RPS" --rate "$TEST_RPS" --deadline 25 \
+  --batch-sizes 100 1000 --policies round-robin fifo ect bayes-frozen bayes-online
+```
+
+At 5,451 eligible completions, a batch of 100 yields 54 updates and leaves 51 completions pending. A batch of 1,000 yields five updates and leaves 451 pending. The run logs the actual published versions, training counts, and paired outcomes. The supplement adds coverage in three classes. To isolate the effect of cadence from the change in class mix, compare the two batch sizes within the same test trace.

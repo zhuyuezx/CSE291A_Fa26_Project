@@ -44,7 +44,8 @@ class FakeWorker(BaseHTTPRequestHandler):
             self.wfile.flush()
             time.sleep(self.server.delay)
             if "messages" in body:
-                final = {"choices": [{"finish_reason": "stop"}], "usage": {
+                self.wfile.write(b'data: {"choices":[{"finish_reason":"stop"}]}\n\n')
+                final = {"choices": [], "usage": {
                     "prompt_tokens": len(body["messages"][0]["content"].split()),
                     "completion_tokens": 1,
                 }}

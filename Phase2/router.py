@@ -142,6 +142,7 @@ class Handler(BaseHTTPRequestHandler):
         queued = router.start(endpoint, job) - arrived
         sent_headers = False
         completed_at = None
+        finished_chat = False
         try:
             url = router.endpoints[endpoint]["url"].rstrip("/") + self.path
             with requests.post(url, json=body, stream=True, timeout=(5, 120)) as upstream:
@@ -153,13 +154,21 @@ class Handler(BaseHTTPRequestHandler):
                 for line in upstream.iter_lines(chunk_size=None):
                     self.wfile.write(line + b"\n")
                     self.wfile.flush()
-                    if (router.track_outcomes and self.path == "/completion"
-                            and line.startswith(b"data:") and b'"timings"' in line):
+                    if (router.track_outcomes and completed_at is None and line.startswith(b"data:")
+                            and any(field in line for field in (b'"timings"', b'"usage"', b'"finish_reason"'))):
                         try:
                             event = json.loads(line[5:])
-                            generated = event["timings"]["predicted_n"]
-                            if (event.get("stop") is True and isinstance(generated, int) and generated > 0
-                                    and (not body.get("ignore_eos") or generated == body.get("n_predict"))):
+                            generated = (event.get("timings") or {}).get("predicted_n")
+                            if self.path == "/completion":
+                                finished = event.get("stop") is True and (
+                                    not body.get("ignore_eos") or generated == body.get("n_predict")
+                                )
+                            else:
+                                finished_chat |= any(choice.get("finish_reason") for choice in event.get("choices") or [])
+                                finished = finished_chat
+                                if generated is None:
+                                    generated = (event.get("usage") or {}).get("completion_tokens")
+                            if finished and isinstance(generated, int) and generated > 0:
                                 completed_at = time.monotonic()
                         except (KeyError, TypeError, ValueError):
                             pass
