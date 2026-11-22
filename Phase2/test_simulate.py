@@ -1,10 +1,34 @@
 import unittest
 
-from acquisition import experiment, score_probes
+from acquisition import experiment, make_linear_prior, score_probes
 from simulate import Request, replay, run
 
 
 class ReplayTests(unittest.TestCase):
+    def test_linear_prior_uses_both_token_lengths_and_preserves_anchors(self):
+        shapes = [(x, y) for x in (128, 512, 1024) for y in (24, 64)]
+        expected = {
+            "A": {shape: 1 + 0.01 * shape[0] + 0.02 * shape[1] for shape in shapes},
+            "B": {shape: 2 + 0.004 * shape[0] + 0.1 * shape[1] for shape in shapes},
+        }
+        anchors = {worker: {shape: duration for shape, duration in times.items() if shape[0] != 512}
+                   for worker, times in expected.items()}
+        result = make_linear_prior(anchors, shapes, 512)
+        for worker, costs in expected.items():
+            for shape, duration in costs.items():
+                self.assertAlmostEqual(result[worker][shape], duration)
+                if shape[0] != 512:
+                    self.assertEqual(result[worker][shape], anchors[worker][shape])
+
+    def test_fifo_waits_for_first_free_worker(self):
+        trace = [Request(t, "short") for t in (0, 0, 0.1, 0.2)]
+        estimate = {"A": {"short": 10.0}, "B": {"short": 1.0}}
+        actual = [{"A": 10.0, "B": 1.0} for _ in trace]
+        rows = replay(trace, actual, estimate, "fifo")
+        self.assertEqual([row["endpoint"] for row in rows], ["A", "B", "B", "B"])
+        for row, delay in zip(rows, (0, 0, 0.9, 1.8)):
+            self.assertAlmostEqual(row["queue_s"], delay)
+
     def test_completions_remove_finished_work_but_not_waiting_jobs(self):
         trace = [Request(t, "short") for t in (0, 0.2, 0.7, 1.1)]
         costs = {"A": {"short": 1.0}, "B": {"short": 5.0}}

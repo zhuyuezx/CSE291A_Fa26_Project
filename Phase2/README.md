@@ -34,7 +34,7 @@ Run the replay from a separate terminal using the same Python environment.
 python Phase2/pilot.py load --url http://127.0.0.1:18090 --pattern bursty --rate 3 --n 12 --seed 3 --out models/phase2/pilot-results/ect-bursty.json
 ```
 
-Repeat with `--pattern poisson` and a separate output file. Restart the router with `--policy cpu4`, `cpu1`, `round-robin`, or `least-outstanding` for the baselines. Keep the replay arguments and seed matched across policies. The profile contains prefill and decode timings by request type. Replay JSON contains per-request endpoint, queue wait, first-token and end-to-end latency, error status, and aggregate throughput and p95 latency.
+Repeat with `--pattern poisson` and a separate output file. Restart the router with `--policy cpu4`, `cpu1`, `round-robin`, `fifo`, or `least-outstanding` for the baselines. Keep the replay arguments and seed matched across policies. The profile contains prefill and decode timings by request type. Replay JSON contains per-request endpoint, queue wait, first-token and end-to-end latency, error status, and aggregate throughput and p95 latency.
 
 ## First AWS session
 
@@ -136,7 +136,7 @@ python Phase2/live_pilot.py --profile results/profile.json \
   --n 16 --reps 2 --seed 13 --deadline DEADLINE_SECONDS --mix 4 3 3
 ```
 
-Choose `MEASURED_RPS` after measuring capacity. With `--match-trace-rate`, the driver rescales the sampled interarrival gaps to give both finite traces the same mean rate. The scale preserves relative gaps within each trace. Short draws from the bursty distribution can otherwise have a realized mean far from the nominal rate. Select the deadline before comparing policies, then keep it fixed across the pair. The driver starts a fresh router for every replay and runs the same schedule and request bodies for each policy in randomized order. The policies are ECT with one profiling observation per cell, ECT with all observations per cell, round-robin, least-outstanding, and each fixed endpoint. The calibration comparison deliberately varies the amount of information. It tests whether there is a gap for a future equal-budget method to close.
+Choose `MEASURED_RPS` after measuring capacity. With `--match-trace-rate`, the driver rescales the sampled interarrival gaps to give both finite traces the same mean rate. The scale preserves relative gaps within each trace. Short draws from the bursty distribution can otherwise have a realized mean far from the nominal rate. Select the deadline before comparing policies, then keep it fixed across the pair. The driver starts a fresh router for every replay and runs the same schedule and request bodies for each policy in randomized order. The policies are ECT with one profiling observation per cell, ECT with all observations per cell, round robin, global FIFO, least outstanding, and each fixed endpoint. The calibration comparison deliberately varies the amount of information. It tests whether there is a gap for a future equal-budget method to close.
 
 Run another comparison with a new output directory and seed and a held-out mixture such as `--mix 2 5 3`. The three weights are short, prefill-heavy, and decode-heavy. For the calibration check, pass `--policies ect-sparse ect-dense ect-dense-control` to include a repeated run of dense ECT with the same trace and profile in the randomized order. `paired_dense_control` records variation in p95, deadline attainment, and route assignments when the profile stays fixed. Compare that variation with `paired_calibration` across repeated blocks. If the control also changes assignments, quantify that variability before attributing route changes to the profile. Increase the number of requests and repeats for tail estimates used in the final analysis. With 16 requests, the nearest-rank p95 is the sample maximum.
 
@@ -173,13 +173,13 @@ The output records each paired trace, its selected probes and costs, scores, met
 
 ## Batch learning on existing instances
 
-Use the dedicated router to run [online_experiment.py](online_experiment.py) against the workers' existing private llama.cpp HTTP endpoints. The runner uses Python 3.10 or newer and the `requests`, `psutil`, and `matplotlib` dependencies of the existing harness. It needs the Phase 1 prompt fixture as well as the Python modules. Pack the committed files from the repository root and copy the archive to the router when it is idle.
+Use the dedicated router to run [online_experiment.py](online_experiment.py) against the workers' existing private llama.cpp HTTP endpoints. The runner uses Python 3.10 or newer and `numpy`, `requests`, `psutil`, and `matplotlib`. It needs the Phase 1 prompt fixture as well as the Python modules. Pack the committed files from the repository root and copy the archive to the router when it is idle.
 
 ```powershell
 git archive --format=tar.gz --output=models/phase2/online-experiment.tar.gz fengfei Phase2 Phase1/harness Phase1/data/gsm8k_test_n100_seed0.jsonl
 ```
 
-Extract into a fresh experiment directory on the router. Reuse its measurement environment if the imports are already available. Otherwise create a local virtual environment and install `requests psutil matplotlib` in it. Verify the workers serve the same GGUF by comparing the SHA-256 digests recorded for their deployments. Record the llama.cpp build, serving settings, and instance type for each worker. Shape labels refer to target input lengths and exact output budgets. The runner records the tokenizer's actual counts.
+Extract into a fresh experiment directory on the router. Reuse its measurement environment if the imports are already available. Otherwise create a local virtual environment and install `numpy requests psutil matplotlib` in it. Verify the workers serve the same GGUF by comparing the SHA-256 digests recorded for their deployments. Record the llama.cpp build, serving settings, and instance type for each worker. Shape labels refer to target input lengths and exact output budgets. The runner records the tokenizer's actual counts.
 
 From the router, set the four private HTTP origins to the worker endpoints that actually serve llama.cpp. Every `--endpoint` is explicit. `check` sends only `GET /health` and reports any missing backend before the inference run.
 
@@ -193,16 +193,20 @@ endpoints=(
 python Phase2/online_experiment.py check "${endpoints[@]}"
 ```
 
-For a short protocol check after the workers are free, use four requests per epoch and compare the two acquisition policies. These short traces check the pipeline. Use the measured capacity and longer, repeated traces for performance comparisons.
+For a short protocol check after the workers are free, use four requests per epoch and compare the lead baselines with the learning method and its ablations. These short traces check the pipeline. Use the measured capacity and longer, repeated traces for performance comparisons.
 
 ```bash
 python Phase2/online_experiment.py run "${endpoints[@]}" \
   --out-dir results/batch-smoke --inputs 128 256 512 --outputs 24 \
-  --rate 0.2 --deadline 20 --n 4 --epochs 2 --probe-slot 25 \
-  --policies fixed-state queue-rollout
+  --rate 0.2 --deadline 20 --n 4 --epochs 2 --probe-slot 25 --balanced-mix \
+  --policies round-robin fifo ect passive fixed-state queue-rollout
 ```
 
-The run warms each endpoint, measures both anchor input lengths at each output length, and fits a shared starting table by per-device log-linear interpolation. Policy order is shuffled per repeat and each policy starts from that table. An epoch replays one fixed open-loop trace through the existing FIFO router with a fixed model snapshot. Once the queue drains, passive learning takes the median of the prior and the most recent service samples per device and shape. Probe selection uses the completed epoch's observed arrival times and a sampled service model. All active policies can run one probe at that boundary under the same allowance. The next epoch receives the updated snapshot. Include `prior`, `prior-control`, `passive`, `uniform`, and `uncertainty` with `fixed-state` and `queue-rollout` for the acquisition comparison. Add `round-robin` and `least-outstanding` for dispatch baselines on the same traces.
+The run warms each endpoint and measures both anchor input lengths at each output length. The default prior fits a separate linear regression of service time on input and output token lengths per device. It saves measured anchor medians and predicts the remaining cells. An invalid regression prediction falls back to log-linear interpolation for that cell. Use `--prior-model log-linear` to reproduce the prior used by the first two-CPU runs. Policy order is shuffled per repeat and each policy starts from the same table.
+
+The primary baselines are `round-robin`, `fifo`, and `ect`. Round Robin assigns incoming requests cyclically. Global FIFO has a single queue and dispatches the oldest request to the first available worker. Fixed ECT uses the original prior and the live remaining work at each worker throughout the experiment. `prior` is the legacy label for fixed ECT.
+
+The full method is `queue-rollout`, which combines the linear prior with online batch learning. The router uses a fixed table during each open-loop epoch. Once the queues drain, the learner updates service-time estimates with the median of the prior and recent completions per device and shape. Probe selection uses the completed epoch's observed arrival times and a sampled service model. All active policies can run one probe at that boundary under the same allowance. The next epoch gets the updated snapshot. `passive` measures the effect of batch learning with passive completion data. `fixed-state` applies the same prior, learner, cadence, and probe budget as `queue-rollout`, scoring only the current dispatches on frozen queue states. Use `uniform` and `uncertainty` for additional acquisition baselines.
 
 An experiment owns its router process and uses quiescent intervals for probes. Treat this as a controlled experiment on idle workers. Probe admission uses the estimated duration plus a margin. A valid probe records its actual wall time. If the backend returns a failure or the completed probe exceeds its allowance, the driver keeps the logs, marks the run aborted, and sends no later epochs. A client-side timeout alone cannot guarantee the worker stopped computing.
 

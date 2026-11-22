@@ -13,16 +13,16 @@ from urllib.parse import urlsplit
 
 import requests
 
-from acquisition import make_prior, replace_estimate, score_probes
+from acquisition import make_linear_prior, make_prior, replace_estimate, score_probes
 from live_pilot import paired_comparison, replay
 from pilot import arrivals, grid_body, make_request, measure
 from simulate import Request
 
 
 ACTIVE = ("uniform", "uncertainty", "fixed-state", "queue-rollout")
-DEFAULT_POLICIES = ("prior", "passive", *ACTIVE)
-ROUTING_BASELINES = ("round-robin", "least-outstanding")
-POLICIES = (*DEFAULT_POLICIES, "prior-control", *ROUTING_BASELINES)
+ROUTING_BASELINES = ("round-robin", "fifo", "ect", "least-outstanding")
+DEFAULT_POLICIES = ("round-robin", "fifo", "ect", "passive", "fixed-state", "queue-rollout")
+POLICIES = (*ROUTING_BASELINES, "prior", "prior-control", "passive", *ACTIVE)
 
 
 def write_json(path, value):
@@ -88,7 +88,8 @@ def fit_prior(args, endpoints, shapes, missing, journal):
                 measured[name][shape].append(row["e2e_s"])
     anchors = {name: {shape: median(samples) for shape, samples in rows.items()}
                for name, rows in measured.items()}
-    return make_prior(anchors, shapes, missing)
+    fit = make_linear_prior if args.prior_model == "linear" else make_prior
+    return fit(anchors, shapes, missing)
 
 
 class BatchLearner:
@@ -302,6 +303,7 @@ def main():
     live.add_argument("--epochs", type=int, default=2)
     live.add_argument("--repeats", type=int, default=1)
     live.add_argument("--anchor-reps", type=int, default=1)
+    live.add_argument("--prior-model", choices=("linear", "log-linear"), default="linear")
     live.add_argument("--inputs", nargs=3, type=int, default=[128, 512, 1024])
     live.add_argument("--outputs", nargs="+", type=int, default=[24, 128])
     live.add_argument("--balanced-mix", action="store_true", help="cover every shape in each epoch")

@@ -1,6 +1,8 @@
 import argparse
 import math
+from queue import Queue
 from statistics import pstdev
+from threading import Semaphore, Thread
 import unittest
 from unittest.mock import patch
 
@@ -31,6 +33,33 @@ class MatchedTraceRateTest(unittest.TestCase):
 
 
 class RoutingAuditTest(unittest.TestCase):
+    def test_global_fifo_admits_the_oldest_waiter_to_the_first_idle_worker(self):
+        profile = {worker: {"service_s": {"short": 1.0}} for worker in ("A", "B")}
+        router = Router(profile, "fifo")
+        self.assertEqual([router.reserve("short")[0] for _ in profile], ["A", "B"])
+
+        blocked = Semaphore(0)
+        admitted = Queue()
+        wait = router.changed.wait
+
+        def signal_wait(timeout=None):
+            blocked.release()
+            return wait(timeout)
+
+        def arrive(label):
+            worker, job, _ = router.reserve("short", label)
+            admitted.put((label, worker, job.admission_wait_s))
+
+        with patch.object(router.changed, "wait", side_effect=signal_wait):
+            for label in ("older", "newer"):
+                Thread(target=arrive, args=(label,), daemon=True).start()
+                self.assertTrue(blocked.acquire(timeout=2))
+            router.finish("B")
+            self.assertEqual(admitted.get(timeout=2)[:2], ("older", "B"))
+            self.assertTrue(admitted.empty())
+            router.finish("A")
+            self.assertEqual(admitted.get(timeout=2)[:2], ("newer", "A"))
+
     def test_replays_both_profiles_on_the_same_active_queue(self):
         sparse = {"a": {"service_s": {"short": 2, "decode": 8}},
                   "b": {"service_s": {"short": 4, "decode": 13}}}

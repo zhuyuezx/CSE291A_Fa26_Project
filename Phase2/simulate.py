@@ -32,7 +32,7 @@ def replay(requests, realized, estimates, policy="ect", force_first=None, *, cap
     if not requests or len(requests) != len(realized) or not estimates:
         raise ValueError("replay requires a nonempty trace, service samples and endpoints")
     endpoints = tuple(estimates)
-    if policy not in {*endpoints, "ect", "oracle", "round-robin", "least-outstanding"}:
+    if policy not in {*endpoints, "ect", "oracle", "round-robin", "fifo", "least-outstanding"}:
         raise ValueError(f"unknown policy {policy!r}")
     queues = {name: deque() for name in endpoints}
     rows = []
@@ -70,6 +70,8 @@ def replay(requests, realized, estimates, policy="ect", force_first=None, *, cap
             winner = min(endpoints, key=actual_completion.get)
         elif policy == "round-robin":
             winner = endpoints[index % len(endpoints)]
+        elif policy == "fifo":
+            winner = min(endpoints, key=lambda name: queues[name][-1].finish_s if queues[name] else now)
         elif policy == "least-outstanding":
             winner = min(endpoints, key=lambda name: len(queues[name]))
         else:
@@ -139,6 +141,7 @@ def run(profile, trace, seed, deadline_s):
         ("sparse-ect", sparse, "ect"),
         ("dense-ect", dense, "ect"),
         ("round-robin", dense, "round-robin"),
+        ("fifo", dense, "fifo"),
         ("least-outstanding", dense, "least-outstanding"),
         ("oracle-ect", dense, "oracle"),
     ):

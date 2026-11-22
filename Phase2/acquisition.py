@@ -99,6 +99,25 @@ def make_prior(measured, shapes, missing_input):
     return prior
 
 
+def make_linear_prior(anchors, shapes, missing_input):
+    """Keep the anchor measurements and regress service time at unmeasured shapes."""
+    import numpy as np
+
+    prior = make_prior(anchors, shapes, missing_input)
+    for worker, measured in anchors.items():
+        # Token lengths enter additively, with a separate intercept for each device.
+        features = np.array([(1, *shape) for shape in measured], dtype=float)
+        scale = features.max(axis=0)
+        seconds = np.array(list(measured.values()), dtype=float)
+        coefficients = np.linalg.lstsq(features / scale, seconds, rcond=None)[0]
+        for shape in shapes:
+            if shape not in measured:
+                prediction = float((np.array((1, *shape)) / scale) @ coefficients)
+                if math.isfinite(prediction) and prediction > 0:
+                    prior[worker][shape] = prediction
+    return prior
+
+
 def make_trace(shapes, count, rate, pattern, rng):
     workloads = rng.choices(shapes, k=count)
     gaps = [rng.expovariate(1.0) for _ in range(count - 1)]

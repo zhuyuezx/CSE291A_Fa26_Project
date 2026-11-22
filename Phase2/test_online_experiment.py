@@ -78,7 +78,7 @@ class OnlineExperimentTest(unittest.TestCase):
             self.assertTrue(all(not worker.posts for worker in workers))
             out = Path(scratch) / "run"
             active = ["uniform", "uncertainty", "fixed-state", "queue-rollout"]
-            policies = ["prior", "prior-control", "passive", *active, "round-robin", "least-outstanding"]
+            policies = ["prior", "prior-control", "passive", *active, "round-robin", "fifo", "ect", "least-outstanding"]
             status = self.cli("run", *endpoints, "--out-dir", str(out), "--rate", "120", "--deadline", "1",
                               "--inputs", "32", "64", "96", "--outputs", "4", "--n", "6", "--scenarios", "3",
                               "--epochs", "3", "--balanced-mix", "--probe-slot", "1", "--policies", *policies)
@@ -86,7 +86,8 @@ class OnlineExperimentTest(unittest.TestCase):
             result = json.loads((out / "summary.json").read_bytes())
             self.assertEqual(result["status"], "complete")
             self.assertEqual(len(result["epochs"]), len(policies) * 3)
-            self.assertEqual(len(result["comparisons"]), 24)
+            self.assertEqual(len(result["comparisons"]), 30)
+            self.assertEqual(result["settings"]["prior_model"], "linear")
             self.assertTrue(all(row["router_drained"] and row["successes"] == 6 for row in result["epochs"]))
             self.assertTrue(all(row["workload_counts"] == {"32x4": 2, "64x4": 2, "96x4": 2}
                                 for row in result["epochs"]))
@@ -94,12 +95,13 @@ class OnlineExperimentTest(unittest.TestCase):
             self.assertEqual({row["policy"] for row in probes}, set(active))
             self.assertEqual(len(probes), 8)
             self.assertTrue(all(row["epoch"] in (0, 1) and row["probe"]["accepted"] for row in probes))
-            self.assertEqual(sum(len(worker.posts) for worker in workers), 12 + 162 + 8)
+            self.assertEqual(sum(len(worker.posts) for worker in workers), 12 + 198 + 8)
             self.assertTrue(all(worker.peak == 1 for worker in workers))
             initial = (out / "prior.json").read_bytes()
             self.assertTrue(all((out / f"r00-{policy}-e00.profile.json").read_bytes() == initial
                                 for policy in policies))
             self.assertEqual((out / "r00-prior-e01.profile.json").read_bytes(), initial)
+            self.assertEqual((out / "r00-ect-e01.profile.json").read_bytes(), initial)
             self.assertNotEqual((out / "r00-passive-e01.profile.json").read_bytes(), initial)
             order = json.loads((out / "r00-round-robin-e00.routing.json").read_bytes())
             self.assertEqual([row["endpoint"] for row in order], ["w0", "w1", "w2", "w3", "w0", "w1"])

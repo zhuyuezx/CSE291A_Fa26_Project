@@ -17,6 +17,7 @@ class Job:
     service_s: float
     workload: str
     started: float | None = None
+    admission_wait_s: float = 0.0
 
 
 class Router:
@@ -24,15 +25,26 @@ class Router:
         self.endpoints = endpoints
         self.policy = policy
         self.queues = {name: deque() for name in endpoints}
+        self.pending = deque()
         self.changed = Condition()
         self.turn = 0
         self.audit = audit
 
     def reserve(self, workload, request_id=None):
         with self.changed:
-            now = time.monotonic()
             service = {name: endpoint["service_s"][workload]
                        for name, endpoint in self.endpoints.items()}
+            admission_wait_s = 0.0
+            if self.policy == "fifo":
+                ticket = object()
+                self.pending.append(ticket)
+                start_wait = time.perf_counter()
+                self.changed.wait_for(lambda: self.pending[0] is ticket and any(not q for q in self.queues.values()))
+                admission_wait_s = time.perf_counter() - start_wait
+                self.pending.popleft()
+                self.changed.notify_all()
+
+            now = time.monotonic()
             scores = {}
             for name, queue in self.queues.items():
                 queued = sum(job.service_s for job in queue)
@@ -41,6 +53,8 @@ class Router:
                 scores[name] = queued + service[name]
             if self.policy == "ect":
                 name = min(scores, key=scores.get)
+            elif self.policy == "fifo":
+                name = next(name for name, queue in self.queues.items() if not queue)
             elif self.policy == "least-outstanding":
                 name = min(self.queues, key=lambda n: len(self.queues[n]))
             elif self.policy == "round-robin":
@@ -60,7 +74,7 @@ class Router:
                         for key, queue in self.queues.items()
                     },
                 })
-            job = Job(service[name], workload)
+            job = Job(service[name], workload, admission_wait_s=admission_wait_s)
             self.queues[name].append(job)
             return name, job, scores[name]
 
@@ -105,7 +119,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("stream must be true")
             decision_start = time.perf_counter()
             endpoint, job, estimate = router.reserve(workload, self.headers.get("X-Pilot-Request-Id"))
-            decision_s = time.perf_counter() - decision_start
+            decision_s = max(0.0, time.perf_counter() - decision_start - job.admission_wait_s)
         except (AttributeError, KeyError, TypeError, ValueError) as exc:
             self.send_error(400, str(exc))
             return
@@ -139,7 +153,7 @@ def main():
     parser.add_argument("--port", default=8090, type=int)
     args = parser.parse_args()
     endpoints = json.loads(args.profile.read_text(encoding="utf-8"))
-    if not endpoints or args.policy not in {*endpoints, "ect", "least-outstanding", "round-robin"}:
+    if not endpoints or args.policy not in {*endpoints, "ect", "fifo", "least-outstanding", "round-robin"}:
         parser.error("expected a nonempty profile and a named endpoint or supported policy")
     with ThreadingHTTPServer((args.host, args.port), Handler) as server:
         server.router = Router(endpoints, args.policy)

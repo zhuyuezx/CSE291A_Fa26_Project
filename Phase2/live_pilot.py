@@ -51,7 +51,7 @@ def replay(args, trace, profile, policy):
             router = server.router
             with router.changed:
                 summary["router_drained"] = router.changed.wait_for(
-                    lambda: all(not queue for queue in router.queues.values()), timeout=5
+                    lambda: not router.pending and all(not queue for queue in router.queues.values()), timeout=5
                 )
                 return summary, list(audit) if audit is not None else None
         finally:
@@ -193,9 +193,9 @@ def main():
     if args.reps < 1:
         parser.error("replays must be repeated at least once")
     profile = json.loads(args.profile.read_text(encoding="utf-8"))
-    if len(profile) < 2 or {"ect", "round-robin", "least-outstanding"} & set(profile):
+    if len(profile) < 2 or {"ect", "round-robin", "fifo", "least-outstanding"} & set(profile):
         parser.error("provide at least two endpoint names distinct from router policy names")
-    defaults = ["ect-sparse", "ect-dense", "round-robin", "least-outstanding",
+    defaults = ["ect-sparse", "ect-dense", "round-robin", "fifo", "least-outstanding",
                 *(f"fixed:{name}" for name in profile)]
     policies = args.policies or defaults
     choices = [*defaults, "ect-dense-control"]
