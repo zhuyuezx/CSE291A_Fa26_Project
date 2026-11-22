@@ -36,6 +36,35 @@ class ReplayTests(unittest.TestCase):
         self.assertAlmostEqual(sum(row["e2e_s"] for row in slower_first), 9.7)
         self.assertTrue(all(row["fixed_state_regret_s"] == 0 for row in slower_first[1:]))
 
+    def test_probe_ranking_changes_when_later_queues_are_included(self):
+        costs = {
+            "A": {"burst-first": 1.0, "long": 3.0, "short": 1.0, "isolated": 1.0},
+            "B": {"burst-first": 1.2, "long": 5.0, "short": 1.2, "isolated": 1.3},
+        }
+        trace = [Request(0.0, "burst-first"), Request(0.1, "long"),
+                 Request(0.2, "short"), Request(0.3, "short"), Request(10.0, "isolated")]
+        actual = [{worker: cells[request.workload] for worker, cells in costs.items()}
+                  for request in trace]
+        prior = {"A": dict(costs["A"], isolated=1.4), "B": costs["B"]}
+        prior["A"]["burst-first"] = 1.3
+        baseline = replay(trace, actual, prior)
+
+        # Both probes run for one second on idle worker A before the trace.
+        isolated_probe = replay(trace, actual, {**prior, "A": dict(prior["A"], isolated=1.0)})
+        burst_probe = replay(trace, actual, {**prior, "A": {**prior["A"], "burst-first": 1.0}})
+
+        immediate_isolated = baseline[4]["e2e_s"] - isolated_probe[4]["e2e_s"]
+        immediate_burst = baseline[0]["e2e_s"] - burst_probe[0]["e2e_s"]
+        baseline_total = sum(row["e2e_s"] for row in baseline)
+        trajectory_isolated = baseline_total - sum(row["e2e_s"] for row in isolated_probe)
+        trajectory_burst = baseline_total - sum(row["e2e_s"] for row in burst_probe)
+        self.assertAlmostEqual(immediate_isolated, 0.3)
+        self.assertAlmostEqual(immediate_burst, 0.2)
+        self.assertAlmostEqual(trajectory_isolated, 0.3)
+        self.assertAlmostEqual(trajectory_burst, 1.3)
+        self.assertGreater(immediate_isolated, immediate_burst)
+        self.assertGreater(trajectory_burst, trajectory_isolated)
+
     def test_calibration_never_reads_the_evaluation_sample(self):
         profile = {
             "A": {"samples": {"short": [
