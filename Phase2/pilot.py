@@ -100,6 +100,10 @@ def measure(url, body, on_first_token=None, request_id=None, *, read_timeout=180
                             count = (event.get("usage") or {}).get(usage)
                         if count is not None:
                             record[field] = count
+                    for field, timing in (("prefill_ms", "prompt_ms"), ("decode_ms", "predicted_ms")):
+                        duration = (event.get("timings") or {}).get(timing)
+                        if duration is not None:
+                            record[field] = duration
                     continue
                 if event.get("content") and record["ttft_s"] is None:
                     record["ttft_s"] = time.perf_counter() - start
@@ -215,13 +219,22 @@ def load(args, trace=None):
         index, arrival, workload, body = entry
         time.sleep(max(0, start + arrival - time.perf_counter()))
         sent = time.perf_counter() - start
+        sent_unix = time.time()
         request_id = index if getattr(args, "audit_routing", False) else None
         result = measure(args.url, dict(body, workload=workload), request_id=request_id,
                          read_timeout=getattr(args, "client_read_timeout", 180))
-        return dict(result, request_id=index, workload=workload, arrival_s=arrival,
-                    sent_s=sent, max_output_tokens=body.get("n_predict", body.get("max_tokens")),
-                    release_lag_s=max(0.0, sent - arrival),
-                    turnaround_s=max(0.0, sent - arrival) + result["e2e_s"])
+        lag = max(0.0, sent - arrival)
+        row = dict(result, request_id=index, workload=workload, arrival_s=arrival, sent_s=sent,
+                   sent_unix_s=sent_unix, max_output_tokens=body.get("n_predict", body.get("max_tokens")),
+                   release_lag_s=lag, turnaround_s=lag + result["e2e_s"])
+        metadata = getattr(args, "request_metadata", None)
+        if metadata is not None:
+            row.update(metadata[index])
+        if result["ok"]:
+            row["scheduled_ttft_s"] = lag + result["ttft_s"]
+            if result["output_tokens"] > 1:
+                row["inter_token_s"] = (result["e2e_s"] - result["ttft_s"]) / (result["output_tokens"] - 1)
+        return row
 
     start = time.perf_counter()
     progress = getattr(args, "progress_path", None)

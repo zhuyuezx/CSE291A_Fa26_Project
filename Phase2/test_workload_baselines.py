@@ -8,10 +8,44 @@ import unittest
 from unittest.mock import patch
 
 from test_online_experiment import fake_fleet
-from workload_baselines import main, ROOT
+from workload_baselines import distribution, main, ROOT
 
 
 class WorkloadBaselineTest(unittest.TestCase):
+    def test_resuming_frozen_plan_keeps_one_metric_row_per_policy_and_request(self):
+        with fake_fleet(2) as (workers, entries), TemporaryDirectory() as directory:
+            endpoints = [entry.replace("w0=", "C1=").replace("w1=", "C2=") for entry in entries]
+            folder = Path(directory)
+            common = ["workload_baselines.py", *endpoints, "--rate", "100", "--deadline", "2",
+                      "--policies", "round-robin", "fifo"]
+
+            def invoke(*args):
+                with patch.object(sys, "argv", [*common, *args]), redirect_stdout(io.StringIO()):
+                    main()
+
+            plan = folder / "plan"
+            invoke("--out-dir", str(plan), "--n", "6", "--plan-only")
+            target = folder / "runs"
+            replay = ("--out-dir", str(target), "--trace-plan", str(plan / "trace-plan.json"), "--block-size", "2")
+            invoke(*replay, "--n", "2")
+            retry = target / "block-000002-000004-001"
+            retry.mkdir()
+            (retry / "summary.json").write_text('{"status":"aborted"}', encoding="utf-8")
+            invoke(*replay, "--n", "5")
+            invoke(*replay, "--n", "5")
+            report = json.loads((target / "summary.json").read_bytes())
+            self.assertEqual(report["completed_per_policy"], 5)
+            self.assertIn("block-000002-000004-002", report["blocks"])
+            self.assertEqual(sum(len(worker.posts) for worker in workers), 10)
+            for policy in ("round-robin", "fifo"):
+                rows = [row for block in report["blocks"]
+                        for row in json.loads((target / block / f"{policy}.json").read_bytes())["requests"]]
+                self.assertEqual([row["request_id"] for row in rows], list(range(5)))
+                metrics = report["metrics"][policy]["overall"]
+                self.assertEqual(metrics["attempts"], 5)
+                self.assertEqual(metrics["turnaround_s"], distribution(row["turnaround_s"] for row in rows))
+                self.assertTrue(all("scheduled_ttft_s" in row and "class" in row for row in rows))
+
     def test_all_policies_send_same_original_test_messages(self):
         with fake_fleet(2) as (workers, entries), TemporaryDirectory() as directory:
             endpoints = [entry.replace("w0=", "C1=").replace("w1=", "C2=") for entry in entries]
