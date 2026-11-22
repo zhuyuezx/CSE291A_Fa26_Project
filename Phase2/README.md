@@ -148,6 +148,8 @@ Use `--audit-routing` for diagnostic runs. Each replay saves the actual reservat
 
 ## Offline calibration checks
 
+The research claim and closest-work comparison are in [NOVELTY.md](NOVELTY.md).
+
 Use the same captured arrival trace and independent queue trajectories for each replay. The simulator uses a held-out measured service sample for every request. Its one-step oracle can see the realized times in its own queue and serves as a diagnostic reference. The checked-in inputs contain the 18 single-request measurements and the 12-request bursty schedule from the Windows pilot. These commands can reproduce the replay without running llama.cpp or provisioning AWS.
 
 ```powershell
@@ -158,3 +160,13 @@ python Phase2/calibration_sweep.py --profile Phase2/data/laptop-profile-snapshot
 ```
 
 The four-endpoint case duplicates measured service distributions and labels the synthetic replicas in its output. Use the simulator to test mechanisms and then compare it with independent AWS replays before drawing hardware or deployment conclusions.
+
+### Probe acquisition replay
+
+The archived EC2 timing grid is reduced to matched token counts and elapsed times. To reproduce the one-update comparison without running EC2 or llama.cpp, run this from the repository root:
+
+```powershell
+python Phase2/acquisition.py --grid Phase2/data/ec2-pilot-grid-snapshot.json --out models/phase2/pilot-results/acquisition-ec2.json
+```
+
+The output records each paired trace, its selected probes and costs, scores, metrics, and assignments. The two prompt repetitions rotate through the calibration and evaluation folds. The evaluation traces use a separate random stream from the traces used to score probes. See the setup and results in [NOVELTY.md](NOVELTY.md#first-replay-using-the-ec2-measurements).

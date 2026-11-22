@@ -20,10 +20,14 @@ class Request:
 class Job:
     start_s: float
     finish_s: float
-    predicted_service_s: float
+    workload: str
 
 
-def replay(requests, realized, estimates, policy="ect", force_first=None):
+def remaining_work(queued, estimates):
+    return sum(max(0.0, estimates[workload] - elapsed) for workload, elapsed in queued)
+
+
+def replay(requests, realized, estimates, policy="ect", force_first=None, *, capture_state=False):
     """Use completions for queue observation. Only the oracle sees future service."""
     if not requests or len(requests) != len(realized) or not estimates:
         raise ValueError("replay requires a nonempty trace, service samples and endpoints")
@@ -44,16 +48,17 @@ def replay(requests, realized, estimates, policy="ect", force_first=None):
             raise ValueError("service times must be finite and positive")
         estimated_completion = {}
         actual_completion = {}
+        queue_state = {}
         for name, queue in queues.items():
             while queue and queue[0].finish_s <= now:
                 queue.popleft()
+            queued = tuple((job.workload, max(0.0, now - job.start_s)) for job in queue)
+            work = remaining_work(queued, estimates[name])
+            queue_state[name] = queued
             if queue:
-                active, *waiting = queue
-                work = max(0.0, active.predicted_service_s - (now - active.start_s))
-                work += sum(job.predicted_service_s for job in waiting)
                 actual_wait = queue[-1].finish_s - now
             else:
-                work = actual_wait = 0.0
+                actual_wait = 0.0
             estimated_completion[name] = work + predicted[name]
             actual_completion[name] = actual_wait + actual[name]
 
@@ -72,7 +77,7 @@ def replay(requests, realized, estimates, policy="ect", force_first=None):
 
         completion = actual_completion[winner]
         wait = completion - actual[winner]
-        queues[winner].append(Job(now + wait, now + completion, predicted[winner]))
+        queues[winner].append(Job(now + wait, now + completion, request.workload))
         rows.append({
             "request_id": index,
             "arrival_s": now,
@@ -84,6 +89,9 @@ def replay(requests, realized, estimates, policy="ect", force_first=None):
             "estimated_completion_s": estimated_completion,
             "fixed_state_regret_s": completion - min(actual_completion.values()),
         })
+        if capture_state:
+            rows[-1]["queue_state"] = queue_state
+            rows[-1]["actual_completion_s"] = actual_completion
     return rows
 
 

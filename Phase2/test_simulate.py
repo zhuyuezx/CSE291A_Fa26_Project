@@ -1,5 +1,6 @@
 import unittest
 
+from acquisition import experiment, score_probes
 from simulate import Request, replay, run
 
 
@@ -65,6 +66,16 @@ class ReplayTests(unittest.TestCase):
         self.assertGreater(immediate_isolated, immediate_burst)
         self.assertGreater(trajectory_burst, trajectory_isolated)
 
+        candidates = [("A", "isolated"), ("A", "burst-first")]
+        scores = score_probes(prior, candidates, [(trace, costs)], slot_s=1.0)
+        self.assertEqual(max(scores, key=lambda cell: scores[cell]["fixed-state"]), candidates[0])
+        self.assertEqual(max(scores, key=lambda cell: scores[cell]["queue-rollout"]), candidates[1])
+        expired = score_probes(prior, candidates, [(trace, costs)], slot_s=0.5)
+        for values in expired.values():
+            self.assertEqual(values["expected_device_s"], 0.5)
+            self.assertEqual(values["fixed-state"], 0.0)
+            self.assertEqual(values["queue-rollout"], 0.0)
+
     def test_calibration_never_reads_the_evaluation_sample(self):
         profile = {
             "A": {"samples": {"short": [
@@ -78,6 +89,21 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(runs["sparse-ect"]["requests"][0]["endpoint"], "A")
         self.assertEqual(runs["dense-ect"]["requests"][0]["endpoint"], "A")
         self.assertEqual(runs["oracle-ect"]["requests"][0]["endpoint"], "B")
+
+    def test_probe_selection_uses_only_revealed_prior_cells(self):
+        shapes = [(x, 1) for x in (1, 2, 3)]
+        calibration = {worker: dict(zip(shapes, times))
+                       for worker, times in (("A", (1.0, 2.0, 3.0)), ("B", (2.1, 3.1, 4.1)))}
+        changed_calibration = {worker: {**cells, shapes[0]: 9.0} for worker, cells in calibration.items()}
+        changed_evaluation = {worker: {shape: 2 * time for shape, time in cells.items()}
+                              for worker, cells in calibration.items()}
+        args = (shapes, [1, 2, 3], [1.0], 16, 4, 1, 10.0, 10.0, 0)
+        baseline = next(experiment({0: calibration, 1: calibration}, *args))
+        changed = next(experiment({0: changed_calibration, 1: changed_evaluation}, *args))
+        self.assertEqual(baseline["scores"], changed["scores"])
+        for policy in baseline["runs"]:
+            self.assertEqual(baseline["runs"][policy]["probe"], changed["runs"][policy]["probe"])
+        self.assertNotEqual(baseline["runs"]["prior"]["mean_e2e_s"], changed["runs"]["prior"]["mean_e2e_s"])
 
 
 if __name__ == "__main__":
