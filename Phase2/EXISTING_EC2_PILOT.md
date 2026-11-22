@@ -68,3 +68,39 @@ A separate eight-request burst trace used seed 41, four short requests, three lo
 | Dense-profile ECT | 9.56 s | 8/8 |
 
 ECT had a 5.30 s lower maximum response time than round robin on this trace. This is one held-out trace with eight requests per policy. Repeated traces, additional mixtures, and a matched serving configuration are needed to estimate the deployment effect and test generalization.
+## Two-CPU batch-learning comparison
+
+### Setup
+
+The November 21, 2026 runs used the existing `c7g.xlarge` and `c7i.xlarge` endpoints at four and two inference threads, respectively. Both reported four configured server slots, with the harness admitting one active request per device. The two workers had identical SHA-256 digests for `Qwen3.5-2B-Q4_K_M.gguf`. The router and generator ran on the local PC through a dedicated SSH tunnel to each worker. End-to-end measurements include those tunnels and reflect these two deployed configurations.
+
+Both runs targeted 128, 512, and 1024 input tokens and generated exactly 24 or 64 output tokens. The common prior used one matched calibration observation at each 128- and 1024-token anchor, per device and output length. The active policies each reserved one 25-device-second probe slot to measure the withheld 512-token band between two bursts of six requests. The finite offered rate was 0.38 requests/s and the deadline was 25 seconds. Each policy replayed identical scheduled arrivals and request bodies within a run. [Runner](online_experiment.py) · [Commands](README.md#batch-learning-on-existing-instances)
+
+The first run's isolated 128-input/24-output observations were 2.76 s on Arm and 3.51 s on Intel. At 1024 input tokens and 24 output tokens the order reversed, with 13.63 s on Arm and 8.87 s on Intel. These are individual calibration observations.
+
+### Initial policy comparison
+
+All 84 routed requests completed, as did both probes. The table reports the second batch. Its six requests make the nearest-rank p95 equal to the sample maximum.
+
+| Policy | Mean scheduled-arrival-to-completion time | Slowest request | Within 25 s |
+| --- | ---: | ---: | ---: |
+| Round robin | 8.92 s | 15.36 s | 6/6 |
+| Least outstanding | 9.12 s | 19.17 s | 6/6 |
+| ECT with fixed prior | 8.82 s | 15.15 s | 6/6 |
+| Fixed prior repeat | 8.85 s | 15.23 s | 6/6 |
+| ECT with passive batch update | 8.82 s | 15.17 s | 6/6 |
+| ECT with fixed-state probe selection | 8.83 s | 15.23 s | 6/6 |
+| ECT with queue replay probe selection | 9.03 s | 15.48 s | 6/6 |
+
+Fixed-state selected Arm at `512×24` and spent 6.81 device-seconds. Queue replay selected Intel at `512×24` and spent 5.56 device-seconds. The second batch happened to contain zero requests in the 512-token band. The acquired observations update only the measured input/output cell, so they provide no direct routing benefit on that batch. The fixed-state and queue replay runs reserved the second-batch requests in different orders. This motivates using `--balanced-mix` to cover each shape and comparing the two updated tables on the exact same observed queue states.
+
+### Balanced measurement-selection comparison
+
+Seed 29 used `--balanced-mix` and included all six request shapes in each batch. All 24 routed requests and both probes completed. Both selectors measured the Intel `512×64` cell. Their second-batch reservation order and all six dispatches were identical.
+
+| Policy | Probe device-seconds | Mean scheduled-arrival-to-completion time | Slowest request | Within 25 s |
+| --- | ---: | ---: | ---: | ---: |
+| ECT with fixed-state probe selection | 10.20 | 11.17 s | 16.47 s | 6/6 |
+| ECT with queue replay probe selection | 10.15 | 11.27 s | 16.44 s | 6/6 |
+
+Reconstructing each model after passive learning and then adding its probe reproduces the saved snapshots and dispatch scores. Within each policy, comparing its passive-only table and probe-updated table changes zero choices on its six post-update states. Comparing the two post-update tables on the combined recorded states also changes zero of 12 choices. The observed latency differences therefore offer no evidence of a routing gain from queue replay in this run. The first batch, with an identical prior, already had a 0.09 s absolute difference in the slowest request. Each block contains a single instance of each evaluation shape, which limits tail-latency interpretation.

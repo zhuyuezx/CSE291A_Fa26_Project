@@ -20,7 +20,9 @@ from simulate import Request
 
 
 ACTIVE = ("uniform", "uncertainty", "fixed-state", "queue-rollout")
-POLICIES = ("prior", "passive", *ACTIVE, "prior-control")
+DEFAULT_POLICIES = ("prior", "passive", *ACTIVE)
+ROUTING_BASELINES = ("round-robin", "least-outstanding")
+POLICIES = (*DEFAULT_POLICIES, "prior-control", *ROUTING_BASELINES)
 
 
 def write_json(path, value):
@@ -153,9 +155,13 @@ def evaluation_trace(args, workloads, repeat, epoch):
     scale = (args.n - 1) / (args.rate * (times[-1] - times[0]))
     rng = random.Random(prefix + ":workloads")
     names = tuple(workloads)
+    if args.balanced_mix:
+        mix = list(names) * (args.n // len(names)) + rng.sample(names, args.n % len(names))
+        rng.shuffle(mix)
+    else:
+        mix = [rng.choice(names) for _ in times]
     trace = []
-    for index, when in enumerate(times):
-        workload = rng.choice(names)
+    for index, (when, workload) in enumerate(zip(times, mix)):
         body = grid_body(*workloads[workload], f"{prefix}:{index}")
         trace.append((index, (when - times[0]) * scale, workload, body))
     return trace
@@ -179,7 +185,8 @@ def run_policy(args, endpoints, workloads, prior, missing, repeat, policy, trace
         print(f"Repeat {repeat + 1}: {policy}, epoch {epoch + 1}/{args.epochs}", flush=True)
         live = argparse.Namespace(**{**vars(args), "out": out, "mix": None,
                                     "audit_routing": True, "match_trace_rate": True})
-        summary, states = replay(live, trace, profile, "ect")
+        dispatch = policy if policy in ROUTING_BASELINES else "ect"
+        summary, states = replay(live, trace, profile, dispatch)
         audit = out.with_suffix(".routing.json")
         write_json(audit, states)
         row = dict(summary, repeat=repeat, epoch=epoch, policy=policy, trace_file=out.name,
@@ -197,7 +204,7 @@ def run_policy(args, endpoints, workloads, prior, missing, repeat, policy, trace
         row.update(mean_turnaround_s=mean(item["turnaround_s"] for item in records),
                    assignments=dict(Counter(item["endpoint"] for item in records)))
         persist()
-        if epoch == args.epochs - 1 or policy in ("prior", "prior-control"):
+        if epoch == args.epochs - 1 or policy not in (*ACTIVE, "passive"):
             continue
         estimates = learner.publish(observations)
         if policy not in ACTIVE:
@@ -262,8 +269,8 @@ def run(args, endpoints):
             for policy in order:
                 policies[policy] = run_policy(args, endpoints, workloads, prior, missing, repeat,
                                               policy, traces, expected_tokens, manifest, persist)
-            for left, right in (("queue-rollout", "fixed-state"), ("queue-rollout", "passive"),
-                                ("prior", "prior-control")):
+            comparators = ("fixed-state", "passive", "prior", "uniform", "uncertainty", *ROUTING_BASELINES)
+            for left, right in (("prior", "prior-control"), *(("queue-rollout", p) for p in comparators)):
                 if left in policies and right in policies:
                     for epoch, (a, b) in enumerate(zip(policies[left], policies[right])):
                         paired = paired_comparison(args.out_dir, a, b)
@@ -297,13 +304,14 @@ def main():
     live.add_argument("--anchor-reps", type=int, default=1)
     live.add_argument("--inputs", nargs=3, type=int, default=[128, 512, 1024])
     live.add_argument("--outputs", nargs="+", type=int, default=[24, 128])
+    live.add_argument("--balanced-mix", action="store_true", help="cover every shape in each epoch")
     live.add_argument("--pattern", choices=("poisson", "bursty"), default="bursty")
     live.add_argument("--cv", type=float, default=3.0)
     live.add_argument("--window", type=int, default=8, help="recent observations retained per worker and shape")
     live.add_argument("--horizon", type=int, default=24)
     live.add_argument("--scenarios", type=int, default=48)
     live.add_argument("--probe-slot", type=float, default=25.0, help="device-time limit for each scheduled probe")
-    live.add_argument("--policies", nargs="+", choices=POLICIES, default=list(POLICIES[:-1]))
+    live.add_argument("--policies", nargs="+", choices=POLICIES, default=list(DEFAULT_POLICIES))
     live.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
     try:
@@ -319,6 +327,8 @@ def main():
             or any(not math.isfinite(x) or x <= 0 for x in (args.rate, args.deadline, args.cv, args.probe_slot))
             or any(len(set(items)) != len(items) for items in (args.inputs, args.outputs, args.policies))):
         parser.error("use at least two endpoints, requests, and epochs, with positive settings and unique shapes/policies")
+    if args.balanced_mix and args.n < len(args.inputs) * len(args.outputs):
+        parser.error("--balanced-mix requires at least one request per input/output shape in each epoch")
     args.inputs.sort()
     args.outputs.sort()
     try:

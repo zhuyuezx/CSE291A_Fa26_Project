@@ -77,27 +77,32 @@ class OnlineExperimentTest(unittest.TestCase):
             self.assertEqual(self.cli("check", *endpoints), 0)
             self.assertTrue(all(not worker.posts for worker in workers))
             out = Path(scratch) / "run"
-            policies = ["prior", "prior-control", "passive", "uniform", "uncertainty", "fixed-state", "queue-rollout"]
+            active = ["uniform", "uncertainty", "fixed-state", "queue-rollout"]
+            policies = ["prior", "prior-control", "passive", *active, "round-robin", "least-outstanding"]
             status = self.cli("run", *endpoints, "--out-dir", str(out), "--rate", "120", "--deadline", "1",
                               "--inputs", "32", "64", "96", "--outputs", "4", "--n", "6", "--scenarios", "3",
-                              "--epochs", "3", "--probe-slot", "1", "--policies", *policies)
+                              "--epochs", "3", "--balanced-mix", "--probe-slot", "1", "--policies", *policies)
             self.assertEqual(status, 0)
             result = json.loads((out / "summary.json").read_bytes())
             self.assertEqual(result["status"], "complete")
             self.assertEqual(len(result["epochs"]), len(policies) * 3)
-            self.assertEqual(len(result["comparisons"]), 9)
+            self.assertEqual(len(result["comparisons"]), 24)
             self.assertTrue(all(row["router_drained"] and row["successes"] == 6 for row in result["epochs"]))
+            self.assertTrue(all(row["workload_counts"] == {"32x4": 2, "64x4": 2, "96x4": 2}
+                                for row in result["epochs"]))
             probes = [row for row in result["epochs"] if row["probe"] is not None]
-            self.assertEqual({row["policy"] for row in probes}, set(policies[3:]))
+            self.assertEqual({row["policy"] for row in probes}, set(active))
             self.assertEqual(len(probes), 8)
             self.assertTrue(all(row["epoch"] in (0, 1) and row["probe"]["accepted"] for row in probes))
-            self.assertEqual(sum(len(worker.posts) for worker in workers), 12 + 126 + 8)
+            self.assertEqual(sum(len(worker.posts) for worker in workers), 12 + 162 + 8)
             self.assertTrue(all(worker.peak == 1 for worker in workers))
             initial = (out / "prior.json").read_bytes()
             self.assertTrue(all((out / f"r00-{policy}-e00.profile.json").read_bytes() == initial
                                 for policy in policies))
             self.assertEqual((out / "r00-prior-e01.profile.json").read_bytes(), initial)
             self.assertNotEqual((out / "r00-passive-e01.profile.json").read_bytes(), initial)
+            order = json.loads((out / "r00-round-robin-e00.routing.json").read_bytes())
+            self.assertEqual([row["endpoint"] for row in order], ["w0", "w1", "w2", "w3", "w0", "w1"])
 
     def test_failed_health_or_expensive_probe_does_not_start_more_work(self):
         with fake_fleet(2) as (workers, endpoints), TemporaryDirectory() as scratch:
