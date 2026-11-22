@@ -230,3 +230,19 @@ python Phase2/continual_routing.py "${endpoints[@]}" \
 ```
 
 The report records how many requests saw each version, the number consumed by completed updates, and the pending count. Compare the full traces and later segments using each request's recorded version or its planned arrival. The HTTP replay runner keeps request data for paired analysis and is sized for laboratory runs. The learner maintains small sufficient statistics per worker across updates.
+
+## Baselines on the team's request pool
+
+[The workload pool](data/workloads/stats.md) and [mix definitions](data/workloads/mixes.json) come from team `main` at `d974d5db3bff06febf37fe71878beab2f68d7e9b`. The pool has 3,105 rows and 11 classes. It includes the chat messages, token budgets, precomputed prompt lengths, and, for scored classes, references. [workload_baselines.py](workload_baselines.py) draws distinct held-out `test` rows. It forwards their original messages through `/v1/chat/completions`, keeps EOS enabled, and reports unavailable classes. Multiturn rows contain separate user turns and require session replay. The current runner covers the ten classes with complete single-request chat messages. RAG rows already include context text.
+
+Run under the existing fleet lock on the router. Round Robin, global FIFO, and fixed ECT share the exact same scheduled arrivals and payloads, with one active request per CPU. Fixed ECT uses the team's per-device fitted cost profiles. It uses the pool's known prompt length, a 15-token chat template allowance, and half the requested output budget as the expected output length. These estimates stay fixed across the run. The runner logs each request's queue time, first token and completion time, output length, and finish reason. The reference fields stay out of the payload and the baseline measures latency and reliability.
+
+```bash
+fleet-run fengfei-workloads /opt/fleet/venv/bin/python Phase2/workload_baselines.py \
+  --endpoint "C1=$CPU_ARM_URL" --endpoint "C2=$CPU_X86_URL" \
+  --out-dir results/workload-baselines --mix dev-balanced \
+  --classes chat code math knowledge rag_short rag_multihop --cover-classes \
+  --n 6 --rate 0.35 --deadline 25 --generation-cap 48 --seed 21
+```
+
+Use `--generation-cap` for short protocol checks. Omitting that option preserves each pool row's output budget. The run saves the selected IDs and effective budgets in `trace-plan.json`, per-policy request records, and paired metrics in `summary.json`.

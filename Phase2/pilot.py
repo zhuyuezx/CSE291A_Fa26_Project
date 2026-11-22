@@ -53,8 +53,11 @@ def measure(url, body, on_first_token=None, request_id=None):
     start = time.perf_counter()
     record = {"ok": False, "ttft_s": None, "sse_line_bytes": 0}
     headers = {"X-Pilot-Request-Id": str(request_id)} if request_id is not None else None
+    chat = "messages" in body
+    route = "/v1/chat/completions" if chat else "/completion"
+    text = []
     try:
-        with requests.post(url.rstrip("/") + "/completion", json=body, headers=headers,
+        with requests.post(url.rstrip("/") + route, json=body, headers=headers,
                            stream=True, timeout=(5, 180)) as response:
             record["endpoint"] = response.headers.get("X-Endpoint")
             record["client_request_body_bytes"] = len(response.request.body)
@@ -72,7 +75,30 @@ def measure(url, body, on_first_token=None, request_id=None):
                 record["sse_line_bytes"] += len(line)
                 if not line.startswith(b"data:"):
                     continue
+                if line[5:].strip() == b"[DONE]":
+                    break
                 event = json.loads(line[5:])
+                if chat:
+                    choices = event.get("choices") or []
+                    choice = choices[0] if choices else {}
+                    delta = choice.get("delta") or {}
+                    if delta.get("content"):
+                        text.append(delta["content"])
+                    if record["ttft_s"] is None and any(delta.get(key) for key in
+                            ("content", "reasoning_content", "tool_calls", "refusal")):
+                        record["ttft_s"] = time.perf_counter() - start
+                        if on_first_token is not None:
+                            on_first_token()
+                    if choice.get("finish_reason"):
+                        record["finish_reason"] = choice["finish_reason"]
+                    for field, timing, usage in (("prompt_tokens", "prompt_n", "prompt_tokens"),
+                                                  ("output_tokens", "predicted_n", "completion_tokens")):
+                        count = (event.get("timings") or {}).get(timing)
+                        if count is None:
+                            count = (event.get("usage") or {}).get(usage)
+                        if count is not None:
+                            record[field] = count
+                    continue
                 if event.get("content") and record["ttft_s"] is None:
                     record["ttft_s"] = time.perf_counter() - start
                     if on_first_token is not None:
@@ -87,6 +113,10 @@ def measure(url, body, on_first_token=None, request_id=None):
                         decode_ms=timings["predicted_ms"],
                     )
                     break
+            if chat:
+                record.update(response_text="".join(text), ok=(record["ttft_s"] is not None
+                              and "finish_reason" in record and "prompt_tokens" in record
+                              and record.get("output_tokens", 0) > 0))
         if not record["ok"]:
             record["error"] = "stream ended without tokens and final timings"
     except (requests.RequestException, ValueError, KeyError) as exc:
@@ -184,7 +214,7 @@ def load(args, trace=None):
         request_id = index if getattr(args, "audit_routing", False) else None
         result = measure(args.url, dict(body, workload=workload), request_id=request_id)
         return dict(result, request_id=index, workload=workload, arrival_s=arrival,
-                    sent_s=sent, max_output_tokens=body["n_predict"],
+                    sent_s=sent, max_output_tokens=body.get("n_predict", body.get("max_tokens")),
                     release_lag_s=max(0.0, sent - arrival),
                     turnaround_s=max(0.0, sent - arrival) + result["e2e_s"])
 

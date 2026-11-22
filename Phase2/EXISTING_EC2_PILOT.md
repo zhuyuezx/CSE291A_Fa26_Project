@@ -104,3 +104,17 @@ Seed 29 used `--balanced-mix` and included all six request shapes in each batch.
 | ECT with queue replay probe selection | 10.15 | 11.27 s | 16.44 s | 6/6 |
 
 Reconstructing each model after passive learning and then adding its probe reproduces the saved snapshots and dispatch scores. Within each policy, comparing its passive-only table and probe-updated table changes zero choices on its six post-update states. Comparing the two post-update tables on the combined recorded states also changes zero of 12 choices. The observed latency differences therefore offer no evidence of a routing gain from queue replay in this run. The first batch, with an identical prior, already had a 0.09 s absolute difference in the slowest request. Each block contains a single instance of each evaluation shape, which limits tail-latency interpretation.
+
+## Held-out request-pool baselines
+
+The router replayed six original messages from the team's [held-out pool](data/workloads/stats.md), one each for `chat`, `code`, `math`, `knowledge`, `rag_short`, and `rag_multihop`. The seed was 21 and the bursty trace realized 0.35 arrivals/s. All policies used the same planned arrivals. The experiment held the team fleet lock on the router and sent inference to C1 and C2 only, with one active request per worker. Fixed ECT used the team's fitted single-request service profiles and the fixed generation-budget prior. [Protocol and runner](README.md#baselines-on-the-teams-request-pool)
+
+The 48-token-capped protocol check completed 18/18 requests, with three length-limited outputs under each policy. The main replay restored each request's original generation budget and completed another 18/18 requests. All responses in the main replay ended naturally. The figures measure time from scheduled arrival through completion.
+
+| Policy | Mean latency | Slowest of six | Within 25 s |
+| --- | ---: | ---: | ---: |
+| Round Robin | 22.16 s | 57.83 s | 5/6 |
+| Global FIFO | 18.04 s | 33.10 s | 5/6 |
+| Fixed ECT | 14.82 s | 38.59 s | 4/6 |
+
+Fixed ECT had the lowest mean on this trace. Global FIFO had the fastest slowest request. The code response used 231 output tokens under all three policies. Fixed ECT sent it to C1, where it finished in 11.87 s, while FIFO and Round Robin sent it to C2 and took about 23.4 s. The longest chat request generated 497 tokens on C1 and 477 on C2. These observations come from one six-request trace, where nearest-rank p95 equals the maximum. The reference fields were held out of the request body. These runs measured routing latency and completion reliability.

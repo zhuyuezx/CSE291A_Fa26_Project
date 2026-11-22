@@ -26,7 +26,7 @@ class FakeWorker(BaseHTTPRequestHandler):
         self.wfile.write(b'{"status":"ok"}' if self.server.ready else b'{"status":"loading"}')
 
     def do_POST(self):
-        if self.path != "/completion":
+        if self.path not in ("/completion", "/v1/chat/completions"):
             self.send_error(404)
             return
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -37,11 +37,20 @@ class FakeWorker(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
             self.end_headers()
-            self.wfile.write(b'data: {"content":"x","stop":false}\n\n')
+            if "messages" in body:
+                self.wfile.write(b'data: {"choices":[{"delta":{"content":"x"}}]}\n\n')
+            else:
+                self.wfile.write(b'data: {"content":"x","stop":false}\n\n')
             self.wfile.flush()
             time.sleep(self.server.delay)
-            final = {"stop": True, "timings": {"prompt_n": len(body["prompt"].split()),
-                     "predicted_n": body["n_predict"], "prompt_ms": 1, "predicted_ms": 2}}
+            if "messages" in body:
+                final = {"choices": [{"finish_reason": "stop"}], "usage": {
+                    "prompt_tokens": len(body["messages"][0]["content"].split()),
+                    "completion_tokens": 1,
+                }}
+            else:
+                final = {"stop": True, "timings": {"prompt_n": len(body["prompt"].split()),
+                         "predicted_n": body["n_predict"], "prompt_ms": 1, "predicted_ms": 2}}
             self.wfile.write(b"data: " + json.dumps(final).encode() + b"\n\n")
         finally:
             self.server.active -= 1

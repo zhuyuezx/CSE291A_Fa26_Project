@@ -119,7 +119,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
-        if self.path != "/completion":
+        if self.path not in ("/completion", "/v1/chat/completions"):
             self.send_error(404)
             return
         router = self.server.router
@@ -143,7 +143,7 @@ class Handler(BaseHTTPRequestHandler):
         sent_headers = False
         completed_at = None
         try:
-            url = router.endpoints[endpoint]["url"].rstrip("/") + "/completion"
+            url = router.endpoints[endpoint]["url"].rstrip("/") + self.path
             with requests.post(url, json=body, stream=True, timeout=(5, 120)) as upstream:
                 upstream.raise_for_status()
                 self.route_headers(200, "text/event-stream", endpoint, queued, estimate,
@@ -153,7 +153,8 @@ class Handler(BaseHTTPRequestHandler):
                 for line in upstream.iter_lines(chunk_size=None):
                     self.wfile.write(line + b"\n")
                     self.wfile.flush()
-                    if router.track_outcomes and line.startswith(b"data:") and b'"timings"' in line:
+                    if (router.track_outcomes and self.path == "/completion"
+                            and line.startswith(b"data:") and b'"timings"' in line):
                         try:
                             event = json.loads(line[5:])
                             generated = event["timings"]["predicted_n"]
