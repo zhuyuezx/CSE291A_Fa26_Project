@@ -1,5 +1,7 @@
 # Selecting calibration probes for future routing queues
 
+This document covers the earlier service-time calibration experiment. The [direct continual-learning runner](README.md#direct-continual-learning) uses a Bayesian model to score devices and updates it every 1,000 eligible completions during continuous traffic. Its frozen Bayesian prior and fixed ECT are separate comparators.
+
 **Research claim to test.** Under a fixed measurement budget, selecting a device and request shape by its expected effect on a sequence of future queue states can improve whole-request routing across heterogeneous devices serving the same LLM. This extends the team's estimated completion time (ECT) router with a measurement-selection policy. ECT still assigns each arriving request to one worker.
 
 ## Closest work

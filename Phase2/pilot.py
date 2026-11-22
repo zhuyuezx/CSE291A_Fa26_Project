@@ -62,6 +62,7 @@ def measure(url, body, on_first_token=None, request_id=None):
                 ("queue_s", "X-Queue-Seconds", float),
                 ("estimated_completion_s", "X-Estimated-Completion-Seconds", float),
                 ("router_decision_s", "X-Router-Decision-Seconds", float),
+                ("model_version", "X-Router-Model-Version", int),
                 ("upstream_request_body_bytes", "X-Upstream-Request-Bytes", int),
             ):
                 if header in response.headers:
@@ -188,7 +189,7 @@ def load(args, trace=None):
                     turnaround_s=max(0.0, sent - arrival) + result["e2e_s"])
 
     start = time.perf_counter()
-    with ThreadPoolExecutor(max_workers=args.n) as pool:
+    with ThreadPoolExecutor(max_workers=min(args.n, getattr(args, "max_inflight", args.n))) as pool:
         records = list(pool.map(send, trace))
     ok = [row for row in records if row["ok"]]
     elapsed = (max(row["sent_s"] + row["e2e_s"] for row in records)

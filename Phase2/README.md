@@ -173,6 +173,8 @@ The output records each paired trace, its selected probes and costs, scores, met
 
 ## Batch learning on existing instances
 
+This runner reproduces the service-time calibration and probe-selection prototype. The [direct continual-learning experiment](#direct-continual-learning) learns the dispatch decision from end-to-end outcomes.
+
 Use the dedicated router to run [online_experiment.py](online_experiment.py) against the workers' existing private llama.cpp HTTP endpoints. The runner uses Python 3.10 or newer and `numpy`, `requests`, `psutil`, and `matplotlib`. It needs the Phase 1 prompt fixture as well as the Python modules. Pack the committed files from the repository root and copy the archive to the router when it is idle.
 
 ```powershell
@@ -213,3 +215,18 @@ An experiment owns its router process and uses quiescent intervals for probes. T
 Use a fresh `--out-dir` for each run. `summary.json` contains the progress, expenses in device-seconds, paired scores, and abort reason. Other files record the common calibration, snapshots, reservation order, and per-request timings. The first epoch shares the exact same snapshot across policies and serves as a repeatability check. Use the later epochs for the post-update comparison. `prior-control` adds an unchanged-policy repeat to measure live replay variability. The driver uses fresh request bodies per epoch and checks matched planned workloads and token counts across policies.
 
 Use `--balanced-mix` with at least as many requests per epoch as shapes to cover each input/output combination in every batch. This ensures the post-update comparison includes the input-length band eligible for probing.
+
+## Direct continual learning
+
+Use [continual_routing.py](continual_routing.py) to compare Round Robin, global FIFO, fixed ECT, a frozen Bayesian model, and the same Bayesian model with continual updates. The prior is trained on a separate Round Robin trace with the same workers. Choose a prior offered rate that produces queueing and check `backlogged_samples` in `bayes-prior.json` for both devices. The features capture target input/output lengths, outstanding requests, queued token lengths, and the elapsed time of an active job. The label is the measured time from router admission through the successful terminal response. The model predicts this time directly for each candidate. The router selects the smallest model score.
+
+The evaluation stream is continuous. Each decision uses the most recent published snapshot. A successful completion contributes its dispatch-time features, selected worker, and actual elapsed time. After every 1,000 eligible completions, the background learner updates the Gaussian linear posterior and publishes a new version. The update retains the previous observations through their sufficient statistics. The old snapshot remains available while training runs. The final incomplete batch stays pending for the run report. Reusing the same offline prior for `bayes-frozen` and `bayes-online` isolates the effect of learning from live completions.
+
+```bash
+python Phase2/continual_routing.py "${endpoints[@]}" \
+  --out-dir results/direct-continual --prior-n 96 --prior-rate "$PRIOR_RPS" \
+  --n 3000 --rate "$TEST_RPS" --deadline 25 --batch-size 1000 \
+  --policies round-robin fifo ect bayes-frozen bayes-online
+```
+
+The report records how many requests saw each version, the number consumed by completed updates, and the pending count. Compare the full traces and later segments using each request's recorded version or its planned arrival. The HTTP replay runner keeps request data for paired analysis and is sized for laboratory runs. The learner maintains small sufficient statistics per worker across updates.

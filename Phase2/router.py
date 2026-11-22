@@ -18,9 +18,12 @@ class Job:
     workload: str
     started: float | None = None
     admission_wait_s: float = 0.0
+    context: object = None
 
 
 class Router:
+    track_outcomes = False
+
     def __init__(self, endpoints, policy, audit=None):
         self.endpoints = endpoints
         self.policy = policy
@@ -45,28 +48,12 @@ class Router:
                 self.changed.notify_all()
 
             now = time.monotonic()
-            scores = {}
-            for name, queue in self.queues.items():
-                queued = sum(job.service_s for job in queue)
-                if queue and queue[0].started is not None:
-                    queued -= min(queue[0].service_s, now - queue[0].started)
-                scores[name] = queued + service[name]
-            if self.policy == "ect":
-                name = min(scores, key=scores.get)
-            elif self.policy == "fifo":
-                name = next(name for name, queue in self.queues.items() if not queue)
-            elif self.policy == "least-outstanding":
-                name = min(self.queues, key=lambda n: len(self.queues[n]))
-            elif self.policy == "round-robin":
-                names = tuple(self.endpoints)
-                name = names[self.turn % len(names)]
-                self.turn += 1
-            else:
-                name = self.policy
+            name, scores, context = self.choose(workload, now, service)
             if self.audit is not None:
                 self.audit.append({
                     "request_id": request_id, "workload": workload, "endpoint": name,
                     "scores_s": scores,
+                    **({"model_version": context.version} if context is not None else {}),
                     "queues": {
                         key: {"workloads": [job.workload for job in queue],
                               "elapsed_s": (now - queue[0].started
@@ -74,9 +61,30 @@ class Router:
                         for key, queue in self.queues.items()
                     },
                 })
-            job = Job(service[name], workload, admission_wait_s=admission_wait_s)
+            job = Job(service[name], workload, admission_wait_s=admission_wait_s, context=context)
             self.queues[name].append(job)
             return name, job, scores[name]
+
+    def choose(self, workload, now, service):
+        scores = {}
+        for name, queue in self.queues.items():
+            queued = sum(job.service_s for job in queue)
+            if queue and queue[0].started is not None:
+                queued -= min(queue[0].service_s, now - queue[0].started)
+            scores[name] = queued + service[name]
+        if self.policy == "ect":
+            name = min(scores, key=scores.get)
+        elif self.policy == "fifo":
+            name = next(name for name, queue in self.queues.items() if not queue)
+        elif self.policy == "least-outstanding":
+            name = min(self.queues, key=lambda n: len(self.queues[n]))
+        elif self.policy == "round-robin":
+            names = tuple(self.endpoints)
+            name = names[self.turn % len(names)]
+            self.turn += 1
+        else:
+            name = self.policy
+        return name, scores, None
 
     def start(self, name, job):
         with self.changed:
@@ -84,21 +92,28 @@ class Router:
             job.started = time.monotonic()
             return job.started
 
-    def finish(self, name):
+    def finish(self, name, completed_at=None):
         with self.changed:
-            self.queues[name].popleft()
+            job = self.queues[name].popleft()
+            if completed_at is not None:
+                self.observe(name, job, completed_at)
             self.changed.notify_all()
+
+    def observe(self, name, job, completed_at):
+        pass
 
 
 class Handler(BaseHTTPRequestHandler):
     def route_headers(self, status, content_type, endpoint, queued, estimate,
-                      decision_s, upstream_bytes=None):
+                      decision_s, upstream_bytes=None, version=None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("X-Endpoint", endpoint)
         self.send_header("X-Queue-Seconds", str(queued))
         self.send_header("X-Estimated-Completion-Seconds", str(estimate))
         self.send_header("X-Router-Decision-Seconds", str(decision_s))
+        if version is not None:
+            self.send_header("X-Router-Model-Version", str(version))
         if upstream_bytes is not None:
             self.send_header("X-Upstream-Request-Bytes", str(upstream_bytes))
         self.end_headers()
@@ -126,23 +141,34 @@ class Handler(BaseHTTPRequestHandler):
 
         queued = router.start(endpoint, job) - arrived
         sent_headers = False
+        completed_at = None
         try:
             url = router.endpoints[endpoint]["url"].rstrip("/") + "/completion"
             with requests.post(url, json=body, stream=True, timeout=(5, 120)) as upstream:
                 upstream.raise_for_status()
                 self.route_headers(200, "text/event-stream", endpoint, queued, estimate,
-                                   decision_s, len(upstream.request.body))
+                                   decision_s, len(upstream.request.body),
+                                   job.context.version if job.context is not None else None)
                 sent_headers = True
                 for line in upstream.iter_lines(chunk_size=None):
                     self.wfile.write(line + b"\n")
                     self.wfile.flush()
+                    if router.track_outcomes and line.startswith(b"data:") and b'"timings"' in line:
+                        try:
+                            event = json.loads(line[5:])
+                            generated = event["timings"]["predicted_n"]
+                            if (event.get("stop") is True and isinstance(generated, int) and generated > 0
+                                    and (not body.get("ignore_eos") or generated == body.get("n_predict"))):
+                                completed_at = time.monotonic()
+                        except (KeyError, TypeError, ValueError):
+                            pass
         except requests.RequestException:
             if not sent_headers:
                 self.route_headers(502, "text/plain", endpoint, queued, estimate, decision_s)
         except (BrokenPipeError, ConnectionResetError):
             pass
         finally:
-            router.finish(endpoint)
+            router.finish(endpoint, completed_at)
 
 
 def main():

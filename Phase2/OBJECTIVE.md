@@ -2,9 +2,13 @@
 
 ## Course objective
 
-Measure how matched LLM requests run on heterogeneous AWS CPU endpoints, then determine when request shape, queueing, or communication makes each endpoint preferable. Assign each whole request to one device. Use the measurements to build and evaluate the team's estimated completion time (ECT) router. Two endpoints establish the measurement and replay pipeline. Additional endpoints can test how the findings change with fleet width and device composition. [CSE 291A Option 3](https://docs.google.com/document/d/1WrtrdqP54ATGRPtq9TN3vkBFc1F8ESvkqWu9AAuvIkU/edit?tab=t.dn7vckxqh38n#heading=h.3osornfjdox) · [Team Phase 1 architecture](../Phase1/report/phase1_report.tex#L171) · [Literature review](../reference/device-routing-literature.md)
+Measure how matched LLM requests run on heterogeneous AWS CPU endpoints, then determine when request shape, queueing, or communication makes each endpoint preferable. Assign each whole request to one device. Use the team's estimated completion time (ECT) router as a baseline for evaluating learned dispatch. Two endpoints establish the measurement and replay pipeline. Additional endpoints can test how the findings change with fleet width and device composition. [CSE 291A Option 3](https://docs.google.com/document/d/1WrtrdqP54ATGRPtq9TN3vkBFc1F8ESvkqWu9AAuvIkU/edit?tab=t.dn7vckxqh38n#heading=h.3osornfjdox) · [Team Phase 1 architecture](../Phase1/report/phase1_report.tex#L171) · [Literature review](../reference/device-routing-literature.md)
 
-## Research question
+## Direct continual routing
+
+**How much does periodic online updating improve learned device selection during a continuous stream on heterogeneous devices serving the same model?** Fit a Bayesian linear model per device from independent profiling traffic that exercises queueing. At dispatch, the model predicts arrival-to-completion time from the request and current queue. Start the test with the offline posterior and publish an updated model after each batch of 1,000 eligible completions. Measure early and later decisions against the same trace under Round Robin, global FIFO, fixed ECT, and the frozen version of the learned prior. Record model versions and success, latency, and routing outcomes before using the outcomes for training. [Direct continual learning](README.md#direct-continual-learning)
+
+## Earlier measurement-selection prototype
 
 **Given a limited calibration budget, which endpoint and request shape should we measure next to prevent sparse-profile routing errors from propagating through live queues?**
 

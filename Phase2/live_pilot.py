@@ -39,16 +39,17 @@ def calibration(profile):
     return sparse, dense, costs
 
 
-def replay(args, trace, profile, policy):
+def replay(args, trace, profile, policy, router=None):
     audit = [] if args.audit_routing else None
+    router = router if router is not None else Router(profile, policy, audit)
+    router.audit = audit
     with ThreadingHTTPServer(("127.0.0.1", 0), ReplayHandler) as server:
-        server.router = Router(profile, policy, audit)
+        server.router = router
         thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05})
         thread.start()
         try:
             args.url = f"http://127.0.0.1:{server.server_port}"
             summary = load(args, trace)
-            router = server.router
             with router.changed:
                 summary["router_drained"] = router.changed.wait_for(
                     lambda: not router.pending and all(not queue for queue in router.queues.values()), timeout=5
