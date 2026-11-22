@@ -44,6 +44,11 @@ def completion_body(prompt, limit):
     }
 
 
+def grid_body(inputs, outputs, seed):
+    prompt = length_prompt(inputs, seed, task="summary").split("] ", 1)[1]
+    return completion_body(f"Request {seed}: {prompt}", outputs)
+
+
 def measure(url, body, on_first_token=None, request_id=None):
     start = time.perf_counter()
     record = {"ok": False, "ttft_s": None, "sse_line_bytes": 0}
@@ -114,10 +119,7 @@ def profile(args):
 
 def grid(args):
     jobs = [
-        (input_size, output_size, seed, completion_body(
-            f"Request {seed}: " + length_prompt(input_size, seed, task="summary").split("] ", 1)[1],
-            output_size,
-        ))
+        (input_size, output_size, seed, grid_body(input_size, output_size, seed))
         for input_size in args.input_grid
         for output_size in args.output_grid
         for seed in range(args.reps)

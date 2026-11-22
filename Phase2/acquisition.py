@@ -22,7 +22,7 @@ def service_times(trace, table):
             for request in trace]
 
 
-def score_probes(estimates, candidates, scenarios, slot_s):
+def score_probes(estimates, candidates, scenarios, slot_s, update=replace_estimate):
     """A scenario contains synthetic arrivals and a sampled latent service table."""
     scores = {cell: defaultdict(list) for cell in candidates}
     for trace, truth in scenarios:
@@ -36,7 +36,7 @@ def score_probes(estimates, candidates, scenarios, slot_s):
             values["cost"].append(min(observed, slot_s))
             fixed_gain = rollout_gain = 0.0
             if observed <= slot_s:
-                updated = replace_estimate(estimates, cell, observed)
+                updated = update(estimates, cell, observed)
                 for row in baseline:
                     winner = min(updated, key=lambda name: (
                         remaining_work(row["queue_state"][name], updated[name])

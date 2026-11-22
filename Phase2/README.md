@@ -170,3 +170,40 @@ python Phase2/acquisition.py --grid Phase2/data/ec2-pilot-grid-snapshot.json --o
 ```
 
 The output records each paired trace, its selected probes and costs, scores, metrics, and assignments. The two prompt repetitions rotate through the calibration and evaluation folds. The evaluation traces use a separate random stream from the traces used to score probes. See the setup and results in [NOVELTY.md](NOVELTY.md#first-replay-using-the-ec2-measurements).
+
+## Batch learning on existing instances
+
+Use the dedicated router to run [online_experiment.py](online_experiment.py) against the workers' existing private llama.cpp HTTP endpoints. The runner uses Python 3.10 or newer and the `requests`, `psutil`, and `matplotlib` dependencies of the existing harness. It needs the Phase 1 prompt fixture as well as the Python modules. Pack the committed files from the repository root and copy the archive to the router when it is idle.
+
+```powershell
+git archive --format=tar.gz --output=models/phase2/online-experiment.tar.gz fengfei Phase2 Phase1/harness Phase1/data/gsm8k_test_n100_seed0.jsonl
+```
+
+Extract into a fresh experiment directory on the router. Reuse its measurement environment if the imports are already available. Otherwise create a local virtual environment and install `requests psutil matplotlib` in it. Verify the workers serve the same GGUF by comparing the SHA-256 digests recorded for their deployments. Record the llama.cpp build, serving settings, and instance type for each worker. Shape labels refer to target input lengths and exact output budgets. The runner records the tokenizer's actual counts.
+
+From the router, set the four private HTTP origins to the worker endpoints that actually serve llama.cpp. Every `--endpoint` is explicit. `check` sends only `GET /health` and reports any missing backend before the inference run.
+
+```bash
+endpoints=(
+  --endpoint "arm=$ARM_WORKER_URL"
+  --endpoint "x86=$X86_WORKER_URL"
+  --endpoint "g4dn=$G4DN_WORKER_URL"
+  --endpoint "g6f=$G6F_WORKER_URL"
+)
+python Phase2/online_experiment.py check "${endpoints[@]}"
+```
+
+For a short protocol check after the workers are free, use four requests per epoch and compare the two acquisition policies. These short traces check the pipeline. Use the measured capacity and longer, repeated traces for performance comparisons.
+
+```bash
+python Phase2/online_experiment.py run "${endpoints[@]}" \
+  --out-dir results/batch-smoke --inputs 128 256 512 --outputs 24 \
+  --rate 0.2 --deadline 20 --n 4 --epochs 2 --probe-slot 25 \
+  --policies fixed-state queue-rollout
+```
+
+The run warms each endpoint, measures both anchor input lengths at each output length, and fits a shared starting table by per-device log-linear interpolation. Policy order is shuffled per repeat and each policy starts from that table. An epoch replays one fixed open-loop trace through the existing FIFO router with a fixed model snapshot. Once the queue drains, passive learning takes the median of the prior and the most recent service samples per device and shape. Probe selection uses the completed epoch's observed arrival times and a sampled service model. All active policies can run one probe at that boundary under the same allowance. The next epoch receives the updated snapshot. Include `prior`, `prior-control`, `passive`, `uniform`, and `uncertainty` with `fixed-state` and `queue-rollout` for the full comparison.
+
+An experiment owns its router process and uses quiescent intervals for probes. Treat this as a controlled experiment on idle workers. Probe admission uses the estimated duration plus a margin. A valid probe records its actual wall time. If the backend returns a failure or the completed probe exceeds its allowance, the driver keeps the logs, marks the run aborted, and sends no later epochs. A client-side timeout alone cannot guarantee the worker stopped computing.
+
+Use a fresh `--out-dir` for each run. `summary.json` contains the progress, expenses in device-seconds, paired scores, and abort reason. Other files record the common calibration, snapshots, reservation order, and per-request timings. The first epoch shares the exact same snapshot across policies and serves as a repeatability check. Use the later epochs for the post-update comparison. `prior-control` adds an unchanged-policy repeat to measure live replay variability. The driver uses fresh request bodies per epoch and checks matched planned workloads and token counts across policies.
