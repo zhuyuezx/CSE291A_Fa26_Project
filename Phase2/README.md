@@ -4,6 +4,8 @@ Profile one model on each CPU endpoint, then replay the same requests against fi
 
 [Research objective and resource envelope](OBJECTIVE.md) · [Literature review](../reference/device-routing-literature.md)
 
+[First paired tests on the team's existing EC2 fleet](EXISTING_EC2_PILOT.md)
+
 ## Local smoke test
 
 Use the `exp` Python environment with the dependencies in [Phase 1](../Phase1/requirements.txt). The Windows smoke test used llama.cpp [b12611](https://github.com/ggml-org/llama.cpp/releases/tag/b12611) and the [Qwen3.5-0.8B Q4_K_M GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf), SHA-256 `bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517`. Keep the binaries, model, and local traces under the ignored `models/` directory.
