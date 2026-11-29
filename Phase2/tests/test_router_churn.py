@@ -52,11 +52,35 @@ class RouterChurnTests(unittest.TestCase):
         router.finish(old_worker)
         self.assertEqual(len(router.queues["C3"]), 0)
 
-    def test_join_and_leave_schedules_are_exclusive(self):
+    def test_staged_leaves(self):
         router = Router(self.profile, "ect")
-        router.schedule_worker_join("C4", 501)
+        router.schedule_worker_leave("C4", 300)
+        router.schedule_worker_leave("C3", 600)
+        with router.changed:
+            self.assertEqual(tuple(router.eligible("299")), ("C1", "C2", "C3", "C4"))
+            self.assertEqual(tuple(router.eligible("300")), ("C1", "C2", "C3"))
+            self.assertEqual(tuple(router.eligible("600")), ("C1", "C2"))
+        self.assertEqual(router.left_on, 300)
+
+    def test_staged_joins(self):
+        router = Router(self.profile, "ect")
+        router.schedule_worker_join("C3", 300)
+        router.schedule_worker_join("C4", 600)
+        with router.changed:
+            self.assertEqual(tuple(router.eligible("299")), ("C1", "C2"))
+            self.assertEqual(tuple(router.eligible("300")), ("C1", "C2", "C3"))
+            self.assertEqual(tuple(router.eligible("600")), ("C1", "C2", "C3", "C4"))
+        self.assertEqual(router.joined_on, 300)
+
+    def test_schedule_keeps_one_device_and_one_event_per_device(self):
+        router = Router(self.profile, "ect")
+        router.schedule_worker_leave("C4", 300)
         with self.assertRaises(ValueError):
-            router.schedule_worker_leave("C2", 501)
+            router.schedule_worker_join("C4", 600)
+        router.schedule_worker_leave("C3", 600)
+        router.schedule_worker_leave("C2", 700)
+        with self.assertRaises(ValueError):
+            router.schedule_worker_leave("C1", 800)
 
 
 if __name__ == "__main__":

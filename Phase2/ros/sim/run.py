@@ -19,7 +19,7 @@ import numpy as np
 
 from ros.common import write_json
 from ros.sim.engine import SLOTS, replay, replay_order, summarize
-from ros.sim.fleet import RATES, availability, build_state, build_trace, predicted_lengths, service_time
+from ros.sim.fleet import RATES, availability, build_state, build_trace, event_availability, predicted_lengths, service_time
 from ros.sim.policies import BETA, ect_policy, future_pool, goodserve_policy, make_policies, rog_policy
 
 STATE = {}          # per-process cache of the loaded measurements
@@ -42,8 +42,8 @@ def change(rows, cand, ref):
 
 def cell(job):
     if "samples" not in STATE:
-        s, f, h, m, scale, _ = build_state(job["args"])
-        STATE.update(samples=s, folds=f, hardware=h, metadata=m, scale=scale)
+        s, f, h, m, scale, devices = build_state(job["args"])
+        STATE.update(samples=s, folds=f, hardware=h, metadata=m, scale=scale, names=[n for n, _ in devices])
     samples, hardware, metadata = STATE["samples"], STATE["hardware"], STATE["metadata"]
     hold, seed, rate, bursty = job["key"]
     scenario, oof = job["scenario"], job["oof"]
@@ -59,7 +59,12 @@ def cell(job):
     realized = [{w: float(actual[i, j]) for j, w in enumerate(SLOTS)} for i in range(len(trace))]
     fastest = max(SLOTS, key=lambda w: hardware[w]["decode_tps"])
     churn = SLOTS[job["churn_slot"]] if job.get("churn_slot") is not None else fastest
-    avail = availability(scenario, churn)
+    if scenario == "churn":       # staged events, e.g. leave:L4B@120 leave:C3@240 (device names from --device)
+        slot_of = dict(zip(STATE["names"], SLOTS))
+        avail = event_availability([(kind, slot_of[name], int(at)) for kind, rest in
+                                    (e.split(":") for e in job["events"]) for name, at in [rest.split("@")]])
+    else:
+        avail = availability(scenario, churn)
     seed_t = (seed, hold, int(1000 * rate), int(bursty))
     ctx = dict(trace=trace, look=look, S_pool=S_pool, p=p, rate=offered, seed=seed_t)
     pol = make_policies(ctx, avail)
@@ -87,24 +92,29 @@ def main():
     for field in ("old-measurements", "new-plan", "new-root", "data", "oof", "out"):
         parser.add_argument(f"--{field}", type=Path, required=True)
     parser.add_argument("--device", action="append", required=True, help="SLOT=cpu:Cx or SLOT=<GPU journal>")
-    parser.add_argument("--scenarios", nargs="+", default=["fixed"], choices=["fixed", "join", "leave"])
+    parser.add_argument("--scenarios", nargs="+", default=["fixed"], choices=["fixed", "join", "leave", "churn"])
+    parser.add_argument("--events", nargs="+", default=[], metavar="KIND:DEVICE@INDEX",
+                        help="staged churn for scenario 'churn', e.g. leave:L4B@120 leave:C3@240")
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     parser.add_argument("--methods", nargs="+", default=["ro-g", "ro-s"])
     parser.add_argument("--churn-slot", type=int, help="slot index that joins/leaves (default: fastest decode)")
     parser.add_argument("--leave-rate-factor", type=float, default=.56)
+    parser.add_argument("--rates", type=float, nargs="+", default=list(RATES),
+                        help="loads per CPU-fleet capacity unit; the middle one is the target cell")
     a = parser.parse_args()
     a.cpu_paths = (a.old_measurements, a.new_plan, a.new_root, a.data)
     oof = json.loads(a.oof.read_text(encoding="utf-8"))["predictions_log1p"]
     with ProcessPoolExecutor(15) as pool:
         jobs = [{"args": a, "key": (hd, s, r, b), "scenario": sc, "oof": oof, "methods": a.methods,
-                 "churn_slot": a.churn_slot, "leave_rate_factor": a.leave_rate_factor}
-                for sc in a.scenarios for hd in range(4) for s in a.seeds for r in RATES for b in (False, True)]
+                 "churn_slot": a.churn_slot, "leave_rate_factor": a.leave_rate_factor, "events": a.events}
+                for sc in a.scenarios for hd in range(4) for s in a.seeds for r in a.rates for b in (False, True)]
         rows = list(pool.map(cell, jobs))
     result = {"devices": a.device, "seeds": a.seeds,
               "consistency_max_s": max(r.get("consistency_s", 0.) for r in rows), "results": {}}
     for sc in a.scenarios:
         sub = [r for r in rows if r["scenario"] == sc]
-        tgt = [r for r in sub if abs(r["key"][2] - .18) < 1e-9 and r["key"][3]]     # target cell: load .18, bursty
+        target_rate = a.rates[len(a.rates) // 2]
+        tgt = [r for r in sub if abs(r["key"][2] - target_rate) < 1e-9 and r["key"][3]]     # target cell: middle load, bursty
         res = {}
         for v in a.methods:
             res[v] = {"vs_ect": change(sub, v, "ect"), "vs_goodserve": change(sub, v, "goodserve"),

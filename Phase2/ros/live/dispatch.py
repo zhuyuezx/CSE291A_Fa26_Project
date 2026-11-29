@@ -9,7 +9,7 @@ usage (from Phase2/): python -m ros.live.dispatch --data data/workloads/gpu-test
     --models data/baseline-models/shared-and-sota.json --capability-model data/baseline-models/capability.json
     --endpoint T4=http://... --anchor data/anchors/T4.json ... --ro-pool data/ro-pool.json --ro-beta 0.25
     --policies ect goodserve ro-g ro-s --out results/physical/gpu-fleet/fixed-trace1
-    [--join-at 500 --joining-worker L4B | --leave-at 500 --leaving-worker L4B]
+    [--join L4B@500 ... | --leave L4B@300 --leave C3@600]   (each device joins or leaves at most once)
 """
 
 import argparse
@@ -46,10 +46,10 @@ def main():
     parser.add_argument("--policies", nargs="+", choices=POLICIES, required=True)
     parser.add_argument("--timeout", type=float, default=5400)
     parser.add_argument("--max-inflight", type=int, default=256)
-    parser.add_argument("--join-at", type=int)
-    parser.add_argument("--joining-worker")
-    parser.add_argument("--leave-at", type=int)
-    parser.add_argument("--leaving-worker")
+    parser.add_argument("--join", action="append", default=[], metavar="WORKER@INDEX",
+                        help="WORKER gets no request before INDEX, then joins (repeatable)")
+    parser.add_argument("--leave", action="append", default=[], metavar="WORKER@INDEX",
+                        help="WORKER gets no new request from INDEX on (repeatable)")
     parser.add_argument("--ro-pool", type=Path, help="sampled-future pool (data/ro-pool.json); needed by ro-g, ro-s")
     parser.add_argument("--ro-beta", type=float, help="rollout guard beta (0.25); required by ro-s, optional for ro-g (omit = no guard)")
     parser.add_argument("--ros-q", type=float, default=4., help="RO-S insertion cost exponent")
@@ -62,14 +62,13 @@ def main():
 
     endpoints = endpoints_from(args.endpoint)
     names = tuple(endpoints)
-    if (args.join_at is None) != (args.joining_worker is None) or \
-            (args.leave_at is None) != (args.leaving_worker is None):
-        raise ValueError("A join/leave needs both an index and a worker")
-    if args.join_at is not None and args.leave_at is not None:
-        raise ValueError("Run joins and leaves in separate replays")
-    for index, worker in ((args.join_at, args.joining_worker), (args.leave_at, args.leaving_worker)):
-        if index is not None and (worker not in names or not 100 <= index < 1000):
-            raise ValueError("Churn worker must be a fleet endpoint and the index in [100, 1000)")
+    churn = sorted(((kind, spec.split("@")[0], int(spec.split("@")[1]))
+                    for kind, specs in (("join", args.join), ("leave", args.leave)) for spec in specs),
+                   key=lambda event: event[2])
+    if (len({worker for _, worker, _ in churn}) != len(churn) or len(names) - len(churn) < 2 or
+            any(worker not in names or not 100 <= index < 1000 for _, worker, index in churn)):
+        raise ValueError("Each churn worker must be a distinct fleet endpoint with an index in [100, 1000), "
+                         "and at least two devices must stay")
 
     deployment, templates = deployment_check(endpoints, names)
     model, plan = read(args.models), read(args.plan)
@@ -115,8 +114,7 @@ def main():
                      "endpoints": endpoints, "deadline": DEADLINE, "timeout": args.timeout,
                      "max_inflight": args.max_inflight, "generation": GENERATION, "templates_sha256": templates,
                      "deployment": deployment, "hardware": hw,
-                     "join_at": args.join_at, "joining_worker": args.joining_worker,
-                     "leave_at": args.leave_at, "leaving_worker": args.leaving_worker}
+                     "churn": [{"kind": k, "worker": w, "index": i} for k, w, i in churn]}
 
     def manifest_for(policy):
         """Run conditions recorded in <out>/<policy>/experiment.json; rollout settings only where used."""
@@ -155,21 +153,14 @@ def main():
                 router = PrefetchEmbedProgressRouter(profile, metadata, ECT_MODEL, hw, predictor, remainder, embedder, policy)
             else:
                 router = Router(profile, policy)
-            if args.join_at is not None:
-                router.schedule_worker_join(args.joining_worker, args.join_at)
-            elif args.leave_at is not None:
-                router.schedule_worker_leave(args.leaving_worker, args.leave_at)
+            for kind, worker, index in churn:
+                (router.schedule_worker_join if kind == "join" else router.schedule_worker_leave)(worker, index)
             return router
 
         if policy in pending:
             (args.out / policy).mkdir(exist_ok=True)
             write_json(args.out / policy / "experiment.json", manifest_for(policy))
         result = run_policy(args.out, args, policy, trace, profile, factory)
-        if args.join_at is not None:
-            rows = read(args.out / policy / result["attempt"] / "requests.json")["requests"]
-            early = [r for r in rows[:args.join_at] if r.get("endpoint") == args.joining_worker]
-            if early:
-                raise RuntimeError(f"{policy} assigned {len(early)} pre-join requests to {args.joining_worker}")
         print(policy, result["overall"]["successful"], "successful, p95", result["overall"]["turnaround_s"]["p95"],
               dict(Counter(result["routes"])), flush=True)
 

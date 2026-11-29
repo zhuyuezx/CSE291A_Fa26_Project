@@ -1,8 +1,9 @@
 """Simulated fleets built from measured requests.
 
-Every training request was run on the three CPU workers (and, for GPU fleets, on
-each GPU), so the simulator replays true per-device service times. A fleet has
-three slots C1-C3; `--device SLOT=cpu:Cx` or `--device SLOT=<gpu journal>` fills them.
+Every training request was run on the three CPU workers and on each GPU, so the simulator
+replays true per-device service times. Each `--device NAME=cpu:Cx` or `--device NAME=<GPU journal>`
+fills one slot (C1, C2, ...); a device may be listed more than once to build a larger fleet.
+Offered load scales with the fleet's capacity relative to the three-CPU fleet.
 """
 
 from collections import defaultdict
@@ -22,6 +23,7 @@ from ros.workload import CLASS_QUOTAS, predicted_output, read_pool, train_length
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "Phase1" / "harness"))
 from run_load import arrivals  # noqa: E402  (Phase1 arrival generator)
 
+CPU_WORKERS = ("C1", "C2", "C3")     # the measured CPU workers (cpu:Cx sources)
 FOLDS = 4
 CHURN_AT = 200                 # join/leave index in a 400-request simulated trace
 RATES = (.14, .18, .23)        # offered load per CPU-fleet capacity unit
@@ -35,7 +37,7 @@ def load_measurements(root):
     for phase, waves in plan["phases"].items():
         for index, ids in enumerate(waves):
             folds[index % FOLDS].update(ids)
-            for worker in SLOTS:
+            for worker in CPU_WORKERS:
                 directory = root / worker / f"{phase}-{index:02d}"
                 attempt = read(directory / "result.json")["attempt"]
                 rows = read(directory / attempt / "requests.json")["requests"]
@@ -69,16 +71,16 @@ def load_all(old_root, new_plan_path, new_root, data, new_count=666):
     plan = json.loads(new_plan_path.read_text(encoding="utf-8"))
     metadata = read_pool(data, "train")
     samples = dict(old)
-    journals = {w: load_journal(new_root / w / "requests.jsonl", plan, w) for w in SLOTS}
+    journals = {w: load_journal(new_root / w / "requests.jsonl", plan, w) for w in CPU_WORKERS}
     if not 1 <= new_count <= 666 or any(len(rows) < new_count for rows in journals.values()):
         raise ValueError(f"All three new-worker journals need at least {new_count} matched rows")
     for request in plan["new_requests"][:new_count]:
         index, key = request["request_id"], request["id"]
-        if any(index not in journals[w] for w in SLOTS):
+        if any(index not in journals[w] for w in CPU_WORKERS):
             raise ValueError(f"The three workers lack matched request index {index}")
         if key in samples:
             raise ValueError("Duplicate measured train ID")
-        samples[key] = {w: journals[w][index] for w in SLOTS}
+        samples[key] = {w: journals[w][index] for w in CPU_WORKERS}
     if len(samples) != len(old) + new_count or set(samples) - set(metadata):
         raise ValueError("The matched measured train pool has unexpected IDs")
     folds = [set() for _ in range(4)]
@@ -130,6 +132,7 @@ def build_state(args):
         name, source = spec.split("=", 1)
         devices.append((name, source))
     samples, hardware = {}, {}
+    SLOTS[:] = [f"C{i + 1}" for i in range(len(devices))]     # one slot per --device (3 in the main study)
     for slot, (name, source) in zip(SLOTS, devices):
         if source.startswith("cpu:"):
             cpu = source[4:]
@@ -144,7 +147,7 @@ def build_state(args):
             hardware[slot] = measured_hardware(rows)
             for key in old:
                 samples.setdefault(key, {})[slot] = rows[key]
-    cpu_capacity = fleet_capacity(old, cpu_hw, SLOTS)
+    cpu_capacity = fleet_capacity(old, cpu_hw, CPU_WORKERS)
     capacity = fleet_capacity(samples, hardware, SLOTS)
     return samples, folds, hardware, metadata, capacity / cpu_capacity, devices
 
@@ -157,6 +160,14 @@ def availability(scenario, churn):
         if scenario == "leave" and index >= CHURN_AT:
             return [w for w in SLOTS if w != churn]
         return list(SLOTS)
+    return avail
+
+
+def event_availability(events):
+    """Devices a request may use under staged churn: events are (kind, slot, index), kind join or leave."""
+    def avail(index):
+        return [w for w in SLOTS if not any(slot == w and (index < at if kind == "join" else index >= at)
+                                            for kind, slot, at in events)]
     return avail
 
 

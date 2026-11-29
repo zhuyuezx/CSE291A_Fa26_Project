@@ -26,7 +26,11 @@ class Job:
 
 
 class Router:
-    """Built-in policies: ect, fifo, round-robin, least-outstanding. Supports one scheduled join or leave."""
+    """Built-in policies: ect, fifo, round-robin, least-outstanding.
+
+    Devices may join or leave at given request indices (one event per device, any number of
+    devices); at least one device stays schedulable at every point.
+    """
     track_outcomes = False
     track_progress = False
 
@@ -38,27 +42,33 @@ class Router:
         self.changed = Condition()
         self.turn = 0
         self.audit = audit
-        self.join_at = None
-        self.joined_on = None
-        self.leave_at = None
-        self.left_on = None
-        self.leaving_worker = None
-        self.initial_workers = tuple(endpoints)
+        self.events = []        # {"kind": "join" | "leave", "worker", "index", "on": index when applied}
 
     def schedule_worker_join(self, worker, index):
-        if (worker not in self.endpoints or index < 0 or len(self.endpoints) < 2
-                or self.leave_at is not None):
-            raise ValueError("Invalid scheduled worker join")
-        self.join_at = index
-        self.initial_workers = tuple(name for name in self.endpoints if name != worker)
+        """The worker gets no request with id < index and joins with the first request at or after it."""
+        self._schedule("join", worker, index)
 
     def schedule_worker_leave(self, worker, index):
-        """Stop new assignments at an index; already admitted jobs drain."""
-        if (worker not in self.endpoints or index < 0 or len(self.endpoints) < 2
-                or self.join_at is not None):
-            raise ValueError("Invalid scheduled worker leave")
-        self.leave_at = index
-        self.leaving_worker = worker
+        """Stop new assignments from an index on; already admitted jobs drain."""
+        self._schedule("leave", worker, index)
+
+    def _schedule(self, kind, worker, index):
+        if (worker not in self.endpoints or index < 0 or any(e["worker"] == worker for e in self.events)
+                or len(self.endpoints) - len(self.events) < 2):
+            raise ValueError(f"Invalid scheduled worker {kind}")
+        self.events.append({"kind": kind, "worker": worker, "index": index, "on": None})
+
+    def _first_applied(self, kind):
+        applied = [e["on"] for e in self.events if e["kind"] == kind and e["on"] is not None]
+        return min(applied) if applied else None
+
+    @property
+    def joined_on(self):
+        return self._first_applied("join")
+
+    @property
+    def left_on(self):
+        return self._first_applied("leave")
 
     def reserve(self, workload, request_id=None):
         with self.changed:
@@ -106,24 +116,27 @@ class Router:
                 for name in available}
 
     def eligible(self, request_id):
-        if self.leave_at is not None:
-            if (self.left_on is not None or
-                    (request_id is not None and int(request_id) >= self.leave_at)):
-                if self.left_on is None:
-                    self.left_on = self.leave_at
+        """Devices request `request_id` may use. A leave, once applied, holds for every later call;
+        a join admits requests with id at or after its index (a late-arriving older request still
+        cannot use the new device)."""
+        rid = None if request_id is None else int(request_id)
+        absent = set()
+        for e in self.events:
+            if e["kind"] == "leave":
+                if e["on"] is not None or (rid is not None and rid >= e["index"]):
+                    if e["on"] is None:
+                        e["on"] = e["index"]
+                        self.changed.notify_all()
+                    absent.add(e["worker"])
+            elif rid is not None:
+                if rid < e["index"]:
+                    absent.add(e["worker"])
+                elif e["on"] is None:
+                    e["on"] = rid
                     self.changed.notify_all()
-                return tuple(name for name in self.endpoints if name != self.leaving_worker)
-            return self.endpoints
-        if self.join_at is None:
-            return self.endpoints
-        if request_id is not None:
-            if int(request_id) < self.join_at:
-                return self.initial_workers
-            if self.joined_on is None:
-                self.joined_on = int(request_id)
-                self.changed.notify_all()
-            return self.endpoints
-        return self.endpoints if self.joined_on is not None else self.initial_workers
+            elif e["on"] is None:
+                absent.add(e["worker"])
+        return tuple(name for name in self.endpoints if name not in absent)
 
     def choose(self, workload, now, service):
         scores = {}

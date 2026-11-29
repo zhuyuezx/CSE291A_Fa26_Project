@@ -54,7 +54,7 @@ scripts/
 data/                 frozen inputs; see data/README.md
 results/
   physical/<fleet>/<scenario>/<method>/   experiment.json, result.json, attempt-NN/ (raw request log)
-  simulation/{gate,ablation}/             one JSON per fleet setting
+  simulation/{gate,ablation,stress,load-stress}/   one JSON per fleet setting (stress: 6-10 devices; load-stress: heavier load)
   main-table.json
 docs/ablation.md      what each RO-S component contributes (simulation)
 tests/
@@ -76,6 +76,10 @@ python -m ros.analysis.main_table            # rebuild results/main-table.json f
 scripts/simulation/run_study.sh results/simulation/gate "1129 1151" "ro-g ro-s"
 scripts/simulation/run_study.sh results/simulation/ablation "1171 1181" \
     "ect-embed ect-queue ro-e ro-g ro-s-unlimited ro-s ro-s-oracle"
+# larger fleets: 6, 8 and 10 devices built from the measured ones (about 1 minute)
+scripts/simulation/run_stress.sh results/simulation/stress "1201 1213" "ect-embed ro-g ro-s"
+# heavier load: 1.3-2.2x the main study's target load, 3- and 10-device fixed fleets
+scripts/simulation/run_load_stress.sh results/simulation/load-stress "1223 1231" "ect-embed ro-g ro-s"
 ```
 
 A physical run needs one llama-server per device (`scripts/setup/`), an embedding server on one
@@ -84,8 +88,9 @@ and a plan and bundle (`ros.prep.make_plan`, `ros.prep.make_bundle`). Then, for 
 
 ```bash
 scripts/physical/fixed.sh gpu trace1 ect goodserve ro-g ro-s
-scripts/physical/join.sh  gpu L4B 500 ect goodserve ro-g ro-s
-scripts/physical/leave.sh gpu L4B 500 ect goodserve ro-g ro-s
+scripts/physical/join.sh  gpu "L4B@500" ect goodserve ro-g ro-s
+scripts/physical/leave.sh gpu "L4B@500" ect goodserve ro-g ro-s
+scripts/physical/leave.sh six "L4B@300 C3@600" ect ro-s      # staged: two devices leave in turn
 ```
 
 Each policy writes `results/physical/gpu-fleet/<scenario>/<policy>/`; a policy that already has a

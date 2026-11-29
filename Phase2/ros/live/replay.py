@@ -62,30 +62,20 @@ def run_policy(root, args, policy, trace, profile, router_factory):
     rows = read(attempt / "requests.json")["requests"]
     if not summary["router_drained"] or [r["workload"] for r in rows] != [t[2] for t in trace]:
         raise RuntimeError(f"{policy} omitted a planned request or left work queued")
-    if args.join_at is not None and router.joined_on is None:
-        raise RuntimeError(f"{policy} never admitted the new worker")
+    for e in router.events:
+        if e["on"] is None:
+            raise RuntimeError(f"{policy} never applied the scheduled {e['kind']} of {e['worker']}")
+        early = rows[:e["index"]] if e["kind"] == "join" else rows[e["index"]:]
+        if any(row.get("endpoint") == e["worker"] for row in early):
+            raise RuntimeError(f"{policy} sent a request to {e['worker']} while it was out of the fleet")
     windows = [latency_metrics(rows[i:i + WINDOW], args.deadline) for i in range(0, len(rows), WINDOW)]
-    leave_at = getattr(args, "leave_at", None)
-    if leave_at is not None and router.left_on is None:
-        raise RuntimeError(f"{policy} never removed the departing worker")
-    result = {"policy": policy, "attempt": attempt.name, "planned_join_index": args.join_at,
-              "triggered_join_index": getattr(router, "joined_on", None), "overall": latency_metrics(rows, args.deadline),
+    result = {"policy": policy, "attempt": attempt.name, "overall": latency_metrics(rows, args.deadline),
               "windows": windows, "decision_versions": dict(Counter(str(r.get("model_version")) for r in rows)),
-              "routes": dict(Counter(r["endpoint"] for r in rows if "endpoint" in r))}
-    if args.join_at is not None:
-        suffix = rows[args.join_at:]
-        result.update(after_join=latency_metrics(suffix, args.deadline),
-                      first_100_after_join=latency_metrics(suffix[:WINDOW], args.deadline),
-                      routes_after_join=dict(Counter(r["endpoint"] for r in suffix if "endpoint" in r)))
-    if leave_at is not None:
-        suffix = rows[leave_at:]
-        if any(row.get("endpoint") == router.leaving_worker for row in suffix):
-            raise RuntimeError(f"{policy} assigned a new request to the departed worker")
-        result.update(planned_leave_index=leave_at,
-                      triggered_leave_index=router.left_on,
-                      departing_worker=router.leaving_worker,
-                      after_leave=latency_metrics(suffix, args.deadline),
-                      first_100_after_leave=latency_metrics(suffix[:WINDOW], args.deadline),
-                      routes_after_leave=dict(Counter(r["endpoint"] for r in suffix if "endpoint" in r)))
+              "routes": dict(Counter(r["endpoint"] for r in rows if "endpoint" in r)),
+              "churn": [{"kind": e["kind"], "worker": e["worker"], "planned_index": e["index"],
+                         "applied_index": e["on"],
+                         "after": latency_metrics(rows[e["index"]:], args.deadline),
+                         "routes_after": dict(Counter(r["endpoint"] for r in rows[e["index"]:] if "endpoint" in r))}
+                        for e in sorted(router.events, key=lambda e: e["index"])]}
     write_json(final, result)
     return result

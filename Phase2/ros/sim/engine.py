@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import math
 from statistics import mean
 
-SLOTS = ("C1", "C2", "C3")
+SLOTS = ["C1", "C2", "C3"]     # device slots of the simulated fleet; fleet.build_state resizes it in place
 
 
 @dataclass(frozen=True)

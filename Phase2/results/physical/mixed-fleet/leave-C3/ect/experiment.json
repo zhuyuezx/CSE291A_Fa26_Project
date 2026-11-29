@@ -1,0 +1,75 @@
+{
+  "plan_sha256": "0693975763d7d5e8a59f730404de9978badb0f0e4b19fb4c8af5d82af9cd19aa",
+  "models_sha256": "9ace6d50be04774cba210b7f9717c1a0a8ca3a9752341f0ab8b297826478f2f6",
+  "capability_sha256": "8dad763b722e0bc71aaff79a2e67436f61e4148cb96e46dfe127637998e4570a",
+  "ep_bundle_sha256": "ee107708ec153a53babd4a102271fc28ed62a002ecbf36acef6cea76d45f7e71",
+  "anchors_sha256": [
+    "625cd56b7cd6a52d8dffef0b7ee8eef0d2ca15e9726687b5f14ec444e1750486",
+    "80c148ffa096ed54e366f042444beabddabe566a6beaaf134929312f851c1257",
+    "b3c41d04db46fd80f701c2bd29a59b620ad57ad3f2396051b50a4aca4ed3e56d"
+  ],
+  "endpoints": {
+    "C2": "http://172.31.41.144:8080",
+    "C3": "http://172.31.55.63:8080",
+    "T4": "http://172.31.11.54:8080"
+  },
+  "deadline": 25.0,
+  "timeout": 5400.0,
+  "max_inflight": 256,
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "templates_sha256": {
+    "C2": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "C3": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "T4": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025"
+  },
+  "deployment": {
+    "C2": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "C3": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "T4": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    }
+  },
+  "hardware": {
+    "C2": {
+      "prefill_tps": 142.88163580616092,
+      "decode_tps": 10.260766028891112,
+      "health_rtt_s": 0.002163787001336459
+    },
+    "C3": {
+      "prefill_tps": 100.30321483686626,
+      "decode_tps": 28.883486039731864,
+      "health_rtt_s": 0.0013403620032477193
+    },
+    "T4": {
+      "prefill_tps": 3308.416403506015,
+      "decode_tps": 118.06377710326164,
+      "health_rtt_s": 0.002146201964933425
+    }
+  },
+  "join_at": null,
+  "joining_worker": null,
+  "leave_at": 500,
+  "leaving_worker": "C3",
+  "ro_pool_sha256": "0025f703865ae92aea26dc3e7020848f2fbc2ff50027ba95f222e456f047be06",
+  "ro_beta": 0.25,
+  "ro_seq": {
+    "q": 4.0,
+    "m": 1
+  }
+}

@@ -19,6 +19,10 @@ fleet_args() {   # fleet_args FLEET TRACE  ->  sets ARGS
     mixed) ARGS=(--data data/workloads/gpu-test-holdout --plan data/plans/mixed-$trace.json --ep-bundle data/bundles/mixed-$trace.json
                  --endpoint C2=$C2 --endpoint C3=$C3 --endpoint T4=$T4
                  --anchor data/anchors/cpu-C1-C2.json --anchor data/anchors/cpu-C3-C4.json --anchor data/anchors/T4.json) ;;
-    *) echo "unknown fleet $fleet (cpu|gpu|mixed)" >&2; return 1 ;;
+    six)   ARGS=(--data data/workloads/gpu-test-holdout --plan data/plans/six-$trace.json --ep-bundle data/bundles/six-$trace.json
+                 --endpoint C1=$C1 --endpoint C2=$C2 --endpoint C3=$C3 --endpoint T4=$T4 --endpoint L4A=$L4A --endpoint L4B=$L4B
+                 --anchor data/anchors/cpu-C1-C2.json --anchor data/anchors/cpu-C3-C4.json
+                 --anchor data/anchors/T4.json --anchor data/anchors/L4A.json --anchor data/anchors/L4B.json) ;;
+    *) echo "unknown fleet $fleet (cpu|gpu|mixed|six)" >&2; return 1 ;;
   esac
 }

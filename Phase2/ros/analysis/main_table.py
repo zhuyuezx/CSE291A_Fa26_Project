@@ -31,6 +31,14 @@ SETTINGS = [
     ("gpu_join", "GPU fleet, L4B joins at request 500", [("gpu-trace1", "gpu-fleet/join-L4B")], 500),
     ("gpu_leave", "GPU fleet, L4B leaves at request 500", [("gpu-trace1", "gpu-fleet/leave-L4B")], 500),
     ("mixed_fixed", "Mixed fleet (T4, C2, C3), fixed", [("mixed-trace1", "mixed-fleet/fixed-trace1")], None),
+    ("mixed_fixed_t2", "Mixed fleet, fixed, trace 2", [("mixed-trace2", "mixed-fleet/fixed-trace2")], None),
+    ("mixed_fixed_pooled", "Mixed fleet, fixed, traces 1+2 pooled",
+     [("mixed-trace1", "mixed-fleet/fixed-trace1"), ("mixed-trace2", "mixed-fleet/fixed-trace2")], None),
+    ("mixed_join", "Mixed fleet, C3 joins at request 500", [("mixed-trace1", "mixed-fleet/join-C3")], 500),
+    ("mixed_leave", "Mixed fleet, C3 leaves at request 500", [("mixed-trace1", "mixed-fleet/leave-C3")], 500),
+    ("mixed_heavy", "Mixed fleet, fixed, 1.5x load", [("mixed-heavy", "mixed-fleet/fixed-heavy")], None),
+    ("six_fixed", "Six-device fleet (C1, C2, C3, T4, L4A, L4B), fixed", [("six-trace1", "six-fleet/fixed")], None),
+    ("cpu_fixed_sameday", "CPU fleet, fixed, RO-S and ECT on the same day", [("cpu-chat", "cpu-fleet/fixed-sameday")], None),
 ]
 
 
