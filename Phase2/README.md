@@ -56,9 +56,8 @@ results/
   physical/<fleet>/<scenario>/<method>/   experiment.json, result.json, attempt-NN/ (raw request log, not in git)
   simulation/{gate,ablation}/             one JSON per fleet setting
   main-table.json
-docs/                 objective.md, novelty.md, ablation.md, experiment-log/ (development of RO-E, RO-G, RO-S)
+docs/ablation.md      what each RO-S component contributes (simulation)
 tests/
-archive/              earlier research code, documents, data and results (not used by ros/)
 ```
 
 Method ids: `ro-s` (RO-S), `ro-g` (RO-G), `ect`, `goodserve`, `fifo`, `round-robin`,
@@ -94,13 +93,11 @@ Each policy writes `results/physical/gpu-fleet/<scenario>/<policy>/`; a policy t
 T4G host 172.31.12.153); a different host needs new bundles (`ros.prep.make_bundle`).
 `ro-g`, `ro-s`, `ep-capability` and `ep-ect` call it for every request.
 
-## Names in older documents
+## Older run records
 
-The experiment logs and `archive/` use the names of the time: `ro-seq` = `ro-s`,
-`ro-ect` = `ro-g`, `goodserve-dispatch` = `goodserve`; `dispatch_fleet_seq.py` = `ros.live.dispatch`;
-`rox2_dev.py` = `ros.sim.run`; `compile_main_table.py` = `ros.analysis.main_table`;
-`models/phase2/fengfei-*` = `data/` and `results/`. Run logs recorded before the rename keep the old
-policy id inside `result.json`; `ros.analysis.runs.load_run` accepts both. The CPU-fleet baseline
-runs (ECT, GoodServe, prior, EP, EPI) were made by the older `dispatch_benchmark.py` /
-`dispatch_embed_progress.py` (same routing rules and device profiles), so their `experiment.json`
-has a different schema.
+Physical runs recorded before the method ids were renamed keep the old id inside `result.json`
+(`ro-seq` = `ro-s`, `ro-ect` = `ro-g`, `goodserve-dispatch` = `goodserve`);
+`ros.analysis.runs.load_run` accepts both. The CPU-fleet baseline runs (ECT, GoodServe, prior, EP,
+EPI) were made by an earlier version of the dispatcher with the same routing rules and device
+profiles, so their `experiment.json` has a different schema. `docs/ablation.md` also uses the
+earlier script and policy names (`rox2_dev.py` = `ros.sim.run`).

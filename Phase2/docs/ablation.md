@@ -1,13 +1,13 @@
 # RO-S ablation, oracle upper bound and load sensitivity (simulation)
 
-> Historical log, kept as written. File paths, scripts and policy ids are those of the time (e.g. `dispatch_fleet_seq.py`, `ro-seq` = RO-S, `ro-ect` = RO-G, `models/phase2/...`); README.md maps them to the current layout.
+> Historical log, kept as written. File paths, scripts and policy ids are those of the time (e.g. `dispatch_fleet_seq.py`, `ro-seq` = RO-S, `ro-ect` = RO-G, `models/phase2/...`); see "Older run records" in README.md.
 
 Recorded 2026-11-29, about 00:05 UTC, before any result. There is no gate
 and nothing is selected here. These runs only describe what each component
 of the frozen RO-S contributes.
 
 - **Seeds:** fresh 1171/1181, never used before.
-- **Combinations:** the same 13 as in `ROX_GATE.md`: CPU, GPU and mixed
+- **Combinations:** the same 13 as the RO-S gate (`results/simulation/gate/`): CPU, GPU and mixed
   fleets, each fixed, fastest device joins, fastest device leaves, plus the
   slow-device churn of the physical protocol.
 - **Cells:** 48 per combination.

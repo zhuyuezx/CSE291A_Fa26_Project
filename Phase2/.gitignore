@@ -5,3 +5,8 @@ data/length-predictor/dataset.json
 data/length-predictor/prompts.jsonl
 results/physical/**/attempt-*/
 archive/old-results/
+# Research-process documents and earlier code stay local.
+archive/
+docs/experiment-log/
+docs/objective.md
+docs/novelty.md

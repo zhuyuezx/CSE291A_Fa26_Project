@@ -1,5 +1,0 @@
-mix,repeat,pattern,requests,comparable_routes,different_routes,sparse_minus_dense_p95_e2e_s,dense_minus_sparse_deadline_fraction
-short-only,0,poisson,4,4,0,-0.06075929990038276,0.0
-short-only,0,bursty,4,4,2,-0.024476100108586252,0.0
-held-out-mix,0,poisson,4,4,0,-0.36846639995928854,0.0
-held-out-mix,0,bursty,4,4,0,-0.3207166000502184,-0.25
