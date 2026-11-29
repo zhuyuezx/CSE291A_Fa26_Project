@@ -1,0 +1,155 @@
+"""Replay a request trace on a simulated three-slot fleet.
+
+replay():       FIFO queues; the policy picks a device from predicted completion times.
+replay_order(): the policy sees running and waiting jobs and may insert a request at any
+                waiting position (non-preemptive). With end-of-queue insertion both engines
+                give identical results.
+"""
+
+from collections import deque
+from dataclasses import dataclass
+import math
+from statistics import mean
+
+SLOTS = ("C1", "C2", "C3")
+
+
+@dataclass(frozen=True)
+class Request:
+    arrival_s: float
+    workload: str
+
+
+@dataclass(frozen=True)
+class Job:
+    start_s: float
+    finish_s: float
+    workload: str
+
+
+def remaining_work(queued, estimates):
+    return sum(max(0.0, estimates[workload] - elapsed) for workload, elapsed in queued)
+
+
+def replay(requests, realized, estimates, policy="ect", force_first=None, *, capture_state=False):
+    """Use completions for queue observation. Only the oracle sees future service."""
+    if not requests or len(requests) != len(realized) or not estimates:
+        raise ValueError("replay requires a nonempty trace, service samples and endpoints")
+    endpoints = tuple(estimates)
+    if not callable(policy) and policy not in {*endpoints, "ect", "oracle", "round-robin", "fifo", "least-outstanding"}:
+        raise ValueError(f"unknown policy {policy!r}")
+    queues = {name: deque() for name in endpoints}
+    rows = []
+    previous = 0.0
+    for index, (request, actual) in enumerate(zip(requests, realized)):
+        now = request.arrival_s
+        if not math.isfinite(now) or now < previous:
+            raise ValueError("arrivals must be finite, nonnegative and nondecreasing")
+        previous = now
+        predicted = {name: estimates[name][request.workload] for name in endpoints}
+        if any(not math.isfinite(s) or s <= 0
+               for s in (*predicted.values(), *(actual[name] for name in endpoints))):
+            raise ValueError("service times must be finite and positive")
+        estimated_completion = {}
+        actual_completion = {}
+        queue_state = {}
+        for name, queue in queues.items():
+            while queue and queue[0].finish_s <= now:
+                queue.popleft()
+            queued = tuple((job.workload, max(0.0, now - job.start_s)) for job in queue)
+            work = remaining_work(queued, estimates[name])
+            queue_state[name] = queued
+            if queue:
+                actual_wait = queue[-1].finish_s - now
+            else:
+                actual_wait = 0.0
+            estimated_completion[name] = work + predicted[name]
+            actual_completion[name] = actual_wait + actual[name]
+
+        if index == 0 and force_first is not None:
+            winner = force_first
+        elif policy == "ect":
+            winner = min(endpoints, key=estimated_completion.get)
+        elif policy == "oracle":
+            winner = min(endpoints, key=actual_completion.get)
+        elif policy == "round-robin":
+            winner = endpoints[index % len(endpoints)]
+        elif policy == "fifo":
+            winner = min(endpoints, key=lambda name: queues[name][-1].finish_s if queues[name] else now)
+        elif policy == "least-outstanding":
+            winner = min(endpoints, key=lambda name: len(queues[name]))
+        elif callable(policy):
+            winner = policy(request, estimated_completion, predicted)
+        else:
+            winner = policy
+
+        completion = actual_completion[winner]
+        wait = completion - actual[winner]
+        queues[winner].append(Job(now + wait, now + completion, request.workload))
+        rows.append({
+            "request_id": index,
+            "arrival_s": now,
+            "workload": request.workload,
+            "endpoint": winner,
+            "queue_s": wait,
+            "service_s": actual[winner],
+            "e2e_s": completion,
+            "estimated_completion_s": estimated_completion,
+            "fixed_state_regret_s": completion - min(actual_completion.values()),
+        })
+        if capture_state:
+            rows[-1]["queue_state"] = queue_state
+            rows[-1]["actual_completion_s"] = actual_completion
+    return rows
+
+
+def summarize(rows, deadline_s):
+    latency = sorted(row["e2e_s"] for row in rows)
+    first = rows[0]["arrival_s"]
+    last = max(row["arrival_s"] + row["e2e_s"] for row in rows)
+    metrics = {
+        "requests": len(rows),
+        "p95_e2e_s": latency[math.ceil(0.95 * len(latency)) - 1],
+        "mean_e2e_s": mean(latency),
+        "throughput_rps": len(rows) / (last - first),
+        "deadline_s": deadline_s,
+        "deadline_fraction": sum(s <= deadline_s for s in latency) / len(rows),
+    }
+    regrets = [row["fixed_state_regret_s"] for row in rows if "fixed_state_regret_s" in row]
+    if regrets:
+        metrics["mean_fixed_state_regret_s"] = mean(regrets)
+        metrics["nonoptimal_dispatches"] = sum(regret > 1e-9 for regret in regrets)
+    return metrics
+
+
+def replay_order(trace, realized, policy):
+    """policy(i, request, running, pending, now) -> (device, queue position or None for the end)."""
+    n = len(trace)
+    running = {d: None for d in SLOTS}           # (k, start, finish)
+    pending = {d: [] for d in SLOTS}
+    start, finish, dev = [0.] * n, [0.] * n, [None] * n
+
+    def advance(t):
+        for d in SLOTS:
+            while running[d] is not None and running[d][2] <= t:
+                f = running[d][2]
+                if pending[d]:
+                    k = pending[d].pop(0)
+                    running[d] = (k, f, f + realized[k][d])
+                    start[k], finish[k] = f, f + realized[k][d]
+                else:
+                    running[d] = None
+    for i, r in enumerate(trace):
+        now = r.arrival_s
+        advance(now)
+        d, pos = policy(i, r, running, pending, now)
+        dev[i] = d
+        if running[d] is None:
+            running[d] = (i, now, now + realized[i][d])
+            start[i], finish[i] = now, now + realized[i][d]
+        else:
+            pending[d].insert(len(pending[d]) if pos is None else pos, i)
+    advance(math.inf)
+    return [{"request_id": i, "arrival_s": r.arrival_s, "workload": r.workload, "endpoint": dev[i],
+             "queue_s": start[i] - r.arrival_s, "service_s": realized[i][dev[i]], "e2e_s": finish[i] - r.arrival_s}
+            for i, r in enumerate(trace)]

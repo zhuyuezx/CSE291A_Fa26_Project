@@ -449,7 +449,8 @@ def render(strings, t, out):
     html = (HERE / "template.html").read_text(encoding="utf-8")
     core = "\n".join(line for line in (HERE / "core.js").read_text(encoding="utf-8").splitlines()
                      if not line.startswith("if(typeof module"))
-    main = json.loads((HERE.parent.parent / "models" / "phase2" / "main-table.json").read_text(encoding="utf-8"))
+    # Table as published (old method ids); Phase2/results/main-table.json is the current one.
+    main = json.loads((HERE.parent.parent / "Phase2" / "archive" / "old-results" / "main-table.json").read_text(encoding="utf-8"))
     html = html.replace("{{CORE}}", core).replace("{{TALLY}}", json.dumps(TALLY)).replace("{{MAIN}}", json.dumps(main))
     html = html.replace("{{T_JSON}}", json.dumps(t, ensure_ascii=False))
     for k, v in strings.items():
