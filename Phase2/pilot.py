@@ -67,6 +67,7 @@ def measure(url, body, on_first_token=None, request_id=None, *, read_timeout=180
                 ("queue_s", "X-Queue-Seconds", float),
                 ("estimated_completion_s", "X-Estimated-Completion-Seconds", float),
                 ("router_decision_s", "X-Router-Decision-Seconds", float),
+                ("router_dispatch_s", "X-Router-Dispatch-Seconds", float),
                 ("model_version", "X-Router-Model-Version", int),
                 ("upstream_request_body_bytes", "X-Upstream-Request-Bytes", int),
             ):
@@ -234,6 +235,9 @@ def load(args, trace=None):
             row["scheduled_ttft_s"] = lag + result["ttft_s"]
             if result["output_tokens"] > 1:
                 row["inter_token_s"] = (result["e2e_s"] - result["ttft_s"]) / (result["output_tokens"] - 1)
+        observer = getattr(args, "result_observer", None)
+        if observer is not None:
+            observer(row)
         return row
 
     start = time.perf_counter()
@@ -265,8 +269,10 @@ def load(args, trace=None):
         summary["realized_interarrival_cv"] = pstdev(gaps) * summary["realized_interarrival_rps"]
     else:
         summary["realized_interarrival_cv"] = None
-    for key in ("ttft_s", "e2e_s", "turnaround_s", "router_decision_s", "release_lag_s"):
-        source = records if key in ("router_decision_s", "release_lag_s") else ok
+    for key in ("ttft_s", "e2e_s", "turnaround_s", "router_decision_s",
+                "router_dispatch_s", "release_lag_s"):
+        source = records if key in ("router_decision_s", "router_dispatch_s",
+                                    "release_lag_s") else ok
         values = sorted(row[key] for row in source if key in row)
         summary["p95_" + key] = values[math.ceil(.95 * len(values)) - 1] if values else None
     for key in ("client_request_body_bytes", "upstream_request_body_bytes", "sse_line_bytes"):

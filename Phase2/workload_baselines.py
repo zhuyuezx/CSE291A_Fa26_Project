@@ -117,6 +117,7 @@ def latency_metrics(records, deadline, *, duration=None):
         "decode_ms": distribution(row["decode_ms"] for row in ok if "decode_ms" in row),
         "release_lag_s": distribution(row["release_lag_s"] for row in records),
         "router_decision_s": distribution(row["router_decision_s"] for row in records if "router_decision_s" in row),
+        "router_dispatch_s": distribution(row["router_dispatch_s"] for row in records if "router_dispatch_s" in row),
         "input_tokens": distribution(row["prompt_tokens"] for row in ok),
         "output_tokens": distribution(row["output_tokens"] for row in ok),
         "output_tokens_per_s": sum(row["output_tokens"] for row in ok) / duration,

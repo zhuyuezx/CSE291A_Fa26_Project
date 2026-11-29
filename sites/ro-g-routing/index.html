@@ -1,0 +1,673 @@
+<title>RO-S Device Routing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="RO-S: one frozen router for CPU, GPU and mixed LLM fleets. CSE 291A, Fall 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research project page shown to classmates and reviewers
+   IDEA a dispatcher's console: the router's own decision, replayed step by step
+   PICTURE the live RO-S decision (estimate, guard, sampled futures, queue position) on a dark console
+   COLOUR template's pale sage ground, deep green ink, mint for RO-S, coral for ECT
+   TYPE DM Sans (display and text) + IBM Plex Mono for figures
+   LAYOUT title row with key figures, console full width beneath; phone stacks title, console, steps */
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f1,#0f1714);--paper:light-dark(#fff,#16211d);--ink:light-dark(#192522,#e6efea);--muted:light-dark(#53635c,#9db1a7);--line:light-dark(#d9e1da,#283731);--green:light-dark(#135b47,#6fd6a3);--rog:light-dark(#1f7a57,#5fcf97);--ect:light-dark(#c4623f,#f0a07e);--soft:light-dark(#eaf1eb,#1b2a24);--warn:light-dark(#a33b2a,#ff8f7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul{margin:0}
+a{color:inherit}
+button,select{font:inherit}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar{display:flex;align-items:center;gap:24px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.mark{width:28px;height:28px;border-radius:8px;background:#184632;position:relative;flex:none}
+.mark i{position:absolute;width:5px;height:5px;border-radius:50%;background:#a9f0bc}
+.mark i:nth-child(1){left:5px;top:12px}.mark i:nth-child(2){left:18px;top:5px}.mark i:nth-child(3){left:18px;top:18px}
+.mark::before{content:'';position:absolute;left:9px;top:7px;width:11px;height:14px;border:1.5px solid #a9f0bc;border-left:0;border-radius:0 4px 4px 0}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:.93rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--green)}
+.course{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.hero{padding-block:clamp(28px,4vw,52px) 24px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+h1{font-size:clamp(2.4rem,5.2vw,3.6rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.lede{margin-top:16px;font-size:1.08rem;color:var(--muted);max-width:64ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fig-n{border-top:2px solid var(--green);padding-top:10px}
+.fig-n b{display:block;font-size:clamp(1.5rem,2.5vw,2.1rem);letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.fig-n span{display:block;font-size:.88rem;color:var(--muted);line-height:1.35;margin-top:4px}
+.console{margin-top:26px;background:#172522;color:#eef7f1;border-radius:18px;display:grid;grid-template-columns:270px minmax(0,1fr);overflow:hidden;border:1px solid #2f453b}
+.steps{border-right:1px solid #2c4037;padding:16px 14px;display:flex;flex-direction:column;gap:4px}
+.step{all:unset;cursor:pointer;display:grid;grid-template-columns:26px 1fr;gap:10px;padding:9px 10px;border-radius:10px;color:#b8cdc1}
+.step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid #58715f;font:600 .8rem 'IBM Plex Mono',monospace}
+.step strong{display:block;color:#eef7f1;font-size:.97rem;line-height:1.3}
+.step small{display:block;font-size:.83rem;line-height:1.4;margin-top:2px}
+.step:hover{background:#1f3129}
+.step:focus-visible{outline:2px solid #a9f0bc}
+.step[aria-current=step]{background:#223a30}
+.step[aria-current=step] b{background:#a9f0bc;color:#14231c;border-color:#a9f0bc}
+.step.new b{border-color:#a9f0bc}
+.console-ctl{margin-top:auto;display:flex;gap:8px;padding:10px 4px 0}
+.cbtn{background:#2a4036;color:#eef7f1;border:1px solid #4d6a5a;border-radius:8px;min-height:40px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:.9rem}
+.cbtn:hover{background:#365246}
+.stage{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.stage-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.stage-head h3{font-size:1.06rem;letter-spacing:-.02em}
+.stage-head span{color:#b8cdc1;font-size:.88rem;font-family:'IBM Plex Mono',monospace}
+.svgbox{position:relative;height:390px}
+.svgbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.caption{min-height:3.1em;color:#d9e8df;font-size:.97rem;line-height:1.45}
+.caption b{color:#a9f0bc}.caption em{color:#f3a17f;font-style:normal;font-weight:700}
+.band{padding-block:clamp(36px,5vw,64px)}
+.band+.band{border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.08}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:22px}
+.intro p{color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft);border-radius:16px 16px 0 0}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;min-height:40px;padding:6px 12px;font-weight:700;font-size:.9rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.ctl label{font-weight:700;font-size:.88rem;color:var(--muted)}
+.play{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pbtn{border:0;background:var(--green);color:var(--bg);border-radius:8px;min-height:40px;padding:6px 16px;font-weight:800;cursor:pointer;min-width:84px}
+input[type=range]{accent-color:var(--rog);width:min(260px,40vw)}
+.gantt{position:relative;height:330px;margin:10px 14px 0}
+.gantt>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:6px 18px 0;color:var(--muted);font-size:.86rem}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:10px}
+.stat{padding:14px 18px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat h4{margin:0 0 6px;font-size:.9rem;color:var(--muted);font-weight:700}
+.stat .v{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.stat .v span{font-size:.85rem;color:var(--muted)}
+.stat .v b{display:block;font:600 1.18rem 'IBM Plex Mono',monospace;color:var(--ink);white-space:nowrap}
+.stat .d{font:600 .95rem 'IBM Plex Mono',monospace;white-space:nowrap}
+.tally{padding:12px 18px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+.note{color:var(--muted);font-size:.88rem;margin-top:12px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.pad{padding:18px}
+.pad h3{font-size:1.08rem;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:.9rem;margin:2px 0 14px}
+.drow{display:grid;grid-template-columns:132px minmax(0,1fr) 60px;gap:10px;align-items:center;min-height:30px}
+.drow .lab{font-size:.9rem;font-weight:600;white-space:nowrap}
+.track{position:relative;height:22px;border-left:1px solid var(--line)}
+.track::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.track .zero{position:absolute;top:-4px;bottom:-4px;border-left:1.5px solid var(--muted)}
+.dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%)}
+.dot.a{background:var(--rog)}
+.dot.b{background:var(--paper);border:2px solid var(--muted)}
+.dv{font:600 .82rem 'IBM Plex Mono',monospace;color:var(--rog);white-space:nowrap;text-align:right}
+.ghead{font-size:.82rem;font-weight:700;color:var(--muted);margin:12px 0 4px}
+.axis{display:grid;grid-template-columns:132px minmax(0,1fr) 60px;gap:10px;margin-top:6px}
+.axis div{position:relative;height:18px;font:500 .78rem 'IBM Plex Mono',monospace;color:var(--muted)}
+.axis div span{position:absolute;transform:translateX(-50%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:700;color:var(--muted);font-size:.82rem;vertical-align:bottom}
+td.me,th.me{color:var(--rog);font-weight:700}
+tr.meRow td{background:color-mix(in srgb,var(--rog) 9%,transparent)}
+tr.grp td{font-weight:700;color:var(--muted);font-size:.8rem;background:var(--soft);text-align:left}
+.full{margin-top:24px}
+.hist td:nth-child(2),.hist td:nth-child(4){white-space:normal;text-align:left;min-width:180px}
+.hist td:nth-child(3){text-align:left}
+.ok{color:var(--rog);font-weight:700}.no{color:var(--warn);font-weight:700}
+.pend{margin-top:16px;display:grid;gap:8px}
+.pend div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.92rem}
+.pend b{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cols h3{font-size:1.05rem;letter-spacing:-.02em;margin-bottom:6px}
+.cols li{color:var(--muted);font-size:.95rem}
+.cols ul{padding-left:18px;display:grid;gap:6px}
+.papers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.papers article{border-top:1px solid var(--line);padding-top:12px}
+.papers small{color:var(--muted);font-size:.8rem;font-weight:700}
+.papers h3{font-size:1rem;margin:4px 0}
+.papers p{color:var(--muted);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:.9rem}
+.video{margin-top:26px;background:#101c18;color:#eef7f1;border-radius:18px;overflow:hidden;border:1px solid #2f453b}
+.vstage{position:relative;aspect-ratio:16/9;max-height:620px;margin-inline:auto}
+.vstage>svg{position:absolute;inset:0;width:100%;height:100%}
+.vcap{padding:14px 20px 4px;font-size:1.08rem;line-height:1.5;min-height:4.6em;color:#dcebe2}
+.vcap b{color:#a9f0bc}.vcap em{color:#f3a17f;font-style:normal;font-weight:700}
+.vctl{display:flex;align-items:center;gap:12px;padding:8px 20px 6px}
+.vctl input{flex:1;width:auto;accent-color:#a9f0bc}
+.vctl span{font:500 .85rem 'IBM Plex Mono',monospace;color:#9fb6a9;white-space:nowrap}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 20px 16px}
+.vchip{border:1px solid #3d5649;background:#18291f;color:#cfe1d6;border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;cursor:pointer}
+.vchip[aria-current=true]{background:#a9f0bc;color:#14231c;border-color:#a9f0bc}
+.vtitle{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 20px 0;flex-wrap:wrap}
+.vtitle h2{font-size:1.25rem;letter-spacing:-.02em;color:#eef7f1}
+.vtitle span{color:#9fb6a9;font-size:.88rem}
+.sec-h{margin-top:34px;font-size:1.25rem;letter-spacing:-.02em}
+@media(max-width:600px){.vcap{font-size:1rem}.vstage{aspect-ratio:4/3}}
+@media(max-width:980px){.hero-row,.intro,.ev{grid-template-columns:minmax(0,1fr)}.console{grid-template-columns:minmax(0,1fr)}.steps{border-right:0;border-bottom:1px solid #2c4037;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.console-ctl{grid-column:1/-1;margin-top:4px}.papers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){nav a:not(.lang),.course{display:none}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.stat+.stat{border-left:0;border-top:1px solid var(--line)}.play{margin-left:0}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.step small{display:none}.svgbox{height:430px}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs .fig-n:last-child{grid-column:1/-1}.papers{grid-template-columns:minmax(0,1fr)}.drow,.axis{grid-template-columns:104px minmax(0,1fr) 52px}table{font-size:13px}th,td{padding:6px 4px}.gantt{height:360px;margin-inline:6px}}
+</style>
+
+<header class="top wrap"><div class="in bar">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Device Routing</a>
+  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#replay">Replay</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a class="lang" href="https://claude.ai/artifact/JRensVSn4NeZaypqHwje5s">中文</a></nav>
+  <span class="course">CSE 291A · Fall 2026</span>
+</div></header>
+
+<main id="top">
+<section class="wrap hero" id="how"><div class="in">
+  <div class="hero-row">
+    <div>
+      <h1>One router for every fleet.</h1>
+      <p class="lede">Every device serves the same model, so the only questions are where a request runs and in which order. RO-S predicts each reply's length, plays out a few likely futures to pick a device, then lets a short request overtake at most one waiting request. One frozen setting runs CPU, GPU and mixed fleets, including when a device joins or leaves.</p>
+    </div>
+    <div class="figs">
+      <div class="fig-n"><b>13 / 13</b><span>fresh-seed simulation checks passed</span></div>
+      <div class="fig-n"><b>−18%</b><span>p95 vs ECT on real GPUs, 2,000 requests (separable)</span></div>
+      <div class="fig-n"><b>β 0.25 · q 4 · m 1</b><span>the one setting used everywhere</span></div>
+    </div>
+  </div>
+
+  <figure class="video" aria-labelledby="v-title">
+    <div class="vtitle"><h2 id="v-title">RO-S in one minute</h2><span>five components, one decision, the effect</span></div>
+    <div class="vstage"><svg id="v-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="RO-S in one minute"></svg></div>
+    <p class="vcap" id="v-cap" aria-live="polite"></p>
+    <div class="vctl"><button class="cbtn" id="v-play">Pause</button><input id="v-range" type="range" min="0" max="1000" value="0" aria-label="RO-S in one minute"><span id="v-time"></span></div>
+    <div class="vchips" id="v-chips"></div>
+  </figure>
+  <h2 class="sec-h">Step through real decisions yourself</h2>
+  <figure class="console" aria-labelledby="stage-title" style="margin-top:14px">
+    <div class="steps" role="group" aria-label="Decision steps">
+      <button class="step" data-step="0"><b>1</b><span><strong>Predict the length</strong><small>From the prompt's embedding. The reply is the same on every device.</small></span></button>
+      <button class="step" data-step="1"><b>2</b><span><strong>Estimate finish times</strong><small>Queued work + prefill + predicted decode, per device.</small></span></button>
+      <button class="step" data-step="2"><b>3</b><span><strong>Guard</strong><small>Keep devices within 25% of the best estimate.</small></span></button>
+      <button class="step" data-step="3"><b>4</b><span><strong>Roll out futures</strong><small>16 sampled futures of the next 20 requests choose the device.</small></span></button>
+      <button class="step new" data-step="4"><b>5</b><span><strong>Place in the queue</strong><small>Overtake at most one waiting request, and only if that lowers the cost.</small></span></button>
+      <div class="console-ctl"><button class="cbtn" id="an-pause">Pause</button><button class="cbtn" id="an-next">Next decision</button></div>
+    </div>
+    <div class="stage">
+      <div class="stage-head"><h3 id="stage-title"></h3><span id="stage-meta"></span></div>
+      <div class="svgbox"><svg id="an-svg" role="img" aria-label="RO-S decision for one request"></svg></div>
+      <p class="caption" id="an-cap" aria-live="polite"></p>
+    </div>
+  </figure>
+  <p class="note">The console runs the real RO-S rules on a toy trace of 60 requests for a mixed fleet (one T4 GPU and two CPUs), using measured prefill and decode rates. Request sizes and prediction errors are synthetic.</p>
+</div></section>
+
+<section class="wrap band" id="replay"><div class="in">
+  <div class="intro"><h2>Same requests, two routers.</h2><p>ECT sends each request to the device with the earliest estimated finish and never reorders a queue. RO-S looks ahead to choose the device, then may move a short request one place forward. Pick a fleet and a scenario, then press play.</p></div>
+  <div class="panel">
+    <div class="ctl">
+      <label>Fleet</label><div class="seg" id="fleet-seg"><button data-v="cpu" aria-pressed="false">CPU</button><button data-v="gpu" aria-pressed="false">GPU</button><button data-v="mixed" aria-pressed="true">Mixed</button></div>
+      <label>Scenario</label><div class="seg" id="sc-seg"><button data-v="fixed" aria-pressed="true">Fixed</button><button data-v="join" aria-pressed="false">Device joins</button><button data-v="leave" aria-pressed="false">Device leaves</button></div>
+      <div class="play"><button class="pbtn" id="rp-play">Replay</button><input id="rp-time" type="range" min="0" max="1000" value="1000" aria-label="Replay time"></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--ect)"></i>ECT service</span><span><i style="background:var(--rog)"></i>RO-S service</span><span><i style="background:transparent;border-top:2px solid var(--muted);height:0"></i>waiting in queue</span><span><i style="background:transparent;outline:2px solid var(--ink);outline-offset:-2px"></i>routed differently</span><span>▼ overtook one waiting request</span></div>
+    <div class="gantt"><svg id="rp-svg" role="img" aria-label="Timeline of both routers"></svg></div>
+    <div class="stats" id="rp-stats"></div>
+    <p class="tally" id="rp-tally"></p>
+  </div>
+  <p class="note">Toy traces at about full load, with real per-device rates. Join and leave switch one device on or off at request 30 (C3 on the CPU and mixed fleets, L4B on the GPU fleet), matching our physical churn protocol.</p>
+</div></section>
+
+<section class="wrap band" id="evidence"><div class="in">
+  <div class="intro"><h2>RO-S wins every simulated scenario. On real hardware it is never separably beaten.</h2><p>Each check was written down before its run and used fresh random seeds. RO-S had to beat ECT and GoodServe in all 13 combinations, beat RO-G, and keep RO-G's tail. It passed on seeds 1129/1151. On real devices a policy counts as better only if its p95 is lower and the paired 50-request block interval excludes zero.</p></div>
+  <div class="ev">
+    <div class="panel pad">
+      <h3>p95 change against ECT, simulation</h3>
+      <p class="sub">Median over 48 cells per row, fresh seeds 1129/1151. ● RO-S &nbsp;○ RO-G (previous method)</p>
+      <div id="dotplot"></div>
+    </div>
+    <div class="panel pad">
+      <h3>Physical runs on real hardware</h3>
+      <p class="sub">1,000 held-out requests per run (2,000 pooled), Qwen3.5-2B Q4_K_M, llama.cpp. Seconds; best p95 in bold.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Run</th><th>ECT p95</th><th>GoodServe p95</th><th>RO-G p95</th><th class="me">RO-S p95</th><th>ECT p99</th><th class="me">RO-S p99</th><th class="me">RO-S verdict (block rule)</th></tr></thead>
+        <tbody id="phys"></tbody>
+      </table></div>
+      <p class="note">On the GPU fleet RO-S has the lowest p95, p99 and mean and the highest SLO fraction in every run, and no policy is separably better than it anywhere. Its gain over ECT on the fixed fleet (−17.9% pooled) exceeds the simulated −8%. On the T4-dominated mixed fleet RO-S ties ECT on p95 (+1.1%, not separable) while lowering mean latency and raising the SLO fraction; its p99 there is 5% higher.</p>
+      <div class="pend">
+        <div><span>Mixed fleet: C3 joining and leaving</span><b>Next</b></div>
+        <div><span>CPU fleet with RO-S</span><b>Planned</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel pad full">
+    <h3>Main results: every method, every metric (real hardware)</h3>
+    <p class="sub">Recomputed from the raw request logs (compile_main_table.py). Latency in seconds from scheduled arrival to the last token; SLO = share finished within 25 s; decision = router decision time p50 / p95 in ms. Best value per column in bold. The last column is RO-S's p95 change against that method with the paired 50-request block rule.</p>
+    <div id="maintab"></div>
+  </div>
+  <div class="panel pad full">
+    <h3>Ablation: what each component of RO-S contributes (simulation)</h3>
+    <p class="sub">Fresh seeds 1171/1181, all 13 fleet × scenario combinations, 48 cells each. Each value is the median change against ECT (ridge estimates); the second column is the median over the 13 combinations, the others pool all 624 cells. Negative is better.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Variant</th><th>What it adds</th><th>p95 vs ECT</th><th>p95 · load 0.14</th><th>0.18</th><th>0.23</th><th>mean</th><th>p99</th></tr></thead>
+      <tbody id="abltab"></tbody>
+    </table></div>
+    <p class="note">Information alone barely helps (−0.9%); queue placement alone gives −6.4% and guarded rollout alone −7.4%; together they give −11.2% with the best tail of any online variant (p99 −7.0%). The guard and the one-overtake limit trade a little p95 under heavy churn for a better p99. Gains grow with load. Perfect length prediction would add about 5 more points.</p>
+  </div>
+  <div class="panel pad full">
+    <h3>Full simulation results</h3>
+    <p class="sub">Target cell (load 0.18, bursty; mean of 8 runs) for latency, mean and SLO (share finished within 25 s). The last column is the median p95 change against ECT over all 48 cells, with cells worse in parentheses. Seeds 1129/1151. Best p95 in bold.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Fleet and scenario</th><th>ECT p95</th><th>GoodServe p95</th><th>RO-G p95</th><th class="me">RO-S p95</th><th>RO-G p99</th><th class="me">RO-S p99</th><th>ECT mean</th><th class="me">RO-S mean</th><th>SLO, ECT → RO-S</th><th class="me">RO-S vs ECT</th></tr></thead>
+      <tbody id="simtab"></tbody>
+    </table></div>
+  </div>
+  <div class="panel pad full">
+    <h3>How we got here</h3>
+    <p class="sub">Every method had a check written before its fresh-seed run. RO-S passed on the third check of the RO-X series; all three are reported.</p>
+    <div class="scroll"><table class="hist">
+      <thead><tr><th>Method</th><th>Mechanism</th><th>Seeds</th><th>Result</th></tr></thead>
+      <tbody id="hist"></tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="wrap band" id="limits"><div class="in">
+  <h2 style="margin-bottom:20px">What we know, and what we don't yet.</h2>
+  <div class="cols">
+    <div><h3>Solid</h3><ul><li>RO-S passes all 13 fresh-seed simulation checks. It beats RO-G's p95 in 12 and ties it in one, with the same tail, mean latency at 0.75–0.88× ECT and 1–11 points more requests within 25 s.</li><li>On real GPUs RO-S is separably better than ECT on the fixed fleet (−17.9% p95 over 2,000 requests) and when L4B leaves (−8.8%), and better than GoodServe in all five comparisons.</li><li>Outputs are hardware-independent under greedy decoding: two different GPUs produced identical text for 1,000 of 1,000 prompts.</li><li>One-step scoring rules stall at 5–7% better than ECT. Looking ahead and limited reordering reach about half to 70% of the offline-best gap.</li></ul></div>
+    <div><h3>Weak spots</h3><ul><li>RO-S passed on the third fresh-seed check of its series. The two earlier variants failed, and we report both.</li><li>With only the T4 and one slow L4 (before L4B joins) RO-S is still slightly behind ECT (p95 76.6 vs 72.0 s), although well ahead of RO-G (82.3 s).</li><li>On the real mixed fleet RO-S only ties ECT on p95 (simulation predicted −6%), and its p99 is 5% higher.</li><li>The CPU fleet has not been run with RO-S yet, and most runs are a single trace.</li></ul></div>
+    <div><h3>Next</h3><ul><li>The mixed fleet: fixed, plus C3 joining and leaving, with ECT, RO-G, RO-S and GoodServe.</li><li>RO-S on the CPU fleet, and second traces where intervals are still wide.</li><li>RO-S needs router-side waiting lists. The live router already keeps one list per worker, so no server change is required.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="wrap band"><div class="in">
+  <h2 style="margin-bottom:20px">Related work</h2>
+  <div class="papers">
+    <article><small>Hyytiä et al. · 2012</small><h3><a href="https://arxiv.org/abs/1203.5040">Size-aware dispatching</a></h3><p>Job size, queue state and future arrivals already guide dispatch, and size-based reordering with aging is classical. We combine both with guarded look-ahead and hardware-independent length prediction.</p></article>
+    <article><small>Griggs et al. · 2024</small><h3><a href="https://arxiv.org/abs/2404.14527">Mélange</a></h3><p>GPU fleet cost depends on request mix, rate and SLO. We route live requests rather than size the fleet.</p></article>
+    <article><small>GoodServe</small><h3><a href="https://arxiv.org/html/2605.16867">GoodServe</a></h3><p>SLO-aware heterogeneous placement. We compare against its initial placement rule only, without migration.</p></article>
+    <article><small>Calibrate, Then Route</small><h3><a href="https://arxiv.org/html/2609.16206">Calibrate, Then Route</a></h3><p>Calibrated stage costs plus a live queue on GPU pools. Our ECT baseline follows the same idea for whole requests.</p></article>
+  </div>
+</div></section>
+</main>
+<footer class="wrap"><div class="in">CSE 291A · Fall 2026 course project · Qwen3.5-2B on CPU and GPU fleets</div></footer>
+
+<script>
+{
+document.documentElement.lang="en";
+const T={"stages": ["Predict the length", "Estimate finish times", "Guard: keep near-best devices", "Roll out futures to choose the device", "Place it in the device's waiting list"], "meta": "request #{id} · {cls} · decision {n} of {m}", "cls": {"chat": "chat", "explain": "explain", "generate": "generate", "document": "document"}, "prompt": "Prompt {p} tokens", "pred": "predicted reply {l} tokens", "actual": "actual {l} (known only afterwards)", "svcOnly": "service time if sent there (s)", "svcWait": "queued work + service = estimated finish (s)", "queued": "{s} s queued", "ectPick": "ECT's pick", "pruned": "pruned", "guardLine": "1.25 × best = {s} s", "oneCand": "Only {d} survives the guard, so no rollout is needed", "ifSent": "If sent to {d}", "oneFuture": "one sampled future: next {h} arrivals placed by ECT", "futCost": "{k} futures · Σ completion² (s²)", "meanCost": "mean {v}", "lowest": "lowest", "queueOf": "Waiting list of {d} ({t} tok/s)", "optAppend": "Append at the end", "optOver": "Go ahead of #{id}", "newDone": "new request done in {s} s", "chosen": "RO-S chooses this", "qEmpty": "Nothing is waiting behind the running request.", "qLegend": "hatched: running request · grey: waiting requests · mint: the new request", "c0": "The predictor reads the prompt's embedding and expects <b>{lh}</b> reply tokens (actual: {l}). Greedy decoding gives the same reply on every device, so this one number prices the request everywhere.", "c1": "Adding each device's queued work gives the estimated finish. ECT stops here and sends it to <em>{d}</em> ({s} s).", "c2": "The guard keeps devices whose estimate is at most {s} s: <b>{c}</b>. Anything slower is never considered.", "c3one": "Only <b>{d}</b> is left, so the device is settled without a rollout.", "c3diff": "Across {k} shared futures (plus the queue-position change from step 5), <b>{p}</b> is cheaper than <em>{e}</em>: it keeps the faster queue free for the requests likely to arrive next.", "c3same": "Across {k} shared futures, <b>{p}</b> is also the cheapest choice, so RO-S keeps ECT's device here.", "c4none": "Nothing is waiting on {d}, so the request simply joins the end of the list.", "c4over": "The new request is short ({s} s). Going ahead of <b>#{id}</b>, which has waited {a} s, saves more than it costs, so RO-S moves it one place forward. The running request is never overtaken.", "c4keep": "Going ahead of #{id} would cost that request more than it saves, so the new request is appended.", "sep": ", ", "play": "Play", "pause": "Pause", "replay": "Replay", "offline": "offline", "stMean": "Mean latency", "stP95": "p95 latency", "stMax": "Slowest request", "tally": "RO-S routed {d} of {n} requests differently and moved {o} forward. This trace is a typical case where RO-S helps; across 60 random traces of this fleet and scenario, RO-S had lower p95 in {b}, higher in {w}, and lower mean latency in {m}.", "tip": "#{id} {cls} on {d}: waited {w} s, ran {r} s, latency {e} s", "lab": {"g_fixed": "Fixed fleets", "g_fast": "Fastest device joins / leaves (overloaded while it is away)", "g_slow": "Slow device joins / leaves (physical protocol)", "cpu_fixed": "CPU fixed", "gpu_fixed": "GPU fixed", "mix_fixed": "Mixed fixed", "cpu_join": "CPU join", "cpu_leave": "CPU leave", "gpu_join": "GPU join", "gpu_leave": "GPU leave", "mix_join": "Mixed join", "mix_leave": "Mixed leave", "gpu_sj": "GPU, L4B joins", "gpu_sl": "GPU, L4B leaves", "mix_sj": "Mixed, C3 joins", "mix_sl": "Mixed, C3 leaves", "ph_pool": "GPU fixed, both traces pooled", "ph_gpu": "GPU fixed, trace 1", "ph_gpu2": "GPU fixed, trace 2", "ph_gj": "GPU, L4B joins at 500", "ph_gl": "GPU, L4B leaves at 500", "ph_cpu": "CPU fixed (RO-G only)", "v_pool": "better than ECT (−17.9%) and GoodServe (−20.2%)", "v_t1": "better than ECT and GoodServe (−14.8%)", "v_t2": "better than GoodServe (−27.8%); −22% vs ECT, n.s.", "v_gj": "better than RO-G (−6.4%) and GoodServe; ties ECT", "v_gl": "better than ECT (−8.8%), RO-G and GoodServe (−22%)", "v_cpu": "RO-S not yet run", "ph_mix": "Mixed (T4, C2, C3), fixed", "v_mix": "no policy separable; RO-S best mean and SLO, 2nd on p95 (ECT +1.1%, RO-G −8%, GoodServe −8%)"}, "hist": [["Frozen prior", "one-step score fitted on CPUs", "1009/1013", "no", "fails on the mixed fleet (−1.6% vs ECT)"], ["EPI", "ECT + embedding length + progress", "1019/1021", "no", "passes GPU, fails mixed"], ["SITA-E", "size intervals per device", "1031/1033", "no", "fails all fleets"], ["RO-E", "rollout, no guard", "1039/1049", "no", "mixed −12.9%; CPU p99 +12%"], ["RO-G", "rollout + β = 0.25 guard", "1051/1061 · 1087/1091", "ok", "8/9, then 13/13; frozen until RO-S"], ["RO-U / RO-UP", "sampled length errors (+ progress)", "1087/1091 · 1103/1109", "no", "ties RO-G / fails slow-device leave"], ["RO-P · RO-C · RO-R · RO-V", "progress · tail objective · robust length · learned value", "development only", "no", "tie · worse · mixed · worse"], ["RO-S, q = 4", "rollout + unlimited reordering", "1117/1123", "no", "items 1–2 pass 13/13; tail item 8/13"], ["RO-S, q = 4, m = 1", "rollout + overtake at most one", "1129/1151", "ok", "passes 13/13, 12/13, 13/13 — final method"]], "v": {"t": ["Five components, one pipeline", "The setting", "① Predict the reply length", "② Estimate finish times · ③ Guard", "④ Roll out futures to choose the device", "⑤ Place it in the waiting list", "The effect"], "chips": ["Pipeline", "Setting", "Predict", "Estimate + guard", "Roll out", "Queue", "Effect"], "nodes": ["New|request", "Length|predictor", "Finish|estimator", "Guard", "Rollout|planner", "Queue|placer", "Device"], "subs": ["prompt|arrives", "embedding →|reply tokens", "queued work|+ service", "keep devices|within 25%", "16 futures ×|20 requests", "overtake at|most one", "runs the|whole request"], "params": "β = 0.25 · K = 16 · H = 20 · q = 4 · m = 1", "setting": "Same model everywhere, but decode speed differs 11× and replies range from 5 to 1,000 tokens.", "req": "Request #{id}", "ptok": "prompt {p} tokens", "emb": "prompt embedding (frozen model)", "tokens": "predicted reply tokens", "same": "Greedy decoding gives the same reply on every device, so one prediction prices all three (actual: {l} tokens).", "queued": "{s} s queued", "pruned": "pruned", "guard": "1.25 × best = {s} s", "ifSent": "If sent to {d}", "ectPick": "ECT's pick", "future": "one sampled future: next {h} arrivals placed by ECT", "futCost": "{k} futures · Σ completion²", "mean": "mean {v}", "lowest": "lowest → chosen", "queueOf": "Waiting list of {d} after the device is chosen", "running": "running", "qgain": "New request finishes {s} s earlier", "qcost": "#{id} waits {s} s longer (it has waited {a} s)", "qkeep": "Overtaking would cost the waiting request more than it saves, so the new request is appended.", "aging": "Cost grows with (age + remaining)⁴, so a request that has already waited long is not overtaken.", "toy": "This toy trace (60 requests, mixed fleet)", "real": "Real GPUs (T4, L4A, L4B), 2,000 requests", "meanL": "mean", "badge1": "−18% p95 vs ECT", "badge1s": "on real GPUs, separable · p99 −40% · best in every GPU run", "badge2": "Simulation: passes 13 of 13 fresh-seed checks · 6–23% lower p95 than ECT", "caps": ["RO-S is a router made of five small parts. Every new request flows through all five, and the whole decision takes about 50–80 ms, mostly the embedding call.", "Every device runs the same model, but a T4 GPU decodes about 11× faster than the slowest CPU, and replies range from a few tokens to a thousand. Where a request runs, and in what order, decides how long it waits.", "<b>Length predictor.</b> A small regressor reads the prompt's embedding and predicts how many tokens the reply will have. With greedy decoding the reply is identical on every device, so prompt ÷ prefill speed + tokens ÷ decode speed gives its service time everywhere.", "<b>Finish estimator</b> adds each device's queued work to the new service time. <em>ECT</em> stops here and takes the earliest finish. <b>Guard</b> keeps only devices within 25% of the best estimate, so prediction errors cannot push work somewhere clearly slower.", "<b>Rollout planner.</b> For each surviving device it imagines 16 futures of the next 20 arrivals (drawn from training traffic, placed by ECT) and adds up squared completion times. The device with the lowest average wins. Here it keeps the faster queue free for what comes next.", "<b>Queue placer.</b> Inside the chosen device's waiting list the new request may move ahead of at most one waiting request, and only if that lowers the cost. The running request is never interrupted, and long-waiting requests are protected.", "<b>The effect.</b> On real GPUs RO-S cut p95 latency by 18% against ECT and 20% against GoodServe (2,000 requests, separable), cut p99 by 40%, and had the best p95, p99, mean and SLO in every GPU run. In simulation it passes all 13 fresh-seed checks."]}, "mainOrder": ["gpu_fixed_pooled", "gpu_fixed_t1", "gpu_join", "gpu_leave", "mixed_fixed", "cpu_fixed"], "mainLab": {"gpu_fixed_pooled": "GPU fleet (T4, L4A, L4B), fixed — two traces pooled", "gpu_fixed_t1": "GPU fleet, fixed — trace 1, all methods", "gpu_join": "GPU fleet — L4B joins at request 500", "gpu_leave": "GPU fleet — L4B leaves at request 500", "mixed_fixed": "Mixed fleet (T4, C2, C3), fixed", "cpu_fixed": "CPU fleet (C1, C2, C3), fixed — run before RO-S existed"}, "mainN": "{n} requests", "mainMethod": "Method", "mainMean": "mean", "mainSlo": "SLO", "mainDec": "decision ms", "mainVs": "RO-S vs this (p95)", "noRos": "RO-S not run", "verd": {"RO-S better": "<b>RO-S better</b>", "RO-S worse": "RO-S worse", "n.s.": "not separable"}, "mainNote": "Methods with ~750 ms decision p95 include the embedding call for the length predictor (p50 about 50–80 ms). CPU fleet: RO-S has not been run yet.", "abl": {"a_gs": ["GoodServe", "external baseline (SLO-aware weakest feasible device)"], "a_ecte": ["ECT + embedding", "the embedding length predictor, same one-step rule"], "a_ects": ["ECT + queue", "ECT's device plus RO-S queue placement, no rollout"], "a_roe": ["RO-E", "rollout over all devices, no guard, FIFO queues"], "a_rog": ["RO-G", "rollout + 25% guard, FIFO queues"], "a_rosu": ["RO-S, unlimited", "RO-G + queue placement with no overtake limit"], "a_ros": ["RO-S", "RO-G + queue placement, overtake at most one (final)"], "a_or": ["RO-S, true lengths", "upper bound: RO-S with oracle service times"]}};
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+// ---------- toy RO-S core (same rules as Phase2/sequence_router.py) ----------
+// Toy RO-S core (event-driven, router-side waiting lists). Shared by the page and node tuning.
+const FLEETS={cpu:{devs:[["C1",90,22],["C2",143,10.3],["C3",100,28.9]],churn:"C3"},gpu:{devs:[["T4",3308,118],["L4A",875,15.25],["L4B",879,15.6]],churn:"L4B"},mixed:{devs:[["T4",3308,118],["C2",143,10.3],["C3",100,28.9]],churn:"C3"}};
+const CLASSES=[{name:"chat",w:.40,p:[30,200],L:[5,60]},{name:"explain",w:.25,p:[100,600],L:[100,300]},{name:"generate",w:.15,p:[50,300],L:[400,1024]},{name:"document",w:.20,p:[800,2000],L:[20,150]}];
+const RTT=.05,BETA=.25,K=16,H=20,Q=4,MAXOV=1,N=60,LOAD=1.0;
+const rng=(seed)=>{let s=(seed%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
+const normal=(r)=>Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(2*Math.PI*r());
+const pickClass=(r)=>{let u=r(),i=0;while(i<CLASSES.length-1&&(u-=CLASSES[i].w)>0)i++;return CLASSES[i]};
+const uni=(r,[a,b])=>Math.round(a+(b-a)*r());
+const svc=(d,p,L)=>p/d[1]+L/d[2]+RTT;
+const mean=(a)=>a.reduce((s,x)=>s+x,0)/a.length;
+function makeRequest(r,id,at){const c=pickClass(r),p=uni(r,c.p),L=uni(r,c.L);const Lhat=Math.min(1024,Math.max(1,Math.round(L*Math.exp(.45*normal(r)))));return{id,at,cls:c.name,p,L,Lhat}}
+function capacity(devs){const r=rng(99),xs=Array.from({length:2000},(_,i)=>makeRequest(r,i,0));return devs.reduce((s,d)=>s+1/mean(xs.map((x)=>svc(d,x.p,x.L))),0)}
+function makeTrace(fleet,seed){const r=rng(seed),rate=LOAD*capacity(FLEETS[fleet].devs);let t=0;return{rate,reqs:Array.from({length:N},(_,i)=>{t+=-Math.log(1-r())/rate;return makeRequest(r,i,t)})}}
+function availability(fleet,sc){const all=FLEETS[fleet].devs.map((d)=>d[0]),ch=FLEETS[fleet].churn,half=N/2;return(i)=>(sc==="join"&&i<half)||(sc==="leave"&&i>=half)?all.filter((x)=>x!==ch):all}
+// waiting-list position: minimize c_new^q + sum overtaken [(r+s)^q - r^q], at most MAXOV overtaken; returns squared-cost delta
+function insertion(run,ests,ages,s,q=Q,m=MAXOV){
+  const base=[0];for(const e of ests)base.push(base[base.length-1]+e);
+  const resp=ests.map((_,j)=>ages[j]+run+base[j+1]);
+  let best=null,pos=ests.length,bestSq=null,tq=0,tsq=0;const lowest=Math.max(0,ests.length-m);
+  for(let p=ests.length;p>=lowest;p--){
+    if(p<ests.length){tq+=(resp[p]+s)**q-resp[p]**q;tsq+=(resp[p]+s)**2-resp[p]**2}
+    const c=(run+base[p]+s)**q+tq;
+    if(best===null||c<best-1e-9){best=c;pos=p;bestSq=(run+base[p]+s)**2+tsq}
+  }
+  return{pos,delta:bestSq-(run+base[ests.length]+s)**2};
+}
+function rollout(D,cands,names,wait,snew,rate,seed,keep){
+  const r=rng(seed);
+  const futures=Array.from({length:K},()=>{let t=0;return Array.from({length:H},(_,h)=>{t+=-Math.log(1-r())/rate;const q=makeRequest(r,h,t);return{t,sizes:D.map((d)=>svc(d,q.p,q.Lhat))}})});
+  const costs={},traces={};
+  for(const w of cands){const d0=names.indexOf(w),all=[];
+    for(const[k,fut]of futures.entries()){const B=names.map((n)=>wait[n]);B[d0]+=snew[w];let cost=B[d0]**2;const placed=[{h:-1,j:d0,start:wait[w],end:B[d0]}];
+      for(const[h,f]of fut.entries()){let j=0,c=Infinity;for(let x=0;x<D.length;x++){const cx=Math.max(B[x]-f.t,0)+f.sizes[x];if(cx<c){c=cx;j=x}}placed.push({h,j,start:Math.max(B[j],f.t),end:f.t+c});B[j]=f.t+c;cost+=c*c}
+      all.push(cost);if(keep&&k===0)traces[w]=placed}
+    costs[w]=all}
+  return{costs,traces};
+}
+function simulate(fleet,policy,trace,sc,seed,keep=false){
+  const devs=FLEETS[fleet].devs,D=(n)=>devs.find((d)=>d[0]===n),all=devs.map((d)=>d[0]),avail=availability(fleet,sc);
+  const jobs=trace.reqs.map((r)=>({...r})),running={},pending={},decisions=[];
+  all.forEach((n)=>{running[n]=null;pending[n]=[]});
+  const est=(n,k)=>svc(D(n),jobs[k].p,jobs[k].Lhat);
+  const start=(n,k,t)=>{const s=svc(D(n),jobs[k].p,jobs[k].L);jobs[k].start=t;jobs[k].end=t+s;running[n]={k,start:t,end:t+s}};
+  const advance=(t)=>{for(const n of all){while(running[n]&&running[n].end<=t){const f=running[n].end;if(pending[n].length)start(n,pending[n].shift(),f);else running[n]=null}}};
+  for(let i=0;i<jobs.length;i++){
+    const now=jobs[i].at;advance(now);const names=avail(i),wait={},snew={},state={};
+    for(const n of names){const run=running[n]?Math.max(0,est(n,running[n].k)-(now-running[n].start)):0;const ests=pending[n].map((k)=>est(n,k)),ages=pending[n].map((k)=>now-jobs[k].at);
+      state[n]={run,ests,ages,ids:pending[n].slice(),head:running[n]?running[n].k:null};wait[n]=run+ests.reduce((a,b)=>a+b,0);snew[n]=est(n,i)}
+    const comp=Object.fromEntries(names.map((n)=>[n,wait[n]+snew[n]]));
+    const ect=names.reduce((a,b)=>(comp[a]<=comp[b]?a:b));
+    let pick=ect,pos=null,cands=[ect],ro=null,ins={};
+    if(policy!=="ect"){
+      const best=Math.min(...names.map((n)=>comp[n]));cands=names.filter((n)=>comp[n]<=(1+BETA)*best);
+      const cost={};
+      if(cands.length>1){ro=rollout(names.map(D),cands,names,wait,snew,trace.rate,seed*1000+i,keep);for(const w of cands)cost[w]=mean(ro.costs[w])}else cost[cands[0]]=0;
+      if(policy==="ros")for(const w of cands){ins[w]=insertion(state[w].run,state[w].ests,state[w].ages,snew[w]);cost[w]+=ins[w].delta}
+      pick=cands.reduce((a,b)=>(cost[a]<=cost[b]?a:b));
+      if(policy==="ros")pos=ins[pick].pos;
+    }
+    const overtook=pos!==null&&pos<pending[pick].length;
+    if(keep)decisions.push({i,names,wait,snew,comp,ect,cands,pick,ro,ins,state,overtook,pos});
+    jobs[i].dev=pick;jobs[i].overtook=overtook;
+    if(!running[pick])start(pick,i,now);else if(pos===null||pos>=pending[pick].length)pending[pick].push(i);else pending[pick].splice(pos,0,i);
+  }
+  advance(Infinity);
+  return keep?{jobs,decisions}:jobs;
+}
+function summary(jobs){const e=jobs.map((j)=>j.end-j.at).sort((a,b)=>a-b),q=(p)=>e[Math.min(e.length-1,Math.ceil(p*e.length)-1)];return{mean:mean(e),p95:q(.95),max:e[e.length-1]}}
+const TALLY={"cpu|fixed": {"seed": 48, "p95Better": 33, "p95Worse": 25, "meanBetter": 41}, "cpu|join": {"seed": 27, "p95Better": 46, "p95Worse": 13, "meanBetter": 56}, "cpu|leave": {"seed": 41, "p95Better": 41, "p95Worse": 19, "meanBetter": 52}, "gpu|fixed": {"seed": 25, "p95Better": 34, "p95Worse": 22, "meanBetter": 54}, "gpu|join": {"seed": 2, "p95Better": 40, "p95Worse": 18, "meanBetter": 58}, "gpu|leave": {"seed": 18, "p95Better": 35, "p95Worse": 20, "meanBetter": 58}, "mixed|fixed": {"seed": 55, "p95Better": 32, "p95Worse": 23, "meanBetter": 56}, "mixed|join": {"seed": 32, "p95Better": 34, "p95Worse": 25, "meanBetter": 58}, "mixed|leave": {"seed": 32, "p95Better": 40, "p95Worse": 14, "meanBetter": 60}};
+const f1=(x)=>x>=100?x.toFixed(0):x.toFixed(1);
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- decision console ----------
+const AN={fleet:"mixed",seed:TALLY["mixed|fixed"].seed};
+AN.trace=makeTrace(AN.fleet,AN.seed);
+AN.devs=FLEETS[AN.fleet].devs;
+AN.res=simulate(AN.fleet,"ros",AN.trace,"fixed",AN.seed,true);
+AN.decs=AN.res.decisions.filter((d)=>d.cands.length>=2||d.overtook);
+AN.decs.sort((a,b)=>(b.overtook-a.overtook)||((b.pick!==b.ect)-(a.pick!==a.ect))||a.i-b.i);
+let di=0,stage=0,prog=1,paused=false,timer=null,raf=null,t0=0;
+const svg=document.getElementById("an-svg"),cap=document.getElementById("an-cap"),stepBtns=[...document.querySelectorAll(".step")];
+const C={ink:"#eef7f1",mut:"#9fb6a9",line:"#38503f",mint:"#a9f0bc",coral:"#f3a17f",grey:"#6c8478",wait:"#41594b"};
+const TX=(x,y,s,o={})=>`<text x="${x}" y="${y}" fill="${o.fill||C.ink}" font-size="${o.size||13}" ${o.anchor?`text-anchor="${o.anchor}"`:""} ${o.w?`font-weight="${o.w}"`:""} ${o.mono?`font-family="IBM Plex Mono,monospace"`:""}>${s}</text>`;
+const HATCH=`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${C.wait}"/><line x1="0" y1="0" x2="0" y2="6" stroke="#58715f" stroke-width="2"/></pattern></defs>`;
+function drawAnatomy(){
+  const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;
+  const d=AN.decs[di],j=AN.res.jobs[d.i],{names,wait,snew,comp,ect,cands,pick}=d,best=Math.min(...names.map((n)=>comp[n])),limit=(1+BETA)*best;
+  let s=HATCH;
+  document.getElementById("stage-title").textContent=T.stages[stage];
+  document.getElementById("stage-meta").textContent=fmt(T.meta,{id:j.id,cls:T.cls[j.cls],n:di+1,m:AN.decs.length});
+  if(stage<3){
+    const tokW=W-150,ts=tokW/Math.max(2200,j.p+Math.max(j.L,j.Lhat)+50);
+    s+=TX(0,18,fmt(T.prompt,{p:j.p}),{fill:C.mut});
+    s+=`<rect x="0" y="26" width="${Math.max(3,j.p*ts)}" height="16" rx="3" fill="${C.grey}"/>`;
+    const ox=j.p*ts+4;
+    s+=`<rect x="${ox}" y="26" width="${Math.max(3,j.Lhat*ts)}" height="16" rx="3" fill="${C.mint}"/>`+TX(ox+j.Lhat*ts+8,39,fmt(T.pred,{l:j.Lhat}),{fill:C.mint,w:700});
+    if(stage===0){const ax=ox+j.L*ts;s+=`<line x1="${ax}" y1="20" x2="${ax}" y2="50" stroke="${C.coral}" stroke-width="2" stroke-dasharray="3 3"/>`+TX(ax,64,fmt(T.actual,{l:j.L}),{fill:C.coral,size:12,anchor:ax>W/2?"end":"start"})}
+    const top=86,L=58,R=104,lh=Math.min(64,(Hh-top-30)/names.length),bw=W-L-R;
+    const mx=stage===0?Math.max(...names.map((n)=>snew[n])):Math.max(...names.map((n)=>comp[n]));
+    const Tm=Math.min(mx,stage===0?mx:limit*2.2)*1.04,sc=bw/Tm;
+    s+=TX(L,top-6,stage===0?T.svcOnly:T.svcWait,{fill:C.mut,size:12});
+    names.forEach((n,k)=>{
+      const y=top+k*lh+8,h=lh-22,dev=AN.devs.find((x)=>x[0]===n),out=stage===2&&!cands.includes(n),w0=stage===0?0:wait[n],tot=w0+snew[n],isE=stage>0&&n===ect;
+      s+=`<g opacity="${out?.28:1}">`+TX(0,y+h/2+5,n,{w:700,size:14})+TX(0,y+h/2+20,`${dev[2]} tok/s`,{fill:C.mut,size:11,mono:1});
+      s+=`<rect x="${L}" y="${y}" width="${bw}" height="${h}" rx="4" fill="#1d2f27"/>`;
+      if(w0>0)s+=`<rect x="${L}" y="${y}" width="${Math.min(bw,w0*sc)}" height="${h}" rx="4" fill="url(#hatch)"/>`;
+      const sx=L+Math.min(bw,w0*sc),sw=Math.max(2,Math.min(bw-(sx-L),snew[n]*sc));
+      s+=`<rect x="${sx}" y="${y}" width="${sw}" height="${h}" rx="4" fill="${isE?C.coral:C.mint}" opacity="${sx-L>=bw?0:1}"/>`;
+      s+=TX(W-R+10,y+h/2+5,`${f1(stage===0?snew[n]:tot)} s${tot>Tm?" →":""}`,{w:700,mono:1,size:14,fill:isE?C.coral:C.ink});
+      if(stage>0&&w0*sc>70)s+=TX(L+8,y+h/2+5,fmt(T.queued,{s:f1(w0)}),{size:12});
+      if(isE)s+=TX(W-R+10,y+h/2+21,T.ectPick,{size:11,fill:C.coral});
+      if(out)s+=TX(W-R+10,y+h/2+21,T.pruned,{size:11,fill:C.mut});
+      s+=`</g>`;
+    });
+    if(stage===2){const gx=L+Math.min(bw,limit*sc);s+=`<line x1="${gx}" y1="${top}" x2="${gx}" y2="${top+names.length*lh}" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`+TX(gx,top+names.length*lh+14,fmt(T.guardLine,{s:f1(limit)}),{size:12,anchor:gx>W*.6?"end":"middle"})}
+  }else if(stage===3){
+    if(!d.ro){s+=TX(W/2,Hh/2,fmt(T.oneCand,{d:cands[0]}),{anchor:"middle",size:15,w:700})}
+    else{
+      const ro=d.ro,n=cands.length,gap=16,cw=(W-gap*(n-1))/n,lanes=names.length,lh=Math.min(30,(Hh-190)/lanes);
+      const Tf=Math.max(...cands.map((c)=>Math.max(...ro.traces[c].map((p)=>p.end))))*1.02;
+      const allc=cands.flatMap((c)=>ro.costs[c]),cmax=Math.max(...allc)*1.05,cmin=Math.min(...allc)*.9,shownH=Math.floor(prog*1.25*H);
+      const meanC={};cands.forEach((c)=>meanC[c]=mean(ro.costs[c]));const roPick=cands.reduce((a,b)=>meanC[a]<=meanC[b]?a:b);
+      cands.forEach((c,ci)=>{
+        const x0=ci*(cw+gap),win=prog>=.86&&c===roPick,isE=c===ect;
+        s+=`<rect x="${x0+.5}" y=".5" width="${cw-1}" height="${Hh-1}" rx="10" fill="#1b2c25" stroke="${win?C.mint:C.line}" stroke-width="${win?2:1}"/>`;
+        s+=TX(x0+12,22,fmt(T.ifSent,{d:c}),{w:700,size:14})+(isE?TX(x0+cw-12,22,T.ectPick,{size:11,fill:C.coral,anchor:"end"}):"");
+        const gx=x0+44,gw=cw-56,top=36;
+        names.forEach((nm,k)=>{const y=top+k*lh;s+=TX(x0+12,y+lh/2+4,nm,{size:11,fill:C.mut,w:700})+`<rect x="${gx}" y="${y+2}" width="${gw}" height="${lh-5}" rx="3" fill="#20342b"/>`});
+        for(const p of ro.traces[c]){if(p.h>=shownH)continue;const y=top+p.j*lh+2,x=gx+p.start/Tf*gw,w=Math.max(1.5,(p.end-p.start)/Tf*gw);s+=`<rect x="${x}" y="${y}" width="${w}" height="${lh-5}" rx="2" fill="${p.h<0?(isE?C.coral:C.mint):C.grey}" stroke="#1b2c25"/>`}
+        s+=TX(gx,top+lanes*lh+14,fmt(T.oneFuture,{h:H}),{size:11,fill:C.mut});
+        const sy=top+lanes*lh+46,sx0=x0+14,sw=cw-28;
+        s+=TX(sx0,sy-8,fmt(T.futCost,{k:K}),{size:11,fill:C.mut})+`<line x1="${sx0}" y1="${sy+12}" x2="${sx0+sw}" y2="${sy+12}" stroke="${C.line}"/>`;
+        const vis=Math.round(Math.max(0,(prog-.45)/.4)*K);
+        ro.costs[c].slice(0,vis).forEach((v,k)=>{s+=`<circle cx="${sx0+(v-cmin)/(cmax-cmin)*sw}" cy="${sy+12+((k%3)-1)*6}" r="4" fill="${isE?C.coral:C.mint}" opacity=".75"/>`});
+        if(prog>=.86){const mx=sx0+(meanC[c]-cmin)/(cmax-cmin)*sw;s+=`<line x1="${mx}" y1="${sy-2}" x2="${mx}" y2="${sy+28}" stroke="${C.ink}" stroke-width="2"/>`+TX(sx0,sy+50,fmt(T.meanCost,{v:Math.round(meanC[c]).toLocaleString("en-US")}),{w:700,mono:1,size:14,fill:win?C.mint:C.ink});if(win)s+=TX(x0+cw-14,sy+50,T.lowest,{w:800,size:13,fill:C.mint,anchor:"end"})}
+      });
+    }
+  }else{
+    const st=d.state[pick],devS=AN.devs.find((x)=>x[0]===pick),sNew=snew[pick];
+    const opts=[{pos:st.ests.length,label:T.optAppend}];if(st.ests.length)opts.push({pos:st.ests.length-1,label:fmt(T.optOver,{id:st.ids[st.ests.length-1]})});
+    const span=st.run+st.ests.reduce((a,b)=>a+b,0)+sNew,L=110,R=20,bw=W-L-R,sc=bw/(span*1.05),rowH=Math.min(70,(Hh-120)/2);
+    s+=TX(0,20,fmt(T.queueOf,{d:pick,t:devS[2]}),{w:700,size:14});
+    opts.forEach((o,oi)=>{
+      const y=48+oi*(rowH+26),chosen=o.pos===d.pos,h=rowH-26;
+      s+=`<rect x="0" y="${y-6}" width="${W}" height="${rowH+12}" rx="10" fill="${chosen?"#1f3a2f":"#1b2c25"}" stroke="${chosen?C.mint:C.line}" stroke-width="${chosen?2:1}"/>`;
+      s+=TX(12,y+16,o.label,{w:700,size:13,fill:chosen?C.mint:C.ink});
+      let x=L;const blocks=[];
+      if(st.head!==null)blocks.push({w:st.run,fill:"url(#hatch)",t:`#${st.head}`});
+      st.ests.forEach((e,k)=>{if(k===o.pos)blocks.push({w:sNew,fill:C.mint,t:`#${d.i}`,nw:1});blocks.push({w:e,fill:C.grey,t:`#${st.ids[k]}`})});
+      if(o.pos===st.ests.length)blocks.push({w:sNew,fill:C.mint,t:`#${d.i}`,nw:1});
+      let newEnd=0;
+      for(const b of blocks){const w=Math.max(2,b.w*sc);s+=`<rect x="${x}" y="${y+24}" width="${w}" height="${h}" rx="3" fill="${b.fill}" stroke="#1b2c25"/>`;if(w>30)s+=TX(x+w/2,y+24+h/2+4,b.t,{size:11,anchor:"middle",fill:b.nw?"#14231c":C.ink,mono:1});x+=w;if(b.nw)newEnd=(x-L)/sc}
+      s+=TX(W-14,y+16,fmt(T.newDone,{s:f1(newEnd)}),{size:12,anchor:"end",mono:1,fill:chosen?C.mint:C.ink});
+      if(chosen)s+=TX(W-14,y+rowH+2,T.chosen,{size:12,w:800,anchor:"end",fill:C.mint});
+    });
+    s+=TX(0,Hh-8,st.head===null?T.qEmpty:T.qLegend,{size:11,fill:C.mut});
+  }
+  svg.innerHTML=s;
+  let c;
+  if(stage===0)c=fmt(T.c0,{lh:j.Lhat,l:j.L});
+  else if(stage===1)c=fmt(T.c1,{d:ect,s:f1(comp[ect])});
+  else if(stage===2)c=fmt(T.c2,{s:f1(limit),c:cands.join(T.sep)});
+  else if(stage===3)c=!d.ro?fmt(T.c3one,{d:cands[0]}):(pick!==ect?fmt(T.c3diff,{p:pick,e:ect,k:K}):fmt(T.c3same,{p:pick,k:K}));
+  else{const st=d.state[pick];c=st.ests.length===0?fmt(T.c4none,{d:pick}):d.overtook?fmt(T.c4over,{id:st.ids[st.ests.length-1],a:f1(st.ages[st.ests.length-1]),s:f1(snew[pick])}):fmt(T.c4keep,{id:st.ids[st.ests.length-1]})}
+  cap.innerHTML=c;
+  stepBtns.forEach((b,k)=>b.setAttribute("aria-current",k===stage?"step":"false"));
+}
+const DUR=[3400,3400,3400,6000,4600];
+function schedule(){clearTimeout(timer);cancelAnimationFrame(raf);
+  if(stage===3&&!reduce){t0=performance.now();prog=0;const tick=(now)=>{prog=Math.min(1,(now-t0)/4200);drawAnatomy();if(prog<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}else{prog=1;drawAnatomy()}
+  if(!paused&&!reduce)timer=setTimeout(()=>{if(stage===4){stage=0;di=(di+1)%AN.decs.length}else stage++;schedule()},DUR[stage]);
+}
+const pauseBtn=document.getElementById("an-pause");
+stepBtns.forEach((b)=>b.addEventListener("click",()=>{stage=+b.dataset.step;paused=true;pauseBtn.textContent=T.play;schedule()}));
+pauseBtn.addEventListener("click",()=>{paused=!paused;pauseBtn.textContent=paused?T.play:T.pause;schedule()});
+document.getElementById("an-next").addEventListener("click",()=>{di=(di+1)%AN.decs.length;stage=0;schedule()});
+if(reduce){paused=true;pauseBtn.textContent=T.play;stage=4}
+const anRO=new ResizeObserver(()=>drawAnatomy());anRO.observe(svg);
+schedule();
+
+// ---------- explainer video ----------
+{
+const vs=document.getElementById("v-svg"),vcap=document.getElementById("v-cap"),vr=document.getElementById("v-range"),vbtn=document.getElementById("v-play"),vtime=document.getElementById("v-time"),vchips=document.getElementById("v-chips");
+const SC=[6,7,6,8,11,8,11];let acc=0;const ST=SC.map((d)=>{const s=acc;acc+=d;return s}),TOT=acc;
+const all=AN.res.decisions,dA=all.find((d)=>d.ro&&d.pick!==d.ect)||all.find((d)=>d.ro),dB=all.find((d)=>d.overtook)||dA;
+const ease=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x),sg=(p,a,b)=>ease((p-a)/(b-a));
+const W=1000,Hv=560,F="DM Sans,Noto Sans SC,sans-serif";
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" fill="${o.fill||C.ink}" font-size="${o.size||20}" font-family="${o.mono?"IBM Plex Mono,monospace":F}" ${o.anchor?`text-anchor="${o.anchor}"`:""} ${o.w?`font-weight="${o.w}"`:""} opacity="${o.op??1}">${s}</text>`;
+const title=(s,p)=>tx(40,52,s,{size:30,w:800,op:sg(p,0,.08)});
+const V=T.v;let TOY=null;
+vchips.innerHTML=V.chips.map((c,i)=>`<button class="vchip" data-i="${i}">${i+1} · ${c}</button>`).join("");
+const chipEls=[...vchips.children];
+function lanesFor(d,p,showGuard,guardP){
+  const names=d.names,lim=(1+BETA)*Math.min(...names.map((n)=>d.comp[n])),mx=Math.min(Math.max(...names.map((n)=>d.comp[n])),lim*2.3)*1.05;
+  const L=150,R=150,bw=W-L-R,sc=bw/mx,top=120,lh=Math.min(110,340/names.length);let s="";
+  names.forEach((n,k)=>{const y=top+k*lh,h=lh-40,dev=AN.devs.find((x)=>x[0]===n),out=showGuard&&!d.cands.includes(n)&&guardP>.6;
+    const gw=sg(p,.05+k*.08,.35+k*.08),gs=sg(p,.25+k*.08,.55+k*.08);
+    s+=`<g opacity="${out?.25:1}">`+tx(40,y+h/2+4,n,{size:26,w:800})+tx(40,y+h/2+28,`${dev[2]} tok/s`,{size:15,fill:C.mut,mono:1});
+    s+=`<rect x="${L}" y="${y}" width="${bw}" height="${h}" rx="8" fill="#1a2b24"/>`;
+    const ww=Math.min(bw,d.wait[n]*sc)*gw;if(ww>0)s+=`<rect x="${L}" y="${y}" width="${ww}" height="${h}" rx="8" fill="url(#vh)"/>`;
+    const sw=Math.max(3,Math.min(bw-ww,d.snew[n]*sc))*gs;s+=`<rect x="${L+ww}" y="${y}" width="${sw}" height="${h}" rx="8" fill="${n===d.ect?C.coral:C.mint}"/>`;
+    if(gs>.9)s+=tx(W-R+16,y+h/2+9,`${f1(d.comp[n])} s`,{size:26,w:800,mono:1,fill:n===d.ect?C.coral:C.ink});
+    if(ww>90&&gw>.9)s+=tx(L+14,y+h/2+7,fmt(V.queued,{s:f1(d.wait[n])}),{size:17});
+    if(out)s+=tx(W-R+16,y+h/2+32,V.pruned,{size:16,fill:C.mut});
+    s+=`</g>`});
+  if(showGuard&&guardP>0){const gx=L+Math.min(bw,lim*sc),x=W-(W-gx)*ease(guardP);s+=`<line x1="${x}" y1="${top-16}" x2="${x}" y2="${top+names.length*lh-30}" stroke="${C.ink}" stroke-width="3" stroke-dasharray="10 8"/>`+tx(x,top-24,fmt(V.guard,{s:f1(lim)}),{size:18,anchor:"middle",op:sg(guardP,.6,1)})}
+  return s;
+}
+const scenes=[
+  (p)=>{let s=title(V.t[0],p);const n=V.nodes.length,bw=120,g=(W-80-n*bw)/(n-1),y=200,tok=ease(p/0.85)*(n-1);
+    V.nodes.forEach((lab,i)=>{const x=40+i*(bw+g),on=tok>=i-.05,cur=Math.abs(tok-i)<.5;
+      s+=`<rect x="${x}" y="${y}" width="${bw}" height="120" rx="14" fill="${on?(i===0||i===n-1?"#24382f":"#1f3a2f"):"#16241e"}" stroke="${cur?C.mint:on?"#4f6f5e":"#2f453b"}" stroke-width="${cur?3:1.5}"/>`;
+      if(i>0&&i<n-1)s+=tx(x+bw/2,y+30,["①","②","③","④","⑤"][i-1],{size:22,anchor:"middle",fill:on?C.mint:C.mut,w:800});
+      const words=lab.split("|");words.forEach((w,k)=>{s+=tx(x+bw/2,y+(i>0&&i<n-1?62:58)+k*24,w,{size:19,anchor:"middle",w:700,op:on?1:.55})});
+      const sub=V.subs[i].split("|");sub.forEach((w,k)=>{s+=tx(x+bw/2,y+150+k*20,w,{size:14,anchor:"middle",fill:C.mut,op:on?1:.4})});
+      if(i<n-1)s+=`<path d="M${x+bw+4} ${y+60} L${x+bw+g-6} ${y+60}" stroke="${tok>i+.5?C.mint:"#3a5547"}" stroke-width="3" marker-end="url(#va)"/>`});
+    const tx0=40+bw/2+tok*(bw+g);s+=`<circle cx="${tx0}" cy="${y-30}" r="14" fill="${C.mint}"/>`+tx(tx0,y-24,"R",{size:16,anchor:"middle",fill:"#14231c",w:800});
+    s+=tx(W/2,470,V.params,{size:22,anchor:"middle",mono:1,fill:C.mint,op:sg(p,.75,.95)});return s},
+  (p)=>{let s=title(V.t[1],p);const devs=AN.devs,mxs=Math.max(...devs.map((d)=>d[2]));
+    devs.forEach((d,k)=>{const y=120+k*80,w=360*d[2]/mxs*sg(p,.05+k*.08,.4+k*.08);s+=tx(40,y+30,d[0],{size:26,w:800})+`<rect x="130" y="${y+8}" width="${w}" height="32" rx="6" fill="${k===0?C.mint:C.grey}"/>`+tx(140+w,y+32,`${d[2]} tok/s`,{size:18,mono:1,op:sg(p,.3,.5)})});
+    const reqs=[[18,"chat"],[640,"generate"],[42,"chat"],[210,"explain"],[96,"document"],[980,"generate"]];
+    reqs.forEach(([L,c],k)=>{const a=sg(p,.35+k*.07,.5+k*.07),x=600+(k%2)*190,y=110+Math.floor(k/2)*96,ww=Math.max(14,160*Math.sqrt(L/1000));
+      s+=`<g opacity="${a}" transform="translate(${(1-a)*80} 0)"><rect x="${x}" y="${y}" width="170" height="78" rx="10" fill="#1a2b24" stroke="#3a5547"/>`+tx(x+12,y+28,T.cls[c],{size:16,fill:C.mut})+`<rect x="${x+12}" y="${y+40}" width="${ww}" height="16" rx="4" fill="${C.mint}"/>`+tx(x+12,y+72,`${L} tok`,{size:15,mono:1})+`</g>`});
+    s+=tx(W/2,490,V.setting,{size:21,anchor:"middle",op:sg(p,.8,.95)});return s},
+  (p)=>{let s=title(V.t[2],p);const j=AN.res.jobs[dA.i];
+    s+=`<g opacity="${sg(p,0,.12)}"><rect x="40" y="120" width="260" height="170" rx="14" fill="#1a2b24" stroke="#3a5547"/>`+tx(60,158,fmt(V.req,{id:j.id}),{size:22,w:800})+tx(60,192,T.cls[j.cls],{size:18,fill:C.mut})+tx(60,226,fmt(V.ptok,{p:j.p}),{size:18,mono:1})+tx(60,262,"“…”",{size:28,fill:C.mut})+`</g>`;
+    s+=`<path d="M310 205 L370 205" stroke="${C.mint}" stroke-width="3" marker-end="url(#va)" opacity="${sg(p,.12,.2)}"/>`;
+    const r=rng(j.id*7+1);for(let k=0;k<28;k++){const h=20+r()*80,a=sg(p,.15+k*.006,.3+k*.006);s+=`<rect x="${385+k*9}" y="${205-h/2}" width="6" height="${h*a}" rx="2" fill="${k%3?C.grey:C.mint}" opacity="${.4+.6*a}"/>`}
+    s+=tx(510,300,V.emb,{size:16,anchor:"middle",fill:C.mut,op:sg(p,.3,.4)});
+    s+=`<path d="M650 205 L710 205" stroke="${C.mint}" stroke-width="3" marker-end="url(#va)" opacity="${sg(p,.38,.45)}"/>`;
+    s+=tx(840,222,`≈ ${j.Lhat}`,{size:64,w:800,anchor:"middle",fill:C.mint,op:sg(p,.42,.52)})+tx(840,256,V.tokens,{size:18,anchor:"middle",fill:C.mut,op:sg(p,.45,.55)});
+    dA.names.forEach((n,k)=>{const x=150+k*250,a=sg(p,.6+k*.06,.72+k*.06);s+=`<g opacity="${a}"><rect x="${x}" y="350" width="210" height="96" rx="12" fill="#1a2b24" stroke="#3a5547"/>`+tx(x+105,385,n,{size:22,w:800,anchor:"middle"})+tx(x+105,425,`${f1(dA.snew[n])} s`,{size:28,w:800,anchor:"middle",mono:1,fill:C.mint})+`</g>`});
+    s+=tx(W/2,500,fmt(V.same,{l:j.L}),{size:18,anchor:"middle",fill:C.mut,op:sg(p,.85,.95)});return s},
+  (p)=>title(V.t[3],p)+lanesFor(dA,Math.min(1,p/.55),true,sg(p,.55,.85)),
+  (p)=>{let s=title(V.t[4],p);const ro=dA.ro,c=dA.cands,n=c.length,gap=24,cw=(W-80-gap*(n-1))/n,names=dA.names,lanes=names.length,lh=40;
+    const Tf=Math.max(...c.map((x)=>Math.max(...ro.traces[x].map((q)=>q.end))))*1.02,allc=c.flatMap((x)=>ro.costs[x]),cmax=Math.max(...allc)*1.05,cmin=Math.min(...allc)*.9,shown=Math.floor(sg(p,.05,.5)*(H+1))-1;
+    const mC={};c.forEach((x)=>mC[x]=mean(ro.costs[x]));const win=c.reduce((a,b)=>mC[a]<=mC[b]?a:b);
+    c.forEach((cand,ci)=>{const x0=40+ci*(cw+gap),isW=p>.85&&cand===win,isE=cand===dA.ect;
+      s+=`<rect x="${x0}" y="80" width="${cw}" height="440" rx="14" fill="#16261f" stroke="${isW?C.mint:"#2f453b"}" stroke-width="${isW?4:1.5}"/>`+tx(x0+20,118,fmt(V.ifSent,{d:cand}),{size:24,w:800})+(isE?tx(x0+cw-20,118,V.ectPick,{size:16,fill:C.coral,anchor:"end"}):"");
+      const gx=x0+70,gw=cw-90,top=140;names.forEach((nm,k)=>{s+=tx(x0+20,top+k*lh+26,nm,{size:16,fill:C.mut,w:700})+`<rect x="${gx}" y="${top+k*lh+4}" width="${gw}" height="${lh-8}" rx="5" fill="#1d3229"/>`});
+      for(const q of ro.traces[cand]){if(q.h>shown)continue;const fresh=q.h===shown;s+=`<rect x="${gx+q.start/Tf*gw}" y="${top+q.j*lh+4}" width="${Math.max(2,(q.end-q.start)/Tf*gw)}" height="${lh-8}" rx="3" fill="${q.h<0?(isE?C.coral:C.mint):fresh?C.ink:C.grey}" stroke="#16261f"/>`}
+      s+=tx(gx,top+lanes*lh+22,fmt(V.future,{h:H}),{size:15,fill:C.mut});
+      const sy=top+lanes*lh+90,sx0=x0+24,sw=cw-48,vis=Math.round(sg(p,.5,.8)*K);
+      s+=tx(sx0,sy-26,fmt(V.futCost,{k:K}),{size:15,fill:C.mut,op:sg(p,.48,.55)})+`<line x1="${sx0}" y1="${sy}" x2="${sx0+sw}" y2="${sy}" stroke="#3a5547" stroke-width="2"/>`;
+      ro.costs[cand].slice(0,vis).forEach((v,k)=>{s+=`<circle cx="${sx0+(v-cmin)/(cmax-cmin)*sw}" cy="${sy+((k%3)-1)*9}" r="6" fill="${isE?C.coral:C.mint}" opacity=".8"/>`});
+      if(p>.8){const mx=sx0+(mC[cand]-cmin)/(cmax-cmin)*sw;s+=`<line x1="${mx}" y1="${sy-24}" x2="${mx}" y2="${sy+24}" stroke="${C.ink}" stroke-width="3"/>`+tx(sx0,sy+56,fmt(V.mean,{v:Math.round(mC[cand]).toLocaleString("en-US")}),{size:20,w:800,mono:1,fill:isW?C.mint:C.ink});if(isW)s+=tx(x0+cw-24,sy+56,V.lowest,{size:20,w:800,fill:C.mint,anchor:"end"})}});
+    return s},
+  (p)=>{let s=title(V.t[5],p);const d=dB,st=d.state[d.pick],sN=d.snew[d.pick],nW=st.ests.length,over=d.overtook;
+    const span=st.run+st.ests.reduce((a,b)=>a+b,0)+sN,L=170,bw=W-L-60,sc=bw/(span*1.04),y=210,h=90;
+    s+=tx(40,110,fmt(V.queueOf,{d:d.pick}),{size:22,w:700});
+    s+=tx(40,y+h/2+8,d.pick,{size:28,w:800});
+    const move=over?sg(p,.35,.7):0,drop=sg(p,.08,.3);let x=L;
+    if(st.head!==null){const w=st.run*sc;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#vh)"/>`+(w>60?tx(x+w/2,y+h/2+7,V.running,{size:16,anchor:"middle"}):"");x+=w}
+    const startW=x,lastW=nW?st.ests[nW-1]*sc:0,before=st.ests.slice(0,Math.max(0,nW-1)).reduce((a,b)=>a+b,0)*sc;
+    st.ests.forEach((e,k)=>{let bx=startW+st.ests.slice(0,k).reduce((a,b)=>a+b,0)*sc;if(over&&k===nW-1)bx+=sN*sc*move;const w=e*sc;
+      s+=`<rect x="${bx}" y="${y}" width="${w}" height="${h}" rx="8" fill="${C.grey}" stroke="#101c18" stroke-width="2"/>`+(w>70?tx(bx+w/2,y+h/2+7,`#${st.ids[k]}`,{size:17,anchor:"middle",mono:1}):"")});
+    const endX=startW+st.ests.reduce((a,b)=>a+b,0)*sc,insX=startW+before,nx=over?endX+(insX-endX)*move:endX,ny=y-120*(1-drop)-(over?Math.sin(Math.PI*move)*70:0);
+    s+=`<rect x="${nx}" y="${ny}" width="${Math.max(6,sN*sc)}" height="${h}" rx="8" fill="${C.mint}" stroke="#101c18" stroke-width="2" opacity="${drop}"/>`+tx(nx+Math.max(6,sN*sc)/2,ny-12,`#${d.i}`,{size:17,anchor:"middle",mono:1,fill:C.mint,op:drop});
+    if(over&&p>.72){const age=st.ages[nW-1],gain=lastW/sc;s+=tx(40,400,fmt(V.qgain,{s:f1(gain)}),{size:22,fill:C.mint,w:700})+tx(40,436,fmt(V.qcost,{id:st.ids[nW-1],s:f1(sN),a:f1(age)}),{size:20,fill:C.coral})}
+    if(!over&&p>.4)s+=tx(40,400,V.qkeep,{size:21});
+    s+=tx(40,500,V.aging,{size:18,fill:C.mut,op:sg(p,.82,.95)});return s},
+  (p)=>{let s=title(V.t[6],p);if(!TOY){const sd=TALLY["mixed|fixed"].seed,tr=makeTrace("mixed",sd);TOY=[summary(simulate("mixed","ect",tr,"fixed",sd)),summary(simulate("mixed","ros",tr,"fixed",sd))]}const[e,r]=TOY;
+    const bar=(x,y,w,v,mx,col,lab,val)=>{const ww=w*v/mx*sg(p,.1,.5);return tx(x,y-8,lab,{size:16,fill:C.mut})+`<rect x="${x}" y="${y}" width="${ww}" height="26" rx="5" fill="${col}"/>`+tx(x+ww+10,y+20,val,{size:18,mono:1,w:700,op:sg(p,.4,.55)})};
+    s+=tx(40,105,V.toy,{size:20,w:800});const mt=Math.max(e.p95,r.p95);
+    s+=bar(40,140,300,e.mean,mt,C.coral,`ECT · ${V.meanL}`,`${f1(e.mean)} s`)+bar(40,195,300,r.mean,mt,C.mint,`RO-S · ${V.meanL}`,`${f1(r.mean)} s`)+bar(40,265,300,e.p95,mt,C.coral,"ECT · p95",`${f1(e.p95)} s`)+bar(40,320,300,r.p95,mt,C.mint,"RO-S · p95",`${f1(r.p95)} s`);
+    s+=tx(520,105,V.real,{size:20,w:800});
+    const P=[["ECT",88.1,152.5,C.coral],["RO-G",82.9,132.0,C.grey],["RO-S",72.4,91.0,C.mint]];
+    P.forEach((q,k)=>{s+=bar(520,140+k*55,280,q[1],160,q[3],`${q[0]} · p95`,`${q[1]} s`)});
+    P.forEach((q,k)=>{s+=bar(520,320+k*55,280,q[2],160,q[3],`${q[0]} · p99`,`${q[2]} s`)});
+    s+=`<g opacity="${sg(p,.65,.8)}"><rect x="40" y="400" width="420" height="110" rx="14" fill="#1f3a2f" stroke="${C.mint}" stroke-width="2"/>`+tx(60,445,V.badge1,{size:30,w:800,fill:C.mint})+tx(60,482,V.badge1s,{size:16,fill:C.ink})+`</g>`;
+    s+=`<g opacity="${sg(p,.75,.9)}">`+tx(60,540,V.badge2,{size:17,fill:C.mut})+`</g>`;return s}];
+const DEFS=`<defs><pattern id="vh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#41594b"/><line x1="0" y1="0" x2="0" y2="10" stroke="#5c7a69" stroke-width="3"/></pattern><marker id="va" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${C.mint}"/></marker></defs>`;
+let vt=0,vplay=!reduce,vlast=null,vraf=null,curScene=-1;
+function vdraw(){const k=Math.max(0,ST.findLastIndex((s)=>s<=vt)),p=Math.min(1,(vt-ST[k])/SC[k]);
+  vs.innerHTML=DEFS+`<rect width="${W}" height="${Hv}" fill="#101c18"/>`+scenes[k](p)+`<rect x="0" y="${Hv-6}" width="${W*vt/TOT}" height="6" fill="${C.mint}"/>`;
+  if(k!==curScene){curScene=k;vcap.innerHTML=V.caps[k];chipEls.forEach((c,i)=>c.setAttribute("aria-current",String(i===k)))}
+  vr.value=Math.round(1000*vt/TOT);vtime.textContent=`${Math.floor(vt)} / ${TOT} s`}
+function vtick(now){if(vlast!==null)vt=(vt+(now-vlast)/1000)%TOT;vlast=now;vdraw();if(vplay)vraf=requestAnimationFrame(vtick)}
+function vset(play){vplay=play;vbtn.textContent=play?T.pause:T.play;cancelAnimationFrame(vraf);vlast=null;if(play)vraf=requestAnimationFrame(vtick);else vdraw()}
+vbtn.addEventListener("click",()=>vset(!vplay));
+vr.addEventListener("input",()=>{vt=vr.value/1000*TOT;vset(false)});
+chipEls.forEach((c)=>c.addEventListener("click",()=>{vt=ST[+c.dataset.i]+(reduce?SC[+c.dataset.i]*.999:0);vset(!reduce)}));
+if(reduce){vt=ST[0]+SC[0]*.999;vset(false)}else vset(true);
+}
+
+// ---------- replay ----------
+const RP={fleet:"mixed",sc:"fixed",t:1,playing:false};
+const rsvg=document.getElementById("rp-svg"),slider=document.getElementById("rp-time"),playBtn=document.getElementById("rp-play");
+function computeReplay(){const key=`${RP.fleet}|${RP.sc}`,seed=TALLY[key].seed,tr=makeTrace(RP.fleet,seed);
+  RP.ect=simulate(RP.fleet,"ect",tr,RP.sc,seed);RP.ros=simulate(RP.fleet,"ros",tr,RP.sc,seed);
+  RP.end=Math.max(...RP.ect.map((j)=>j.end),...RP.ros.map((j)=>j.end));RP.churnT=tr.reqs[N/2].at;
+  const a=summary(RP.ect),b=summary(RP.ros),t=TALLY[key];
+  const row=(h,k)=>{const ch=100*(b[k]/a[k]-1);return`<div class="stat"><h4>${h}</h4><div class="v"><span>ECT<b>${f1(a[k])} s</b></span><span>RO-S<b>${f1(b[k])} s</b></span><span class="d" style="color:${ch<=0?"var(--rog)":"var(--warn)"}">${ch>0?"+":""}${ch.toFixed(1)}%</span></div></div>`};
+  document.getElementById("rp-stats").innerHTML=row(T.stMean,"mean")+row(T.stP95,"p95")+row(T.stMax,"max");
+  const diff=RP.ros.filter((j,i)=>j.dev!==RP.ect[i].dev).length,over=RP.ros.filter((j)=>j.overtook).length;
+  document.getElementById("rp-tally").textContent=fmt(T.tally,{d:diff,o:over,n:N,b:t.p95Better,w:t.p95Worse,m:t.meanBetter});}
+function drawReplay(){
+  const W=rsvg.clientWidth,Hh=rsvg.clientHeight;if(!W)return;
+  const cs=getComputedStyle(document.body),v=(n)=>cs.getPropertyValue(n).trim();
+  const ink=v("--ink"),mut=v("--muted"),line=v("--line"),soft=v("--soft"),cE=v("--ect"),cR=v("--rog");
+  const devs=FLEETS[RP.fleet].devs.map((d)=>d[0]),L=46,gx=L,gw=W-L-8,head=22,lanes=devs.length;
+  const lh=Math.min(36,(Hh-2*head-40)/(2*lanes)),bh=head+lanes*lh,now=RP.t*RP.end,sc=gw/RP.end;
+  let s="";const boards=[["ECT",RP.ect,cE],["RO-S",RP.ros,cR]];
+  boards.forEach(([name,jobs,col],bi)=>{const y0=bi*(bh+14);
+    s+=`<text x="0" y="${y0+15}" fill="${ink}" font-weight="800" font-size="14">${name}</text>`;
+    devs.forEach((dn,k)=>{const y=y0+head+k*lh;s+=`<text x="0" y="${y+lh/2+4}" fill="${mut}" font-size="12" font-weight="700">${dn}</text><rect x="${gx}" y="${y+3}" width="${gw}" height="${lh-6}" rx="3" fill="${soft}"/>`;
+      if(RP.sc!=="fixed"&&dn===FLEETS[RP.fleet].churn){const a=RP.sc==="join"?0:RP.churnT,b=RP.sc==="join"?RP.churnT:RP.end;s+=`<rect x="${gx+a*sc}" y="${y+3}" width="${(b-a)*sc}" height="${lh-6}" fill="url(#off)"/><text x="${gx+(a+b)/2*sc}" y="${y+lh/2+4}" fill="${mut}" font-size="11" text-anchor="middle">${T.offline}</text>`}});
+    jobs.forEach((j,i)=>{if(j.at>now)return;const k=devs.indexOf(j.dev),y=y0+head+k*lh,dif=boards[1-bi][1][i].dev!==j.dev;
+      const ws=gx+j.at*sc,we=gx+Math.min(j.start,now)*sc;if(we>ws+1)s+=`<line x1="${ws}" y1="${y+lh/2}" x2="${we}" y2="${y+lh/2}" stroke="${mut}" stroke-width="1.5" opacity=".7"/>`;
+      if(now>j.start){const x=gx+j.start*sc,w=Math.max(1.5,(Math.min(j.end,now)-j.start)*sc);
+        s+=`<rect x="${x}" y="${y+5}" width="${w}" height="${lh-10}" rx="2" fill="${col}" stroke="${dif?ink:"none"}" stroke-width="${dif?1.6:0}"><title>${esc(fmt(T.tip,{id:j.id,cls:T.cls[j.cls],d:j.dev,w:f1(j.start-j.at),r:f1(j.end-j.start),e:f1(j.end-j.at)}))}</title></rect>`;
+        if(w>26&&lh>22)s+=`<text x="${x+w/2}" y="${y+lh/2+4}" fill="#fff" font-size="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">${j.id}</text>`}
+      if(j.overtook)s+=`<text x="${ws}" y="${y+6}" fill="${ink}" font-size="9" text-anchor="middle">▼</text>`})});
+  const ay=2*bh+14+4,step=[5,10,20,30,60,120,300,600].find((x)=>RP.end/x<=(W<520?4:8))||1200;
+  for(let t=0;t<=RP.end;t+=step)s+=`<line x1="${gx+t*sc}" y1="${ay}" x2="${gx+t*sc}" y2="${ay+5}" stroke="${mut}"/><text x="${gx+t*sc}" y="${ay+18}" fill="${mut}" font-size="11" text-anchor="middle" font-family="IBM Plex Mono,monospace">${t}${t===0?" s":""}</text>`;
+  if(RP.t<1)s+=`<line x1="${gx+now*sc}" y1="0" x2="${gx+now*sc}" y2="${ay}" stroke="${ink}" stroke-width="1.5"/>`;
+  rsvg.innerHTML=`<defs><pattern id="off" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="${line}" stroke-width="3"/></pattern></defs>`+s;
+}
+let rpRaf=null;
+function stopPlay(){cancelAnimationFrame(rpRaf);RP.playing=false;playBtn.textContent=RP.t>=1?T.replay:T.play}
+function setSeg(id,key){const seg=document.getElementById(id);seg.addEventListener("click",(e)=>{const b=e.target.closest("button");if(!b)return;RP[key]=b.dataset.v;[...seg.children].forEach((x)=>x.setAttribute("aria-pressed",String(x===b)));stopPlay();RP.t=1;slider.value=1000;computeReplay();drawReplay()})}
+setSeg("fleet-seg","fleet");setSeg("sc-seg","sc");
+playBtn.addEventListener("click",()=>{if(RP.playing){stopPlay();return}if(RP.t>=1)RP.t=0;RP.playing=true;playBtn.textContent=T.pause;let last=performance.now();
+  const tick=(now)=>{RP.t=Math.min(1,RP.t+(now-last)/16000);last=now;slider.value=Math.round(RP.t*1000);drawReplay();if(RP.t<1&&RP.playing)rpRaf=requestAnimationFrame(tick);else stopPlay()};rpRaf=requestAnimationFrame(tick)});
+slider.addEventListener("input",()=>{stopPlay();RP.t=slider.value/1000;drawReplay()});
+computeReplay();
+const rpRO=new ResizeObserver(()=>drawReplay());rpRO.observe(rsvg);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawReplay);
+new MutationObserver(drawReplay).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+// ---------- evidence ----------
+// [label key, ECT p95, GoodServe p95, RO-G p95, RO-S p95, RO-G p99, RO-S p99, ECT mean, RO-S mean, ECT SLO, RO-S SLO, RO-S vs ECT, cells worse, RO-G vs ECT, cells worse]
+const SIM=[["g_fixed"],["cpu_fixed",131.4,130.7,120.0,114.5,154.7,151.6,48.9,38.4,39,47,-9.3,3,-9.5,4],["gpu_fixed",60.8,66.7,54.1,53.1,73.1,70.2,20.8,16.8,68,75,-8.2,5,-7.4,7],["mix_fixed",53.2,62.2,50.6,49.7,63.8,62.7,20.9,17.8,64,74,-6.3,8,-4.5,11],
+  ["g_fast"],["cpu_join",526.8,530.0,448.2,417.6,514.1,506.4,241.9,181.3,5,12,-22.7,0,-18.5,2],["cpu_leave",200.5,202.6,182.1,162.4,227.9,230.5,61.7,47.3,45,50,-15.8,2,-10.4,8],["gpu_join",997.3,997.1,905.5,835.0,1079.5,1078.5,309.1,266.7,10,12,-15.1,0,-9.7,0],["gpu_leave",875.2,892.2,815.0,791.4,963.7,953.7,258.9,228.5,49,50,-10.0,1,-4.5,3],["mix_join",933.8,933.8,793.0,720.7,901.8,870.6,292.8,232.3,10,12,-19.3,0,-14.9,0],["mix_leave",716.4,752.0,595.8,582.9,731.5,718.9,207.0,172.5,49,50,-19.7,1,-15.8,2],
+  ["g_slow"],["gpu_sj",65.6,70.1,61.5,57.3,79.8,73.9,25.3,20.6,58,69,-7.9,6,-5.9,7],["gpu_sl",68.0,71.2,63.0,60.9,74.1,74.8,26.2,21.5,57,65,-8.1,5,-6.8,8],["mix_sj",65.8,70.1,66.0,63.4,80.0,79.5,30.6,26.4,47,56,-6.4,6,-4.5,9],["mix_sl",71.8,73.1,69.2,67.3,82.7,82.7,30.6,26.1,48,57,-7.1,9,-2.6,13]];
+const lo=-25,hi=2,pos=(x)=>`${(x-lo)/(hi-lo)*100}%`;
+let dp="";
+for(const r of SIM){if(r.length===1){dp+=`<p class="ghead">${T.lab[r[0]]}</p>`;continue}
+  dp+=`<div class="drow"><span class="lab">${T.lab[r[0]]}</span><div class="track"><span class="zero" style="left:${pos(0)}"></span><span class="dot b" style="left:${pos(r[13])}" title="RO-G ${r[13]}%"></span><span class="dot a" style="left:${pos(r[11])}" title="RO-S ${r[11]}%"></span></div><span class="dv">${r[11].toFixed(1)}%</span></div>`}
+dp+=`<div class="axis"><span></span><div>${[-20,-10,0].map((t)=>`<span style="left:${pos(t)}">${t}%</span>`).join("")}</div><span></span></div>`;
+document.getElementById("dotplot").innerHTML=dp;
+let tb="";
+for(const r of SIM){if(r.length===1){tb+=`<tr class="grp"><td colspan="11">${T.lab[r[0]]}</td></tr>`;continue}
+  const best=Math.min(r[1],r[2],r[3],r[4]);const p=(x)=>x===best?`<b>${x.toFixed(1)}</b>`:x.toFixed(1);
+  tb+=`<tr><td>${T.lab[r[0]]}</td><td>${p(r[1])}</td><td>${p(r[2])}</td><td>${p(r[3])}</td><td class="me">${p(r[4])}</td><td>${r[5].toFixed(1)}</td><td class="me">${r[6].toFixed(1)}</td><td>${r[7].toFixed(1)}</td><td class="me">${r[8].toFixed(1)}</td><td>${r[9]}% → ${r[10]}%</td><td class="me">${r[11].toFixed(1)}% (${r[12]})</td></tr>`}
+document.getElementById("simtab").innerHTML=tb;
+// physical: [label key, ECT p95, GS p95, RO-G p95, RO-S p95 (null = not run), ECT p99, RO-S p99, verdict key]
+const PHYS=[["ph_pool",88.1,90.7,82.9,72.4,152.5,91.0,"v_pool"],["ph_gpu",84.5,84.5,74.9,72.0,145.5,88.0,"v_t1"],["ph_gpu2",93.3,100.3,93.8,72.5,170.0,96.5,"v_t2"],
+  ["ph_gj",80.2,88.9,85.0,79.5,106.0,91.1,"v_gj"],["ph_gl",105.5,123.7,123.7,96.3,133.6,128.8,"v_gl"],["ph_mix",55.4,60.7,60.9,56.0,117.3,123.3,"v_mix"],["ph_cpu",77.8,88.0,74.7,null,114.1,null,"v_cpu"]];
+document.getElementById("phys").innerHTML=PHYS.map((r)=>{const vals=[r[1],r[2],r[3],r[4]].filter((x)=>x!==null);const best=Math.min(...vals);const p=(x)=>x===null?"—":(x===best?`<b>${x.toFixed(1)}</b>`:x.toFixed(1));
+  return`<tr><td>${T.lab[r[0]]}</td><td>${p(r[1])}</td><td>${p(r[2])}</td><td>${p(r[3])}</td><td class="me">${p(r[4])}</td><td>${r[5].toFixed(1)}</td><td class="me">${r[6]===null?"—":r[6].toFixed(1)}</td><td class="me" style="white-space:normal;min-width:150px">${T.lab[r[7]]}</td></tr>`}).join("");
+// ablation (ABLATION.md, seeds 1171/1181): [key, p95 median of combos, load .14, .18, .23, mean, p99]
+const ABL=[["a_gs",6.7,12.0,3.6,0.8,6.6,1.9],["a_ecte",-0.9,-2.0,-1.2,-0.2,-0.7,-1.5],["a_ects",-6.4,-6.2,-6.4,-6.0,-8.0,-4.0],["a_roe",-9.1,-9.7,-11.4,-13.3,-19.0,0.2],
+  ["a_rog",-7.4,-7.6,-7.2,-8.7,-8.1,-5.3],["a_rosu",-13.6,-14.8,-15.6,-18.8,-27.0,-4.2],["a_ros",-11.2,-11.0,-12.6,-13.1,-15.0,-7.0],["a_or",-16.4,-16.3,-16.4,-16.2,-19.0,-9.7]];
+document.getElementById("abltab").innerHTML=ABL.map((r)=>{const me=r[0]==="a_ros",f=(x)=>`${x>0?"+":""}${x.toFixed(1)}%`;return`<tr${me?' class="meRow"':""}><td>${me?"<b>"+T.abl[r[0]][0]+"</b>":T.abl[r[0]][0]}</td><td style="white-space:normal;min-width:200px;text-align:left">${T.abl[r[0]][1]}</td>${r.slice(1).map((x,k)=>`<td${me?' class="me"':""}>${k===0||me?"<b>"+f(x)+"</b>":f(x)}</td>`).join("")}</tr>`}).join("");
+const MAIN={"cpu_fixed": {"label": "CPU fleet (C1, C2, C3), fixed", "requests": 1000, "methods": {"goodserve-dispatch": {"name": "GoodServe", "p50_s": 17.88418681023859, "p95_s": 87.95804361218813, "p99_s": 118.13630968085818, "mean_s": 27.280870938863316, "slo": 0.597, "decision_p50_ms": 0.03806350287050009, "decision_p95_ms": 0.04865323717240243}, "ect": {"name": "ECT", "p50_s": 14.581827908421133, "p95_s": 77.78812466838144, "p99_s": 114.08637633910166, "mean_s": 24.707912387819903, "slo": 0.644, "decision_p50_ms": 0.03346102312207222, "decision_p95_ms": 0.04207537276670336}, "tail-capability-prior": {"name": "Frozen prior", "p50_s": 12.997876163668707, "p95_s": 69.49589020561069, "p99_s": 103.28299710980855, "mean_s": 22.020493611074635, "slo": 0.667, "decision_p50_ms": 0.05675549618899822, "decision_p95_ms": 0.07108461286406963}, "ep-capability": {"name": "EP", "p50_s": 14.169196912665484, "p95_s": 74.4905149666547, "p99_s": 101.39699678982834, "mean_s": 22.971522189102252, "slo": 0.665, "decision_p50_ms": 45.43163446942344, "decision_p95_ms": 510.16947132302437}, "ep-ect": {"name": "EPI", "p50_s": 17.621865313593844, "p95_s": 84.54040723666657, "p99_s": 109.14729470328655, "mean_s": 26.471260211281596, "slo": 0.583, "decision_p50_ms": 45.05554598290473, "decision_p95_ms": 516.6501450905344}, "ro-ect": {"name": "RO-G", "p50_s": 14.127761911816378, "p95_s": 74.67217704851737, "p99_s": 127.95021151780156, "mean_s": 22.752478412187134, "slo": 0.662, "decision_p50_ms": 50.738049496430904, "decision_p95_ms": 576.0973015450868}}}, "gpu_fixed_t1": {"label": "GPU fleet (T4, L4A, L4B), fixed, trace 1", "requests": 1000, "methods": {"fifo": {"name": "FIFO", "p50_s": 24.904044134887727, "p95_s": 77.56652328659356, "p99_s": 94.12836036903172, "mean_s": 29.626974330831864, "slo": 0.501, "decision_p50_ms": 0.04743254976347089, "decision_p95_ms": 0.09748533484525979, "ros_vs": {"p95_change_pct": -7.187403974156411, "interval_s": [-14.815824492491531, 6.612841917526752], "verdict": "n.s."}}, "round-robin": {"name": "Round robin", "p50_s": 913.213531642336, "p95_s": 3442.0069829963977, "p99_s": 3905.6117615017283, "mean_s": 1214.9063885785486, "slo": 0.207, "decision_p50_ms": 0.10911052231676877, "decision_p95_ms": 0.13676821254193783, "ros_vs": {"p95_change_pct": -97.90844399023831, "interval_s": [-3602.465293201604, -2693.027006871407], "verdict": "RO-S better"}}, "goodserve-dispatch": {"name": "GoodServe", "p50_s": 29.200346425878934, "p95_s": 84.52878517766567, "p99_s": 114.71829696345549, "mean_s": 34.13827396461765, "slo": 0.411, "decision_p50_ms": 0.0431280059274286, "decision_p95_ms": 0.053038302576169365, "ros_vs": {"p95_change_pct": -14.831966698724434, "interval_s": [-30.731023616845064, -4.865320192676139], "verdict": "RO-S better"}}, "ect": {"name": "ECT", "p50_s": 22.940960841292508, "p95_s": 84.45732310472386, "p99_s": 145.50302980835818, "mean_s": 30.061263413742612, "slo": 0.538, "decision_p50_ms": 0.034810014767572284, "decision_p95_ms": 0.05004014237783849, "ros_vs": {"p95_change_pct": -14.759903270896633, "interval_s": [-57.559568929568286, -1.6704584603111419], "verdict": "RO-S better"}}, "tail-capability-prior": {"name": "Frozen prior", "p50_s": 17.309053768560716, "p95_s": 88.55856569073717, "p99_s": 146.12352860558508, "mean_s": 28.2583613195026, "slo": 0.582, "decision_p50_ms": 0.0593160220887512, "decision_p95_ms": 0.07496815815102308, "ros_vs": {"p95_change_pct": -18.707463984132737, "interval_s": [-25.98506867933861, -2.8303614750085435], "verdict": "RO-S better"}}, "ep-ect": {"name": "EPI", "p50_s": 19.859408429759696, "p95_s": 73.5007631157655, "p99_s": 151.01832295219197, "mean_s": 27.14856018622571, "slo": 0.582, "decision_p50_ms": 75.71170898154378, "decision_p95_ms": 729.6927919029258, "ros_vs": {"p95_change_pct": -2.0533925669729354, "interval_s": [-21.187779270490182, 5.20095428224827], "verdict": "n.s."}}, "ro-ect": {"name": "RO-G", "p50_s": 18.485188031981806, "p95_s": 74.91241937534255, "p99_s": 96.55641929651483, "mean_s": 25.402264943225525, "slo": 0.597, "decision_p50_ms": 77.82345149996672, "decision_p95_ms": 743.845547099897, "ros_vs": {"p95_change_pct": -3.8991071045637478, "interval_s": [-14.61089663927612, 7.1642016600908285], "verdict": "n.s."}}, "ro-seq": {"name": "RO-S", "p50_s": 15.306369957881088, "p95_s": 71.99150390927798, "p99_s": 88.03933796230422, "mean_s": 22.53072846858802, "slo": 0.675, "decision_p50_ms": 77.81386950045999, "decision_p95_ms": 768.0178653998153}}}, "gpu_fixed_pooled": {"label": "GPU fleet, fixed, traces 1+2 pooled", "requests": 2000, "methods": {"goodserve-dispatch": {"name": "GoodServe", "p50_s": 28.912369011129613, "p95_s": 90.72266129163518, "p99_s": 128.1694776742163, "mean_s": 35.75673429817848, "slo": 0.4155, "decision_p50_ms": 0.04343950240581762, "decision_p95_ms": 0.0567792187212035, "ros_vs": {"p95_change_pct": -20.192741866705084, "interval_s": [-35.566178432937924, -9.89950182848761], "verdict": "RO-S better"}}, "ect": {"name": "ECT", "p50_s": 23.32945847412941, "p95_s": 88.13200252257741, "p99_s": 152.46860685765682, "mean_s": 30.6465467408168, "slo": 0.529, "decision_p50_ms": 0.035824981750920415, "decision_p95_ms": 0.05252714036032556, "ros_vs": {"p95_change_pct": -17.846790711623683, "interval_s": [-49.41878206962669, -2.6684022472880935], "verdict": "RO-S better"}}, "ro-ect": {"name": "RO-G", "p50_s": 19.522891971734794, "p95_s": 82.89530472207912, "p99_s": 131.9859232796166, "mean_s": 27.458870370598547, "slo": 0.5805, "decision_p50_ms": 78.34245300125531, "decision_p95_ms": 743.845547099897, "ros_vs": {"p95_change_pct": -12.656972882656474, "interval_s": [-22.704824974706128, 0.4096961336307129], "verdict": "n.s."}}, "ro-seq": {"name": "RO-S", "p50_s": 16.20212157854303, "p95_s": 72.40326848241011, "p99_s": 91.02816272509995, "mean_s": 23.15120774832682, "slo": 0.655, "decision_p50_ms": 78.59402450048947, "decision_p95_ms": 764.4119258002319}}}, "gpu_join": {"label": "GPU fleet, L4B joins at request 500", "requests": 1000, "methods": {"goodserve-dispatch": {"name": "GoodServe", "p50_s": 33.55795640053907, "p95_s": 88.89132400613175, "p99_s": 104.3961560227915, "mean_s": 37.932716040989696, "slo": 0.323, "decision_p50_ms": 0.043147500036866404, "decision_p95_ms": 0.05532470063371875, "before_p95_s": 78.4573625860088, "after_p95_s": 94.51868452780877, "ros_vs": {"p95_change_pct": -10.520920864048138, "interval_s": [-19.34257541968091, -0.7917905465544043], "verdict": "RO-S better"}}, "ect": {"name": "ECT", "p50_s": 27.258416450330856, "p95_s": 80.19571488404148, "p99_s": 106.01512234163692, "mean_s": 31.095368744679593, "slo": 0.463, "decision_p50_ms": 0.03532699975039577, "decision_p95_ms": 0.048688699871490826, "before_p95_s": 72.03378518694802, "after_p95_s": 88.70256358584265, "ros_vs": {"p95_change_pct": -0.8187179733341677, "interval_s": [-15.406615490628967, 12.070719996481676], "verdict": "n.s."}}, "ro-ect": {"name": "RO-G", "p50_s": 26.924396109859572, "p95_s": 84.95486294638727, "p99_s": 91.1838352867976, "mean_s": 31.289422345180675, "slo": 0.474, "decision_p50_ms": 76.87766649996775, "decision_p95_ms": 751.5902996008205, "before_p95_s": 82.31252167822288, "after_p95_s": 86.21631744579167, "ros_vs": {"p95_change_pct": -6.374826120740113, "interval_s": [-14.403983029397626, -0.360987923649547], "verdict": "RO-S better"}}, "ro-seq": {"name": "RO-S", "p50_s": 24.742299397505548, "p95_s": 79.539138152442, "p99_s": 91.14241877806148, "mean_s": 29.204144833854077, "slo": 0.502, "decision_p50_ms": 77.46168749872595, "decision_p95_ms": 758.1281463473715, "before_p95_s": 76.61381714914555, "after_p95_s": 83.13610671530023}}}, "gpu_leave": {"label": "GPU fleet, L4B leaves at request 500", "requests": 1000, "methods": {"goodserve-dispatch": {"name": "GoodServe", "p50_s": 44.30625879843819, "p95_s": 123.72509457355682, "p99_s": 134.97184334085796, "mean_s": 54.3978158862867, "slo": 0.298, "decision_p50_ms": 0.04565549988910789, "decision_p95_ms": 0.06234250149645959, "before_p95_s": 80.02258350323757, "after_p95_s": 128.9127071159321, "ros_vs": {"p95_change_pct": -22.19895120783806, "interval_s": [-37.055189491754405, -4.797205217669084], "verdict": "RO-S better"}}, "ect": {"name": "ECT", "p50_s": 38.29480504590492, "p95_s": 105.53142785188447, "p99_s": 133.62589827129364, "mean_s": 45.58610815423335, "slo": 0.39, "decision_p50_ms": 0.03775049844989553, "decision_p95_ms": 0.05558819966609008, "before_p95_s": 71.63528293832451, "after_p95_s": 126.01983941703634, "ros_vs": {"p95_change_pct": -8.786014596122476, "interval_s": [-25.642447186595955, -0.7026910340162341], "verdict": "RO-S better"}}, "ro-ect": {"name": "RO-G", "p50_s": 39.16373384250494, "p95_s": 123.6815202862947, "p99_s": 144.19605425964642, "mean_s": 45.92911230402366, "slo": 0.408, "decision_p50_ms": 77.40374349941703, "decision_p95_ms": 747.4741271006678, "before_p95_s": 59.144020878489926, "after_p95_s": 135.36929130795397, "ros_vs": {"p95_change_pct": -22.1715410883512, "interval_s": [-36.47471590872894, -3.0629496863526176], "verdict": "RO-S better"}}, "ro-seq": {"name": "RO-S", "p50_s": 32.403296262378376, "p95_s": 96.25942119732144, "p99_s": 128.7765183257552, "mean_s": 39.423764658212626, "slo": 0.436, "decision_p50_ms": 75.9426530021301, "decision_p95_ms": 755.8126354491832, "before_p95_s": 62.032631973588366, "after_p95_s": 113.90751243584964}}}, "mixed_fixed": {"label": "Mixed fleet (T4, C2, C3), fixed", "requests": 1000, "methods": {"goodserve-dispatch": {"name": "GoodServe", "p50_s": 25.58062793678687, "p95_s": 60.66175296930555, "p99_s": 88.12062404217772, "mean_s": 27.992590662431365, "slo": 0.486, "decision_p50_ms": 0.04292300218367018, "decision_p95_ms": 0.051747202815022306, "ros_vs": {"p95_change_pct": -7.663333114035375, "interval_s": [-18.79360834446899, 36.701838103992394], "verdict": "n.s."}}, "ect": {"name": "ECT", "p50_s": 15.063201336060331, "p95_s": 55.40096379401575, "p99_s": 117.27898360110999, "mean_s": 20.541692442333435, "slo": 0.701, "decision_p50_ms": 0.03428399941185489, "decision_p95_ms": 0.046086702786851674, "ros_vs": {"p95_change_pct": 1.1048128597805849, "interval_s": [-10.910127468294137, 17.49912905415341], "verdict": "n.s."}}, "ro-ect": {"name": "RO-G", "p50_s": 13.175216291939726, "p95_s": 60.90765217601211, "p99_s": 129.95587043910155, "mean_s": 20.085925282847857, "slo": 0.749, "decision_p50_ms": 80.15951749985106, "decision_p95_ms": 730.4334372496667, "ros_vs": {"p95_change_pct": -8.036119000964183, "interval_s": [-8.289363972406255, 3.398284853984933], "verdict": "n.s."}}, "ro-seq": {"name": "RO-S", "p50_s": 12.867285218196344, "p95_s": 56.013040766454424, "p99_s": 123.29923621922126, "mean_s": 19.1762516840894, "slo": 0.766, "decision_p50_ms": 81.1745589999191, "decision_p95_ms": 754.320808695047}}}};
+{
+  const cols=[["p50_s",1,"p50"],["p95_s",1,"p95"],["p99_s",1,"p99"],["mean_s",1,T.mainMean],["slo",-1,T.mainSlo]];
+  let h="";
+  for(const key of T.mainOrder){const e=MAIN[key];if(!e)continue;
+    const ms=Object.entries(e.methods),best={};
+    for(const[c,dir]of cols)best[c]=dir>0?Math.min(...ms.map(([,r])=>r[c])):Math.max(...ms.map(([,r])=>r[c]));
+    h+=`<p class="ghead" style="font-size:.92rem;margin-top:18px">${T.mainLab[key]} · ${fmt(T.mainN,{n:e.requests.toLocaleString("en-US")})}</p><div class="scroll"><table><thead><tr><th>${T.mainMethod}</th>${cols.map(([,,l])=>`<th>${l}</th>`).join("")}<th>${T.mainDec}</th><th class="me">${T.mainVs}</th></tr></thead><tbody>`;
+    for(const[p,r]of ms){const me=p==="ro-seq",cell=(c)=>{const v=c==="slo"?`${(100*r[c]).toFixed(1)}%`:r[c].toFixed(1);return r[c]===best[c]?`<b>${v}</b>`:v};
+      const dec=r.decision_p50_ms==null?"—":`${r.decision_p50_ms<1?r.decision_p50_ms.toFixed(2):r.decision_p50_ms.toFixed(0)} / ${r.decision_p95_ms<1?r.decision_p95_ms.toFixed(2):r.decision_p95_ms.toFixed(0)}`;
+      const vs=r.ros_vs?`${r.ros_vs.p95_change_pct>0?"+":""}${r.ros_vs.p95_change_pct.toFixed(1)}% · ${T.verd[r.ros_vs.verdict]}`:(me?"—":T.noRos);
+      h+=`<tr${me?' class="meRow"':""}><td>${me?`<b>${r.name}</b>`:r.name}</td>${cols.map(([c])=>`<td${me?' class="me"':""}>${cell(c)}</td>`).join("")}<td>${dec}</td><td class="me" style="white-space:normal;min-width:130px">${vs}</td></tr>`}
+    h+=`</tbody></table></div>`}
+  document.getElementById("maintab").innerHTML=h+`<p class="note">${T.mainNote}</p>`;
+}
+document.getElementById("hist").innerHTML=T.hist.map((h)=>`<tr><td><b>${h[0]}</b></td><td>${h[1]}</td><td>${h[2]}</td><td class="${h[3]}">${h[4]}</td></tr>`).join("");
+}
+</script>

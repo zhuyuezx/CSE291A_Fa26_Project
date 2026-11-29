@@ -1,4 +1,70 @@
-# Selecting calibration probes for future routing queues
+# Current routing novelty hypothesis and earlier probe study
+
+## Active hypothesis (November 25, 2026)
+
+**Problem.** On a small heterogeneous CPU fleet serving the same LLM, a request that is locally fast on one device can occupy capacity needed by later long generations. The main metric is scheduled-arrival-to-complete-response p95 under a fixed three-device fleet; device join and graceful leave test extension after the main result. The earlier 400-request trace was dominated by short QA and offered little recoverable headroom against GoodServe. A disjoint ten-class, 1,000-request test is frozen. All 1,000 matched training IDs have now been measured and checked separately from that test. [Headroom and protocol](TAIL_HEADROOM.md)
+
+**Method to test.** Fit a small device-neutral score directly against full-trajectory p95, with p99, mean and SLO guards, using only measured training requests and cross-fitted service estimates. A monotone-backlog constraint prevents a larger queue from improving a worker's score when the other state is held fixed. The primary 14-coefficient version prices occupying the fastest decoder for a short request and the fastest prefill worker for a long request, using rates relative to the available fleet. The earlier 12-coefficient score is an ablation. At dispatch, evaluate the score on each available device without a rollout or ECT call. Every 100 completed test requests, update only factual service and output-length scales in a background learner, checkpoint the new snapshot and continue dispatch under the last published version. A training-selected 20% material-change gate suppresses small noisy scale changes; it does not guarantee improvement. For the additional C4 experiment, the score accepts a fresh single 128/32 probe, warm-up, and health checks without a device-ID coefficient. This quick admission protocol was selected after the initial fixed-fleet physical outcomes and is an exploratory extension, not part of the frozen primary comparison. [Capability scorer](tail_capability_policy.py) · [Offline fit](fit_tail_capability_1000.py) · [Online update](online_tail_calibration.py)
+
+**Novelty boundary.** [GoodServe](https://arxiv.org/html/2605.16867) already routes with an SLO-aware heterogeneous capability rule. [Lodestar](https://arxiv.org/html/2606.00946) already learns a shared instance reward and updates asynchronously in batches. [QUARTZ](https://aclanthology.org/2026.findings-acl.1888.pdf) already predicts prefill quantiles and manages router admission for TTFT tails. [Beyond Prediction](https://proceedings.mlr.press/v306/li26n.html) and [Decoupling Readiness from Release](https://arxiv.org/abs/2609.10964) already address tail-aware scheduling and mean-CVaR objectives. Therefore ML, batching, quantiles, CVaR and device addition are not standalone claims. The proposed combination is specific to **directly fitted whole-request p95 under changing heterogeneous device availability, with a monotone capacity safeguard and factual-only continual calibration**. It earns a contribution claim only if disjoint physical tests show a material p95 gain over the strongest feasible adaptations at acceptable full-router overhead, without major p99/quality/SLO regressions. The completed fixed-fleet physical comparison does not meet that gate: its small p95 gain over ECT has a descriptive interval crossing zero, and online calibration regressed. Device-churn evidence is still pending. The recent-paper rows are CPU routing adaptations with explicit omissions, not full-system reproductions; see [the comparison audit](SOTA_ADAPTATION_AUDIT.md).
+
+**Current evidence.** The first complete-training four-fold screen was
+invalidated after discovering that its fitter modified a global ECT reference
+between folds. The corrected, matched-fold screen favors the 14-feature
+capability score over the 12-feature ablation at the intended load: mean
+p95 **105.45 versus 108.41 s**, with lower p99 and mean. Across 48 training
+traffic cells the capability score improves median p95 by 8.67% versus ECT
+and 15.80% versus the GoodServe routing adaptation, but still has 10 and 2
+regression cells. In the first three complete physical replays, the prior's
+end-to-end p95 was 65.00 s versus 66.95 s for ECT and 91.33 s for the literal
+GoodServe CPU adaptation. The 2.91% gain over ECT is modest, although its
+p99, mean and SLO improved and dispatch p95 remained below 0.1 ms. The full
+online run had **69.93 s p95**, **111.24 s p99**, and **68.4% SLO**, worse
+than the frozen prior on all three. Its nine batch updates each took under
+0.5 ms to compute, so asynchronous training overhead was small but the
+decision changes did not help on this stationary trace. FIFO completed with
+**97.35 s p95** and **55.3% SLO**. Round Robin completed the same 1,000
+requests with **459.58 s p95** and **43.1% SLO** after equal request counts
+overloaded the slow-decoding C2. The exploratory request-relative GoodServe
+CPU adaptation completed at **87.34 s p95** and **55.2% SLO**. The Lodestar
+TTFT MLP CPU adaptation completed its 400-request prefix with **149.37 s**
+end-to-end p95 and **135.71 s** TTFT p95, versus **77.21 s** and **61.45 s**
+for ECT on the same prefix. The Freshness-Aware and QUARTZ CPU adaptations
+completed at **83.12 s** and **90.30 s** p95; their paired block intervals
+against ECT cross zero. The [matched 400-request table](FROZEN_PREFIX_RESULTS.md)
+records TTFT, SLO, dispatch and comparison limitations. The preselected
+12-coefficient direct-score prior completed 1,000/1,000 at **65.70 s p95**,
+between ECT's **66.95 s** and the 14-coefficient prior's **65.00 s**; its
+paired p95 difference from either has a descriptive 50-request block interval
+crossing zero. Direct-score online completed at **64.90 s p95**, but had worse p99, mean latency and SLO attainment than the fixed capability prior. Join/leave comparisons are pending;
+a broad novelty or SOTA performance claim is not established.
+[Physical diagnostic](TAIL_HEADROOM.md)
+and [complete training gate](TAIL_HEADROOM.md#complete-1000-id-train-only-gate).
+
+A separate post hoc full-trace service reconstruction puts the ECT-output
+no-queue p95 at 35.75 s, but its best found feasible hindsight assignment
+that preserves ECT's mean, p99, SLO misses and slowest-20 mean has 61.53 s
+modeled p95 versus 64.31 s for modeled ECT. The search uses future knowledge
+and is not optimality proof; it illustrates limited guarded headroom under
+these service assumptions. [Diagnostic](TAIL_HEADROOM.md)
+
+**Independent follow-up boundary.** A training-derived 80th-percentile
+output-length floor was explored after the first physical outcomes were
+inspected. Quantile service priors are already present in QUARTZ and are not
+claimed as our standalone novelty. The candidate and a separate 1,000-ID
+math/QA/RAG-heavy plan are frozen; an exact-prompt audit confirms zero overlap
+with the original test and training pool. This optional trial is prepared but
+has not run, and it cannot retroactively strengthen the preregistered main
+result. Because that first secondary plan has only five chat requests, a
+second independent plan with 100 unseen chat prompts (98 newly acquired) is
+also frozen and staged, but unrun. Its input lengths are similar at the median
+and different in the upper quartile; it is a targeted post hoc tail check,
+not an exact repeat of the original mix. One follow-up may run only after the
+required main and churn tests and budget review. [Secondary protocol](FROZEN_EVAL_RUNBOOK.md#separate-post-hoc-candidate-currently-prepared-but-not-running)
+
+## Archived earlier probe-selection study
+
+> This is an earlier, ECT-based calibration study. The current fixed-fleet p95 diagnosis, recent-work boundary, and full-trace ML failures are in [Tail headroom and learning gate](TAIL_HEADROOM.md). The earlier dispatch candidates and their negative results are [Direct learned routing](DIRECT_POLICY.md) and [Compiled pairwise routing](COMPILED_ROUTING.md). Neither ML routing nor batched online updates alone are novel; the downstream-action hypothesis still requires a measured benefit.
 
 This document covers the earlier service-time calibration experiment. The [direct continual-learning runner](README.md#direct-continual-learning) uses a Bayesian model to score devices and updates it every 1,000 eligible completions during continuous traffic. Its frozen Bayesian prior and fixed ECT are separate comparators.
 

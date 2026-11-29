@@ -32,7 +32,7 @@ def replay(requests, realized, estimates, policy="ect", force_first=None, *, cap
     if not requests or len(requests) != len(realized) or not estimates:
         raise ValueError("replay requires a nonempty trace, service samples and endpoints")
     endpoints = tuple(estimates)
-    if policy not in {*endpoints, "ect", "oracle", "round-robin", "fifo", "least-outstanding"}:
+    if not callable(policy) and policy not in {*endpoints, "ect", "oracle", "round-robin", "fifo", "least-outstanding"}:
         raise ValueError(f"unknown policy {policy!r}")
     queues = {name: deque() for name in endpoints}
     rows = []
@@ -74,6 +74,8 @@ def replay(requests, realized, estimates, policy="ect", force_first=None, *, cap
             winner = min(endpoints, key=lambda name: queues[name][-1].finish_s if queues[name] else now)
         elif policy == "least-outstanding":
             winner = min(endpoints, key=lambda name: len(queues[name]))
+        elif callable(policy):
+            winner = policy(request, estimated_completion, predicted)
         else:
             winner = policy
 
@@ -101,16 +103,19 @@ def summarize(rows, deadline_s):
     latency = sorted(row["e2e_s"] for row in rows)
     first = rows[0]["arrival_s"]
     last = max(row["arrival_s"] + row["e2e_s"] for row in rows)
-    return {
+    metrics = {
         "requests": len(rows),
         "p95_e2e_s": latency[math.ceil(0.95 * len(latency)) - 1],
         "mean_e2e_s": mean(latency),
         "throughput_rps": len(rows) / (last - first),
         "deadline_s": deadline_s,
         "deadline_fraction": sum(s <= deadline_s for s in latency) / len(rows),
-        "mean_fixed_state_regret_s": mean(row["fixed_state_regret_s"] for row in rows),
-        "nonoptimal_dispatches": sum(row["fixed_state_regret_s"] > 1e-9 for row in rows),
     }
+    regrets = [row["fixed_state_regret_s"] for row in rows if "fixed_state_regret_s" in row]
+    if regrets:
+        metrics["mean_fixed_state_regret_s"] = mean(regrets)
+        metrics["nonoptimal_dispatches"] = sum(regret > 1e-9 for regret in regrets)
+    return metrics
 
 
 def run(profile, trace, seed, deadline_s):

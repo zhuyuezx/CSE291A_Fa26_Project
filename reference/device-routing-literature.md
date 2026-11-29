@@ -2,6 +2,37 @@
 
 The course project asks when a complete inference request should run on each of several heterogeneous AWS CPU instances. It requires matched model and quantization comparisons, measurement of communication overhead, and evaluation at idle and under contention. The router must be compared with each fixed endpoint, round-robin, and a simple load-aware policy on steady and bursty arrivals and held-out workload mixtures. This sets up a hardware and queueing study even when one endpoint wins every idle comparison. [CSE 291A Option 3](https://docs.google.com/document/d/1WrtrdqP54ATGRPtq9TN3vkBFc1F8ESvkqWu9AAuvIkU/edit?tab=t.dn7vckxqh38n#heading=h.3osornfjdox)
 
+## Updated comparison boundary (November 2026)
+
+The current fixed-fleet study routes one complete Qwen3.5-2B request among
+three heterogeneous CPUs. It uses the same model and quantization on each
+worker, then measures a fourth CPU joining and one worker leaving. The
+primary metric is arrival-to-last-token p95; first-token latency, quality,
+SLO attainment, throughput, and router overhead remain separate checks.
+This follows the course's device-heterogeneity question. The new algorithmic
+hypothesis is a tiny, device-neutral score fitted on complete training
+trajectories to price the capacity a request occupies for later requests,
+with 100-request factual online updates. The initial fixed-fleet prior's
+physical p95 gain over ECT is only 2.9% on one frozen trace, and its online
+variant regresses. The broader contribution is **not established**. See
+[the method and limitations](../Phase2/TAIL_DIRECT_METHOD.md) and
+[the frozen evidence](../Phase2/TAIL_HEADROOM.md).
+
+| Recent work | Already established | Boundary of our CPU comparison |
+| --- | --- | --- |
+| [GoodServe](https://arxiv.org/html/2605.16867) | Heterogeneous instance routing under SLOs, with demand prediction, weakest feasible placement, runtime rectification, and migration. | Our full-trace rows isolate its initial placement principle in a one-slot CPU setting; they omit its rectification and migration. Winning here would not beat the full GoodServe system. |
+| [Lodestar](https://arxiv.org/html/2606.00946) | Shared learned request-instance reward, asynchronous online retraining, bounded critical-path inference, and stateful GPU gateway features. | Our 400-request adapter uses a training-fitted TTFT predictor without its cache tracker or online update. Offline prior plus batch learning is therefore not novel by itself. |
+| [Freshness-Aware](https://www.mdpi.com/2673-8732/6/4/108) | Point latency prediction with one-sided SLO-risk calibration across heterogeneous cloud-edge backends and stale telemetry. | Our CPU adapter tests the safe-set decision with directly visible queues; it does not test telemetry age. SLO calibration already has precedence. |
+| [QUARTZ](https://aclanthology.org/2026.findings-acl.1888.pdf) | Router-visible service quantiles and queue admission aimed at TTFT tails in SGLang. | Our adapter tests quantile prefill routing only; it omits admission control, batching, and prefix locality. A post hoc output-quantile follow-up cannot claim quantiles as a new idea. |
+
+All four paper-inspired rows are explicitly labeled **CPU routing
+adaptations**, not reproductions of the published systems. The distinction
+we can test is direct whole-request p95 fitting with a monotone backlog
+constraint and device-relative capacity terms, followed by factual-only
+calibration when the available hardware changes. It requires a material
+held-out physical benefit, acceptable decision overhead, and honest
+join/leave behavior to support a novelty claim. [Exact adaptation audit](../Phase2/SOTA_ADAPTATION_AUDIT.md).
+
 ## Team baseline
 
 The team’s Phase 1 report proposes three EC2 CPU configurations, a separate router, a model and hardware cost model, estimated completion time (ECT), online EWMA correction, and late binding with SJF or EDF under load. It also proposes selecting model tiers from prompt content. The measurements in that commit come from one M4 Pro running Ollama and include a held-out-model roofline calibration, model quality tests, and open-loop load tests. They motivate separating prefill, decode, and waiting in the EC2 study. The cross-device measurements remain an empirical question. [Team main at 074a760](https://github.com/zhuyuezx/CSE291A_Fa26_Project/commit/074a760ae8c30286b78b0768e050dd28f4e1f8f4) · [Architecture](../Phase1/report/phase1_report.tex#L171) · [Phase 1 findings](../Phase1/results/findings.md)
