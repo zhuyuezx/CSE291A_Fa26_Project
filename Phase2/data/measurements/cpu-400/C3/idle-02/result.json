@@ -1,0 +1,201 @@
+{
+  "ids": [
+    "allenai/WildChat-1M:ec5df8721d74ec8cf8e8eba3695398e7",
+    "madrylab/gsm8k-platinum:f89387322c36",
+    "allenai/WildChat-1M:a8c798a26e4522ae4f9231d538a8239d",
+    "mmlu-redux-2.0:high_school_us_history:5dc0ee36c9",
+    "abisee/cnn_dailymail:c35a63efadd0a9523b2174e83fd1fa3e5dd6c4e3",
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/515.json",
+    "google/IFEval:2209",
+    "abisee/cnn_dailymail:826fc608fe8bba93f8e1b0742fcadfa343e1a1fc"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "workload": "allenai/WildChat-1M:ec5df8721d74ec8cf8e8eba3695398e7",
+      "worker": "C3",
+      "latency_s": 32.22632630701992,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.10966747195381987,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 917
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:f89387322c36",
+      "worker": "C3",
+      "latency_s": 14.61042836899287,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.6380652913676793,
+        17.726392143098565,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 404
+    },
+    {
+      "workload": "allenai/WildChat-1M:a8c798a26e4522ae4f9231d538a8239d",
+      "worker": "C3",
+      "latency_s": 37.459679250983754,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.3459189739786985,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "mmlu-redux-2.0:high_school_us_history:5dc0ee36c9",
+      "worker": "C3",
+      "latency_s": 2.726199745986378,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.6419890970692967,
+        0.2769748772359151,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "abisee/cnn_dailymail:c35a63efadd0a9523b2174e83fd1fa3e5dd6c4e3",
+      "worker": "C3",
+      "latency_s": 18.57779880001908,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        11.784268349946826,
+        8.863196071549282,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 153
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/515.json",
+      "worker": "C3",
+      "latency_s": 29.377311482006917,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.6679746019005393,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 823
+    },
+    {
+      "workload": "google/IFEval:2209",
+      "worker": "C3",
+      "latency_s": 9.743122697982471,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.2691837947957397,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 275
+    },
+    {
+      "workload": "abisee/cnn_dailymail:826fc608fe8bba93f8e1b0742fcadfa343e1a1fc",
+      "worker": "C3",
+      "latency_s": 18.258448998007225,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        11.614782256927286,
+        8.863196071549282,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 146
+    }
+  ]
+}

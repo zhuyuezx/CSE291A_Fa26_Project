@@ -1,0 +1,270 @@
+{
+  "ids": [
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+    "mmlu-redux-2.0:college_biology:7b4d462b4c",
+    "mbpp-sanitized:461",
+    "platinum-bench/squad:5729f24baf94a219006aa6e1",
+    "HuggingFaceH4/MATH-500:test/precalculus/580.json",
+    "mbpp-sanitized:439",
+    "allenai/WildChat-1M:3e35fcdd75a2bd75f7b5527d19a856a2",
+    "gorilla-llm/BFCL_v3_simple:simple_370"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    5.118474404005139,
+    10.236948808010277,
+    15.355423212015417
+  ],
+  "observations": [
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+      "worker": "C1",
+      "latency_s": 49.18271249200916,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.5770786027408343,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "mmlu-redux-2.0:college_biology:7b4d462b4c",
+      "worker": "C1",
+      "latency_s": 51.39367428200785,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+          "elapsed": 0.00205249001737684,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.221237468649062,
+        0.3631376936380078,
+        0.0,
+        0.0,
+        1.5750261127234575,
+        46.481624785665,
+        0.0,
+        0.00205249001737684,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "mbpp-sanitized:461",
+      "worker": "C1",
+      "latency_s": 53.3861079159833,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+          "elapsed": 0.006390615017153323,
+          "processed": 0,
+          "total": 154,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:college_biology:7b4d462b4c"
+        ]
+      },
+      "features": [
+        1.0,
+        0.7441145519974359,
+        23.2408123928325,
+        2.221237468649062,
+        0.3631376936380078,
+        1.5770786027408343,
+        46.481624785665,
+        1.0,
+        0.006390615017153323,
+        1.0
+      ],
+      "output_tokens": 26
+    },
+    {
+      "workload": "platinum-bench/squad:5729f24baf94a219006aa6e1",
+      "worker": "C1",
+      "latency_s": 57.233719522017054,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+          "elapsed": 0.007757957006106153,
+          "processed": 0,
+          "total": 154,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:college_biology:7b4d462b4c",
+          "mbpp-sanitized:461"
+        ]
+      },
+      "features": [
+        1.0,
+        1.8325209116354764,
+        2.9051015491040624,
+        2.965352020646498,
+        23.60395008647051,
+        1.5770786027408343,
+        46.481624785665,
+        2.0,
+        0.007757957006106153,
+        1.0
+      ],
+      "output_tokens": 45
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/precalculus/580.json",
+      "worker": "C1",
+      "latency_s": 100.842494823999,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+          "elapsed": 0.008004105009604245,
+          "processed": 0,
+          "total": 154,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:college_biology:7b4d462b4c",
+          "mbpp-sanitized:461",
+          "platinum-bench/squad:5729f24baf94a219006aa6e1"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6663712405947188,
+        46.481624785665,
+        4.797872932281975,
+        26.50905163557457,
+        1.5770786027408343,
+        46.481624785665,
+        3.0,
+        0.008004105009604245,
+        1.0
+      ],
+      "output_tokens": 929
+    },
+    {
+      "workload": "mbpp-sanitized:439",
+      "worker": "C1",
+      "latency_s": 98.63911227101926,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+          "elapsed": 5.118183579004835,
+          "processed": 154,
+          "total": 154,
+          "decoded": 78
+        },
+        "waiting": [
+          "mmlu-redux-2.0:college_biology:7b4d462b4c",
+          "mbpp-sanitized:461",
+          "platinum-bench/squad:5729f24baf94a219006aa6e1",
+          "HuggingFaceH4/MATH-500:test/precalculus/580.json"
+        ]
+      },
+      "features": [
+        1.0,
+        1.210574420413739,
+        23.2408123928325,
+        5.464244172876693,
+        72.99067642123957,
+        0.0,
+        42.94103227269442,
+        4.0,
+        5.118183579004835,
+        1.0
+      ],
+      "output_tokens": 38
+    },
+    {
+      "workload": "allenai/WildChat-1M:3e35fcdd75a2bd75f7b5527d19a856a2",
+      "worker": "C1",
+      "latency_s": 106.45999266800936,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+          "elapsed": 10.236404460010817,
+          "processed": 154,
+          "total": 154,
+          "decoded": 190
+        },
+        "waiting": [
+          "mmlu-redux-2.0:college_biology:7b4d462b4c",
+          "mbpp-sanitized:461",
+          "platinum-bench/squad:5729f24baf94a219006aa6e1",
+          "HuggingFaceH4/MATH-500:test/precalculus/580.json",
+          "mbpp-sanitized:439"
+        ]
+      },
+      "features": [
+        1.0,
+        0.3442918076406047,
+        46.481624785665,
+        6.674818593290432,
+        96.23148881407207,
+        0.0,
+        37.85710456176231,
+        5.0,
+        10.236404460010817,
+        1.0
+      ],
+      "output_tokens": 277
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_370",
+      "worker": "C1",
+      "latency_s": 106.35633761601639,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/intermediate_algebra/90.json",
+          "elapsed": 15.354921835998539,
+          "processed": 154,
+          "total": 154,
+          "decoded": 302
+        },
+        "waiting": [
+          "mmlu-redux-2.0:college_biology:7b4d462b4c",
+          "mbpp-sanitized:461",
+          "platinum-bench/squad:5729f24baf94a219006aa6e1",
+          "HuggingFaceH4/MATH-500:test/precalculus/580.json",
+          "mbpp-sanitized:439",
+          "allenai/WildChat-1M:3e35fcdd75a2bd75f7b5527d19a856a2"
+        ]
+      },
+      "features": [
+        1.0,
+        3.1208386434519326,
+        11.62040619641625,
+        7.019110400931037,
+        142.71311359973706,
+        0.0,
+        32.773176850830204,
+        6.0,
+        15.354921835998539,
+        1.0
+      ],
+      "output_tokens": 42
+    }
+  ]
+}

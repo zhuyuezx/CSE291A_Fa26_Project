@@ -1,0 +1,268 @@
+{
+  "ids": [
+    "dgslibisey/MuSiQue:2hop__68158_189357",
+    "HuggingFaceH4/MATH-500:test/precalculus/441.json",
+    "gorilla-llm/BFCL_v3_simple:simple_334",
+    "google/IFEval:2475",
+    "platinum-bench/hotpotqa:5ac54c435542993e66e822d1",
+    "allenai/WildChat-1M:f148ca559538f821be570a356dc61fca",
+    "mmlu-redux-2.0:moral_scenarios:285de58969",
+    "HuggingFaceH4/MATH-500:test/precalculus/477.json"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    8.805562717694961,
+    17.611125435389923,
+    26.416688153084884
+  ],
+  "observations": [
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__68158_189357",
+      "worker": "C2",
+      "latency_s": 15.14424656497431,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        13.619664899693781,
+        6.237351072989677,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 19
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/precalculus/441.json",
+      "worker": "C2",
+      "latency_s": 75.74734482498025,
+      "state": {
+        "active": {
+          "workload": "dgslibisey/MuSiQue:2hop__68158_189357",
+          "elapsed": 0.007565391017124057,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.8608524063013028,
+        99.79761716783483,
+        0.0,
+        0.0,
+        13.612099508676657,
+        6.237351072989677,
+        0.0,
+        0.007565391017124057,
+        1.0
+      ],
+      "output_tokens": 592
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_334",
+      "worker": "C2",
+      "latency_s": 81.99772797100013,
+      "state": {
+        "active": {
+          "workload": "dgslibisey/MuSiQue:2hop__68158_189357",
+          "elapsed": 0.007919758005300537,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "HuggingFaceH4/MATH-500:test/precalculus/441.json"
+        ]
+      },
+      "features": [
+        1.0,
+        2.1416328156764117,
+        24.949404291958707,
+        0.8608524063013028,
+        99.79761716783483,
+        13.61174514168848,
+        6.237351072989677,
+        1.0,
+        0.007919758005300537,
+        1.0
+      ],
+      "output_tokens": 42
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5ac54c435542993e66e822d1",
+      "worker": "C2",
+      "latency_s": 84.60223488800693,
+      "state": {
+        "active": {
+          "workload": "dgslibisey/MuSiQue:2hop__68158_189357",
+          "elapsed": 0.011723030009306967,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "HuggingFaceH4/MATH-500:test/precalculus/441.json",
+          "gorilla-llm/BFCL_v3_simple:simple_334"
+        ]
+      },
+      "features": [
+        1.0,
+        2.0156544147542697,
+        6.237351072989677,
+        3.0024852219777145,
+        124.74702145979353,
+        13.607941869684474,
+        6.237351072989677,
+        2.0,
+        0.011723030009306967,
+        1.0
+      ],
+      "output_tokens": 6
+    },
+    {
+      "workload": "google/IFEval:2475",
+      "worker": "C2",
+      "latency_s": 101.64168912899913,
+      "state": {
+        "active": {
+          "workload": "dgslibisey/MuSiQue:2hop__68158_189357",
+          "elapsed": 0.014477215008810163,
+          "processed": 0,
+          "total": 1958,
+          "decoded": 0
+        },
+        "waiting": [
+          "HuggingFaceH4/MATH-500:test/precalculus/441.json",
+          "gorilla-llm/BFCL_v3_simple:simple_334",
+          "platinum-bench/hotpotqa:5ac54c435542993e66e822d1"
+        ]
+      },
+      "features": [
+        1.0,
+        0.32194480235658474,
+        99.79761716783483,
+        5.018139636731984,
+        130.9843725327832,
+        13.619664899693781,
+        6.237351072989677,
+        3.0,
+        0.014477215008810163,
+        1.0
+      ],
+      "output_tokens": 166
+    },
+    {
+      "workload": "allenai/WildChat-1M:f148ca559538f821be570a356dc61fca",
+      "worker": "C2",
+      "latency_s": 198.10487918899162,
+      "state": {
+        "active": {
+          "workload": "dgslibisey/MuSiQue:2hop__68158_189357",
+          "elapsed": 8.80488053301815,
+          "processed": 0,
+          "total": 1958,
+          "decoded": 0
+        },
+        "waiting": [
+          "HuggingFaceH4/MATH-500:test/precalculus/441.json",
+          "gorilla-llm/BFCL_v3_simple:simple_334",
+          "platinum-bench/hotpotqa:5ac54c435542993e66e822d1",
+          "google/IFEval:2475"
+        ]
+      },
+      "features": [
+        1.0,
+        1.5467348113218529,
+        99.79761716783483,
+        5.340084439088569,
+        230.78198970061803,
+        13.619664899693781,
+        6.237351072989677,
+        4.0,
+        8.80488053301815,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "mmlu-redux-2.0:moral_scenarios:285de58969",
+      "worker": "C2",
+      "latency_s": 190.388267686998,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/precalculus/441.json",
+          "elapsed": 2.462003947002813,
+          "processed": 135,
+          "total": 135,
+          "decoded": 13
+        },
+        "waiting": [
+          "gorilla-llm/BFCL_v3_simple:simple_334",
+          "platinum-bench/hotpotqa:5ac54c435542993e66e822d1",
+          "google/IFEval:2475",
+          "allenai/WildChat-1M:f148ca559538f821be570a356dc61fca"
+        ]
+      },
+      "features": [
+        1.0,
+        0.804862005891462,
+        0.7796688841237096,
+        6.025966844109119,
+        230.78198970061803,
+        0.0,
+        98.53065523113379,
+        4.0,
+        2.462003947002813,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/precalculus/477.json",
+      "worker": "C2",
+      "latency_s": 274.47698592199595,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/precalculus/441.json",
+          "elapsed": 11.267617689009057,
+          "processed": 135,
+          "total": 135,
+          "decoded": 101
+        },
+        "waiting": [
+          "gorilla-llm/BFCL_v3_simple:simple_334",
+          "platinum-bench/hotpotqa:5ac54c435542993e66e822d1",
+          "google/IFEval:2475",
+          "allenai/WildChat-1M:f148ca559538f821be570a356dc61fca",
+          "mmlu-redux-2.0:moral_scenarios:285de58969"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6718848049180899,
+        99.79761716783483,
+        6.830828850000581,
+        231.56165858474174,
+        0.0,
+        89.95429750577298,
+        5.0,
+        11.267617689009057,
+        1.0
+      ],
+      "output_tokens": 913
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "seed": 21,
+  "original_sha256": "88955abc800a0b57736246f597cb4d05f7fe03f738658d56e4452a41278e5a15",
+  "expanded_sha256": "9889fd8337c80d66cbe63a058e62fa6163aff725651108176b836bcdc588b871",
+  "split_counts": {
+    "train": 1552,
+    "test": 5553
+  },
+  "single_turn_test": 5451,
+  "added_by_source": {
+    "arkilpatel/SVAMP": 1000,
+    "google/boolq": 1500,
+    "allenai/ai2_arc:ARC-Easy": 750,
+    "allenai/ai2_arc:ARC-Challenge": 750
+  },
+  "added_by_class": {
+    "math": 1000,
+    "rag_short": 1500,
+    "knowledge": 1500
+  },
+  "source_files": {
+    "svamp.json": {
+      "url": "https://raw.githubusercontent.com/arkilpatel/SVAMP/main/SVAMP.json",
+      "sha256": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e"
+    },
+    "boolq-dev.parquet": {
+      "url": "https://huggingface.co/datasets/google/boolq/resolve/main/data/validation-00000-of-00001.parquet",
+      "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8"
+    },
+    "arc-easy.parquet": {
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/main/ARC-Easy/test-00000-of-00001.parquet",
+      "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+    },
+    "arc-challenge.parquet": {
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/main/ARC-Challenge/test-00000-of-00001.parquet",
+      "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+    },
+    "qwen-tokenizer.json": {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/main/tokenizer.json",
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    }
+  }
+}

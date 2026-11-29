@@ -1,0 +1,8 @@
+{
+  "deployment": {
+    "model": "Qwen3.5-2B-Q4_K_M.gguf",
+    "build": "b1-44c20b1",
+    "context": 16384
+  },
+  "templates_sha256": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025"
+}

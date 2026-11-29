@@ -1,0 +1,201 @@
+{
+  "ids": [
+    "dgslibisey/MuSiQue:2hop__589264_150107",
+    "google/IFEval:2398",
+    "madrylab/gsm8k-platinum:154c93588406",
+    "abisee/cnn_dailymail:1775f8821d8b1fb7b1781e754e8666facf808981",
+    "dgslibisey/MuSiQue:2hop__587048_621800",
+    "mmlu-redux-2.0:sociology:406aa4e02e",
+    "allenai/WildChat-1M:e2c64c3964d7ea1f54951ae87641b484",
+    "dgslibisey/MuSiQue:2hop__72118_83769"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__589264_150107",
+      "worker": "C2",
+      "latency_s": 13.601086806011153,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        12.394874890728513,
+        6.237351072989677,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 18
+    },
+    {
+      "workload": "google/IFEval:2398",
+      "worker": "C2",
+      "latency_s": 10.504524974006927,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.17497000128075257,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 101
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:154c93588406",
+      "worker": "C2",
+      "latency_s": 52.108329096023226,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.6718848049180899,
+        49.898808583917415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 512
+    },
+    {
+      "workload": "abisee/cnn_dailymail:1775f8821d8b1fb7b1781e754e8666facf808981",
+      "worker": "C2",
+      "latency_s": 17.670424963987898,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        5.480060440113171,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 124
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__587048_621800",
+      "worker": "C2",
+      "latency_s": 18.295799329003785,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        18.25986933365934,
+        6.237351072989677,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 5
+    },
+    {
+      "workload": "mmlu-redux-2.0:sociology:406aa4e02e",
+      "worker": "C2",
+      "latency_s": 0.9163665290107019,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.5109124037397975,
+        0.7796688841237096,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "allenai/WildChat-1M:e2c64c3964d7ea1f54951ae87641b484",
+      "worker": "C2",
+      "latency_s": 103.10560580602032,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.11897960087091176,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__72118_83769",
+      "worker": "C2",
+      "latency_s": 28.485930786991958,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        23.61395137285037,
+        6.237351072989677,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 48
+    }
+  ]
+}

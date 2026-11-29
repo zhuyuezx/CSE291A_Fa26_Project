@@ -1,0 +1,4715 @@
+{
+  "purpose": "prior learning and development only; never final evaluation",
+  "seed": 2601125,
+  "split": "train",
+  "target_unique_ids": 1000,
+  "already_measured_ids": 334,
+  "new_measurement_count": 666,
+  "target_classes": {
+    "rag_short": 80,
+    "knowledge": 130,
+    "math": 150,
+    "code": 150,
+    "instruct": 100,
+    "chat": 150,
+    "rag_multihop": 60,
+    "rag_long": 60,
+    "summ": 50,
+    "tool": 70
+  },
+  "achieved_classes": {
+    "chat": 150,
+    "math": 150,
+    "rag_long": 60,
+    "code": 150,
+    "tool": 70,
+    "summ": 50,
+    "knowledge": 130,
+    "instruct": 100,
+    "rag_short": 80,
+    "rag_multihop": 60
+  },
+  "dataset_sha256": "9889fd8337c80d66cbe63a058e62fa6163aff725651108176b836bcdc588b871",
+  "source_measurements": "models\\phase2\\fengfei-dispatch-400-20261124-matched\\training",
+  "hardware": {
+    "C1": {
+      "prefill_tps": 90.03990020105248,
+      "decode_tps": 22.03021096447995,
+      "health_rtt_s": 0.0012747859946102835
+    },
+    "C2": {
+      "prefill_tps": 142.88163580616092,
+      "decode_tps": 10.260766028891112,
+      "health_rtt_s": 0.002163787001336459
+    },
+    "C3": {
+      "prefill_tps": 100.30321483686626,
+      "decode_tps": 28.883486039731864,
+      "health_rtt_s": 0.0013403620032477193
+    }
+  },
+  "new_requests": [
+    {
+      "request_id": 0,
+      "id": "madrylab/gsm8k-platinum:2dd740275c03",
+      "class": "math",
+      "prompt_tokens": 76,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 1,
+      "id": "mbpp-sanitized:164",
+      "class": "code",
+      "prompt_tokens": 82,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 2,
+      "id": "openai/openai_humaneval:HumanEval/111",
+      "class": "code",
+      "prompt_tokens": 172,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 3,
+      "id": "mbpp-sanitized:421",
+      "class": "code",
+      "prompt_tokens": 117,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 4,
+      "id": "mmlu-redux-2.0:astronomy:57cb898e75",
+      "class": "knowledge",
+      "prompt_tokens": 89,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 5,
+      "id": "dgslibisey/MuSiQue:2hop__61714_42553",
+      "class": "rag_long",
+      "prompt_tokens": 3147,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 6,
+      "id": "mmlu-redux-2.0:college_biology:0bfadc3081",
+      "class": "knowledge",
+      "prompt_tokens": 86,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 7,
+      "id": "mmlu-redux-2.0:business_ethics:ae389f1b4a",
+      "class": "knowledge",
+      "prompt_tokens": 83,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 8,
+      "id": "allenai/WildChat-1M:45d078b2700e932d884ab4ab73b17a4a",
+      "class": "chat",
+      "prompt_tokens": 38,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 9,
+      "id": "mbpp-sanitized:135",
+      "class": "code",
+      "prompt_tokens": 69,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 10,
+      "id": "openai/openai_humaneval:HumanEval/38",
+      "class": "code",
+      "prompt_tokens": 182,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 11,
+      "id": "madrylab/gsm8k-platinum:c0405759bbcc",
+      "class": "math",
+      "prompt_tokens": 89,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 12,
+      "id": "mmlu-redux-2.0:college_mathematics:9eda93cac0",
+      "class": "knowledge",
+      "prompt_tokens": 51,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 13,
+      "id": "platinum-bench/hotpotqa:5a88b3b4554299206df2b336",
+      "class": "rag_multihop",
+      "prompt_tokens": 214,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 14,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_182",
+      "class": "tool",
+      "prompt_tokens": 273,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 15,
+      "id": "allenai/WildChat-1M:6622f121be07688d396d00ede01ccb56",
+      "class": "chat",
+      "prompt_tokens": 24,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 16,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_357",
+      "class": "tool",
+      "prompt_tokens": 216,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 17,
+      "id": "platinum-bench/squad:5725cbb289a1e219009abed2",
+      "class": "rag_short",
+      "prompt_tokens": 296,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 18,
+      "id": "allenai/WildChat-1M:9a41830a657ca40c43da11028d1f44f2",
+      "class": "chat",
+      "prompt_tokens": 20,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 19,
+      "id": "dgslibisey/MuSiQue:3hop1__818422_160545_34754",
+      "class": "rag_long",
+      "prompt_tokens": 2264,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 20,
+      "id": "mbpp-sanitized:295",
+      "class": "code",
+      "prompt_tokens": 61,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 21,
+      "id": "madrylab/gsm8k-platinum:774c1c5fa1aa",
+      "class": "math",
+      "prompt_tokens": 117,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 22,
+      "id": "madrylab/gsm8k-platinum:430856661920",
+      "class": "math",
+      "prompt_tokens": 73,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 23,
+      "id": "openai/openai_humaneval:HumanEval/104",
+      "class": "code",
+      "prompt_tokens": 135,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 24,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_161",
+      "class": "tool",
+      "prompt_tokens": 273,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 25,
+      "id": "allenai/WildChat-1M:b057bcb6a57e089da715d3787c2f7e1e",
+      "class": "chat",
+      "prompt_tokens": 43,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 26,
+      "id": "google/IFEval:2374",
+      "class": "instruct",
+      "prompt_tokens": 32,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 27,
+      "id": "mmlu-redux-2.0:moral_disputes:197f94f7dd",
+      "class": "knowledge",
+      "prompt_tokens": 70,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 28,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/1622.json",
+      "class": "math",
+      "prompt_tokens": 58,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 29,
+      "id": "openai/openai_humaneval:HumanEval/72",
+      "class": "code",
+      "prompt_tokens": 251,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 30,
+      "id": "platinum-bench/hotpotqa:5ab31864554299233954ff06",
+      "class": "rag_multihop",
+      "prompt_tokens": 308,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 31,
+      "id": "allenai/WildChat-1M:6a878e5231852a6e5500f149e7b5b1f8",
+      "class": "chat",
+      "prompt_tokens": 1035,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 32,
+      "id": "google/IFEval:1005",
+      "class": "instruct",
+      "prompt_tokens": 39,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 33,
+      "id": "madrylab/gsm8k-platinum:9247d512e578",
+      "class": "math",
+      "prompt_tokens": 60,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 34,
+      "id": "platinum-bench/squad:57096f37200fba1400367fe5",
+      "class": "rag_short",
+      "prompt_tokens": 219,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 35,
+      "id": "dgslibisey/MuSiQue:2hop__35173_17335",
+      "class": "rag_long",
+      "prompt_tokens": 2964,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 36,
+      "id": "mmlu-redux-2.0:world_religions:7294736e7d",
+      "class": "knowledge",
+      "prompt_tokens": 50,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 37,
+      "id": "HuggingFaceH4/MATH-500:test/geometry/248.json",
+      "class": "math",
+      "prompt_tokens": 201,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 38,
+      "id": "allenai/WildChat-1M:5711c6fa5426b7cbc1b610e57e324a5d",
+      "class": "chat",
+      "prompt_tokens": 11,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 39,
+      "id": "allenai/WildChat-1M:88b819cf4f7376d1667866f41efc034f",
+      "class": "chat",
+      "prompt_tokens": 28,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 40,
+      "id": "platinum-bench/squad:5ad3bb12604f3c001a3feeb9",
+      "class": "rag_short",
+      "prompt_tokens": 226,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 41,
+      "id": "mmlu-redux-2.0:clinical_knowledge:02845b7192",
+      "class": "knowledge",
+      "prompt_tokens": 65,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 42,
+      "id": "madrylab/gsm8k-platinum:017cd46ae459",
+      "class": "math",
+      "prompt_tokens": 67,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 43,
+      "id": "platinum-bench/hotpotqa:5ae617285542996de7b71b4c",
+      "class": "rag_multihop",
+      "prompt_tokens": 195,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 44,
+      "id": "dgslibisey/MuSiQue:2hop__46550_85990",
+      "class": "rag_long",
+      "prompt_tokens": 2428,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 45,
+      "id": "mmlu-redux-2.0:global_facts:763bec8142",
+      "class": "knowledge",
+      "prompt_tokens": 62,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 46,
+      "id": "abisee/cnn_dailymail:ac31de65be34fd73a624df0f60c5a813ed435fbd",
+      "class": "summ",
+      "prompt_tokens": 380,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 47,
+      "id": "platinum-bench/squad:5a836273e60761001a2eb640",
+      "class": "rag_short",
+      "prompt_tokens": 337,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 48,
+      "id": "allenai/WildChat-1M:9d40fd7282666cd8bb163823da8fcf53",
+      "class": "chat",
+      "prompt_tokens": 16,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 49,
+      "id": "mmlu-redux-2.0:moral_scenarios:f51aa148d2",
+      "class": "knowledge",
+      "prompt_tokens": 110,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 50,
+      "id": "openai/openai_humaneval:HumanEval/113",
+      "class": "code",
+      "prompt_tokens": 202,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 51,
+      "id": "madrylab/gsm8k-platinum:6960993e5c19",
+      "class": "math",
+      "prompt_tokens": 74,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 52,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/518.json",
+      "class": "math",
+      "prompt_tokens": 99,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 53,
+      "id": "HuggingFaceH4/MATH-500:test/counting_and_probability/525.json",
+      "class": "math",
+      "prompt_tokens": 69,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 54,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_51",
+      "class": "tool",
+      "prompt_tokens": 298,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 55,
+      "id": "abisee/cnn_dailymail:9cb56461a966d49cc5c4c9acc91c565278ac7de4",
+      "class": "summ",
+      "prompt_tokens": 906,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 56,
+      "id": "mmlu-redux-2.0:high_school_us_history:a1362930e3",
+      "class": "knowledge",
+      "prompt_tokens": 320,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 57,
+      "id": "mmlu-redux-2.0:marketing:2e3036fabb",
+      "class": "knowledge",
+      "prompt_tokens": 52,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 58,
+      "id": "abisee/cnn_dailymail:e82fd60b8e06755184e0bd8add6967600b6788f1",
+      "class": "summ",
+      "prompt_tokens": 1179,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 59,
+      "id": "mmlu-redux-2.0:us_foreign_policy:9ccc8989dd",
+      "class": "knowledge",
+      "prompt_tokens": 99,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 60,
+      "id": "mmlu-redux-2.0:professional_medicine:0202891627",
+      "class": "knowledge",
+      "prompt_tokens": 231,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 61,
+      "id": "madrylab/gsm8k-platinum:527c018d8189",
+      "class": "math",
+      "prompt_tokens": 62,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 62,
+      "id": "platinum-bench/squad:5ad3b08b604f3c001a3fecb5",
+      "class": "rag_short",
+      "prompt_tokens": 287,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 63,
+      "id": "mmlu-redux-2.0:marketing:5c789c475d",
+      "class": "knowledge",
+      "prompt_tokens": 55,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 64,
+      "id": "platinum-bench/hotpotqa:5ab3bfd3554299233954ff99",
+      "class": "rag_multihop",
+      "prompt_tokens": 454,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 65,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_16",
+      "class": "tool",
+      "prompt_tokens": 252,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 66,
+      "id": "abisee/cnn_dailymail:363400cf3904a7e32171733c28f42218340161d9",
+      "class": "summ",
+      "prompt_tokens": 1118,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 67,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_211",
+      "class": "tool",
+      "prompt_tokens": 321,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 68,
+      "id": "abisee/cnn_dailymail:1801a0ff362d31d23f53f302e7d54f0e9c90d3c4",
+      "class": "summ",
+      "prompt_tokens": 1129,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 69,
+      "id": "google/IFEval:3595",
+      "class": "instruct",
+      "prompt_tokens": 21,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 70,
+      "id": "mmlu-redux-2.0:high_school_chemistry:513bd07e23",
+      "class": "knowledge",
+      "prompt_tokens": 107,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 71,
+      "id": "madrylab/gsm8k-platinum:f3f566cd8705",
+      "class": "math",
+      "prompt_tokens": 112,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 72,
+      "id": "mmlu-redux-2.0:international_law:88f9e0d585",
+      "class": "knowledge",
+      "prompt_tokens": 122,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 73,
+      "id": "openai/openai_humaneval:HumanEval/36",
+      "class": "code",
+      "prompt_tokens": 101,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 74,
+      "id": "allenai/WildChat-1M:f4e33944d0a9e5db69972617aeaa7616",
+      "class": "chat",
+      "prompt_tokens": 500,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 75,
+      "id": "google/IFEval:209",
+      "class": "instruct",
+      "prompt_tokens": 24,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 76,
+      "id": "mbpp-sanitized:83",
+      "class": "code",
+      "prompt_tokens": 81,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 77,
+      "id": "HuggingFaceH4/MATH-500:test/counting_and_probability/159.json",
+      "class": "math",
+      "prompt_tokens": 77,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 78,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/2066.json",
+      "class": "math",
+      "prompt_tokens": 97,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 79,
+      "id": "HuggingFaceH4/MATH-500:test/geometry/465.json",
+      "class": "math",
+      "prompt_tokens": 306,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 80,
+      "id": "mbpp-sanitized:74",
+      "class": "code",
+      "prompt_tokens": 101,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 81,
+      "id": "allenai/WildChat-1M:90e6623a254a7cec3d82a43eb22cd59b",
+      "class": "chat",
+      "prompt_tokens": 58,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 82,
+      "id": "google/IFEval:3425",
+      "class": "instruct",
+      "prompt_tokens": 27,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 83,
+      "id": "google/IFEval:3386",
+      "class": "instruct",
+      "prompt_tokens": 56,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 84,
+      "id": "mmlu-redux-2.0:computer_security:c2549a99d3",
+      "class": "knowledge",
+      "prompt_tokens": 207,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 85,
+      "id": "openai/openai_humaneval:HumanEval/125",
+      "class": "code",
+      "prompt_tokens": 157,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 86,
+      "id": "mmlu-redux-2.0:college_computer_science:bca5da6cc8",
+      "class": "knowledge",
+      "prompt_tokens": 108,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 87,
+      "id": "platinum-bench/squad:5705eee952bb8914006896df",
+      "class": "rag_short",
+      "prompt_tokens": 215,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 88,
+      "id": "platinum-bench/squad:5a668682f038b7001ab0bf51",
+      "class": "rag_short",
+      "prompt_tokens": 811,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 89,
+      "id": "google/IFEval:1739",
+      "class": "instruct",
+      "prompt_tokens": 97,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 90,
+      "id": "dgslibisey/MuSiQue:3hop1__365934_87694_124169",
+      "class": "rag_long",
+      "prompt_tokens": 2685,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 91,
+      "id": "dgslibisey/MuSiQue:2hop__50936_90973",
+      "class": "rag_long",
+      "prompt_tokens": 2634,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 92,
+      "id": "openai/openai_humaneval:HumanEval/20",
+      "class": "code",
+      "prompt_tokens": 184,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 93,
+      "id": "mmlu-redux-2.0:nutrition:c218526f49",
+      "class": "knowledge",
+      "prompt_tokens": 69,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 94,
+      "id": "mbpp-sanitized:310",
+      "class": "code",
+      "prompt_tokens": 120,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 95,
+      "id": "platinum-bench/hotpotqa:5ab5c263554299488d4d9a18",
+      "class": "rag_multihop",
+      "prompt_tokens": 264,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 96,
+      "id": "platinum-bench/squad:5ad0322877cf76001a686dfe",
+      "class": "rag_short",
+      "prompt_tokens": 199,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 97,
+      "id": "dgslibisey/MuSiQue:2hop__590631_110882",
+      "class": "rag_long",
+      "prompt_tokens": 2639,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 98,
+      "id": "mmlu-redux-2.0:college_chemistry:d7faa1c203",
+      "class": "knowledge",
+      "prompt_tokens": 71,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 99,
+      "id": "allenai/WildChat-1M:57c8829566e68e044a1f3ea3c17e60a9",
+      "class": "chat",
+      "prompt_tokens": 9,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 100,
+      "id": "mmlu-redux-2.0:global_facts:25a075a6b7",
+      "class": "knowledge",
+      "prompt_tokens": 69,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 101,
+      "id": "mmlu-redux-2.0:professional_medicine:78bb33133d",
+      "class": "knowledge",
+      "prompt_tokens": 136,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 102,
+      "id": "mbpp-sanitized:442",
+      "class": "code",
+      "prompt_tokens": 169,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 103,
+      "id": "allenai/WildChat-1M:f05f28dbba9865c519086a5122fe7d09",
+      "class": "chat",
+      "prompt_tokens": 4,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 104,
+      "id": "openai/openai_humaneval:HumanEval/115",
+      "class": "code",
+      "prompt_tokens": 352,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 105,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/1113.json",
+      "class": "math",
+      "prompt_tokens": 41,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 106,
+      "id": "allenai/WildChat-1M:f47922aa49cd3f4fcd906e0c26ddb1db",
+      "class": "chat",
+      "prompt_tokens": 12,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 107,
+      "id": "platinum-bench/hotpotqa:5ab341f755429969a97a8114",
+      "class": "rag_multihop",
+      "prompt_tokens": 289,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 108,
+      "id": "google/IFEval:1128",
+      "class": "instruct",
+      "prompt_tokens": 45,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 109,
+      "id": "platinum-bench/squad:56de10b44396321400ee2594",
+      "class": "rag_short",
+      "prompt_tokens": 282,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 110,
+      "id": "HuggingFaceH4/MATH-500:test/counting_and_probability/731.json",
+      "class": "math",
+      "prompt_tokens": 202,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 111,
+      "id": "mmlu-redux-2.0:abstract_algebra:affff7aa77",
+      "class": "knowledge",
+      "prompt_tokens": 63,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 112,
+      "id": "allenai/WildChat-1M:cf33040b982625b73fea7f27e7f16d19",
+      "class": "chat",
+      "prompt_tokens": 14,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 113,
+      "id": "abisee/cnn_dailymail:faf1d451489b43676734ea706926885bbbedfce3",
+      "class": "summ",
+      "prompt_tokens": 1551,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 114,
+      "id": "google/IFEval:1634",
+      "class": "instruct",
+      "prompt_tokens": 36,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 115,
+      "id": "mmlu-redux-2.0:high_school_government_and_politics:6c866a45c2",
+      "class": "knowledge",
+      "prompt_tokens": 59,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 116,
+      "id": "allenai/WildChat-1M:bab44dda5ebd33d7cb123e71c4739db8",
+      "class": "chat",
+      "prompt_tokens": 67,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 117,
+      "id": "mbpp-sanitized:287",
+      "class": "code",
+      "prompt_tokens": 79,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 118,
+      "id": "madrylab/gsm8k-platinum:4afdb220fb41",
+      "class": "math",
+      "prompt_tokens": 127,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 119,
+      "id": "madrylab/gsm8k-platinum:8c8a10a1bc30",
+      "class": "math",
+      "prompt_tokens": 57,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 120,
+      "id": "platinum-bench/hotpotqa:5ab207f65542993be8fa98b8",
+      "class": "rag_multihop",
+      "prompt_tokens": 151,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 121,
+      "id": "mmlu-redux-2.0:conceptual_physics:a8e90dfc1c",
+      "class": "knowledge",
+      "prompt_tokens": 80,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 122,
+      "id": "platinum-bench/hotpotqa:5ae0bc185542993d6555ec29",
+      "class": "rag_multihop",
+      "prompt_tokens": 307,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 123,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_108",
+      "class": "tool",
+      "prompt_tokens": 275,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 124,
+      "id": "openai/openai_humaneval:HumanEval/47",
+      "class": "code",
+      "prompt_tokens": 97,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 125,
+      "id": "platinum-bench/squad:5a38d4b9a4b263001a8c194b",
+      "class": "rag_short",
+      "prompt_tokens": 346,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 126,
+      "id": "google/IFEval:1012",
+      "class": "instruct",
+      "prompt_tokens": 77,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 127,
+      "id": "dgslibisey/MuSiQue:3hop1__539312_744503_34754",
+      "class": "rag_long",
+      "prompt_tokens": 2707,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 128,
+      "id": "mmlu-redux-2.0:high_school_computer_science:22ee16cb75",
+      "class": "knowledge",
+      "prompt_tokens": 121,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 129,
+      "id": "madrylab/gsm8k-platinum:fbbff52f4fac",
+      "class": "math",
+      "prompt_tokens": 78,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 130,
+      "id": "mbpp-sanitized:238",
+      "class": "code",
+      "prompt_tokens": 77,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 131,
+      "id": "mbpp-sanitized:404",
+      "class": "code",
+      "prompt_tokens": 65,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 132,
+      "id": "HuggingFaceH4/MATH-500:test/number_theory/488.json",
+      "class": "math",
+      "prompt_tokens": 75,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 133,
+      "id": "mmlu-redux-2.0:jurisprudence:d8c5b0edb7",
+      "class": "knowledge",
+      "prompt_tokens": 77,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 134,
+      "id": "mmlu-redux-2.0:college_mathematics:afe426020a",
+      "class": "knowledge",
+      "prompt_tokens": 128,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 135,
+      "id": "platinum-bench/squad:5ad24f27d7d075001a428c8b",
+      "class": "rag_short",
+      "prompt_tokens": 248,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 136,
+      "id": "madrylab/gsm8k-platinum:78265c30b969",
+      "class": "math",
+      "prompt_tokens": 97,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 137,
+      "id": "openai/openai_humaneval:HumanEval/73",
+      "class": "code",
+      "prompt_tokens": 173,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 138,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/1791.json",
+      "class": "math",
+      "prompt_tokens": 131,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 139,
+      "id": "google/IFEval:2245",
+      "class": "instruct",
+      "prompt_tokens": 84,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 140,
+      "id": "google/IFEval:2230",
+      "class": "instruct",
+      "prompt_tokens": 67,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 141,
+      "id": "dgslibisey/MuSiQue:2hop__20268_42004",
+      "class": "rag_long",
+      "prompt_tokens": 2506,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 142,
+      "id": "abisee/cnn_dailymail:ea1bd272961b5e13dc673aebc363687c6e24683a",
+      "class": "summ",
+      "prompt_tokens": 1746,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 143,
+      "id": "google/IFEval:1928",
+      "class": "instruct",
+      "prompt_tokens": 65,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 144,
+      "id": "mmlu-redux-2.0:college_computer_science:adbe2745eb",
+      "class": "knowledge",
+      "prompt_tokens": 72,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 145,
+      "id": "mmlu-redux-2.0:high_school_geography:69c4e7af52",
+      "class": "knowledge",
+      "prompt_tokens": 45,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 146,
+      "id": "platinum-bench/hotpotqa:5ab234c65542993be8fa98c6",
+      "class": "rag_multihop",
+      "prompt_tokens": 353,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 147,
+      "id": "mmlu-redux-2.0:college_medicine:6bb9255f05",
+      "class": "knowledge",
+      "prompt_tokens": 65,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 148,
+      "id": "platinum-bench/squad:571cd703dd7acb1400e4c185",
+      "class": "rag_short",
+      "prompt_tokens": 195,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 149,
+      "id": "madrylab/gsm8k-platinum:187ee42f287b",
+      "class": "math",
+      "prompt_tokens": 118,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 150,
+      "id": "mmlu-redux-2.0:high_school_biology:acae9c331e",
+      "class": "knowledge",
+      "prompt_tokens": 158,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 151,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_123",
+      "class": "tool",
+      "prompt_tokens": 365,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 152,
+      "id": "google/IFEval:1377",
+      "class": "instruct",
+      "prompt_tokens": 88,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 153,
+      "id": "dgslibisey/MuSiQue:3hop1__791757_15840_36014",
+      "class": "rag_long",
+      "prompt_tokens": 2683,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 154,
+      "id": "openai/openai_humaneval:HumanEval/68",
+      "class": "code",
+      "prompt_tokens": 349,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 155,
+      "id": "madrylab/gsm8k-platinum:50c8c672c448",
+      "class": "math",
+      "prompt_tokens": 67,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 156,
+      "id": "abisee/cnn_dailymail:1cacbd50703df4d916d3fca300c367af87dd5983",
+      "class": "summ",
+      "prompt_tokens": 483,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 157,
+      "id": "mmlu-redux-2.0:professional_law:92485b47f1",
+      "class": "knowledge",
+      "prompt_tokens": 103,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 158,
+      "id": "google/IFEval:2997",
+      "class": "instruct",
+      "prompt_tokens": 39,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 159,
+      "id": "allenai/WildChat-1M:c45f2f1b584f1367f8fcfa945d675292",
+      "class": "chat",
+      "prompt_tokens": 13,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 160,
+      "id": "mmlu-redux-2.0:college_medicine:b29b6eab8c",
+      "class": "knowledge",
+      "prompt_tokens": 66,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 161,
+      "id": "allenai/WildChat-1M:4307daed2ad5f79652034d017e16d37a",
+      "class": "chat",
+      "prompt_tokens": 148,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 162,
+      "id": "mmlu-redux-2.0:abstract_algebra:eecd6566e0",
+      "class": "knowledge",
+      "prompt_tokens": 98,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 163,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/1014.json",
+      "class": "math",
+      "prompt_tokens": 54,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 164,
+      "id": "dgslibisey/MuSiQue:3hop2__569322_223623_162182",
+      "class": "rag_long",
+      "prompt_tokens": 2527,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 165,
+      "id": "mbpp-sanitized:247",
+      "class": "code",
+      "prompt_tokens": 86,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 166,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_320",
+      "class": "tool",
+      "prompt_tokens": 259,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 167,
+      "id": "platinum-bench/squad:572982e66aef051400154f95",
+      "class": "rag_short",
+      "prompt_tokens": 287,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 168,
+      "id": "mbpp-sanitized:433",
+      "class": "code",
+      "prompt_tokens": 115,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 169,
+      "id": "allenai/WildChat-1M:5ce80c185e698ce21f80973b18c0824e",
+      "class": "chat",
+      "prompt_tokens": 12,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 170,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/1044.json",
+      "class": "math",
+      "prompt_tokens": 848,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 171,
+      "id": "allenai/WildChat-1M:4202e47852e75ba698adb8da15a202ea",
+      "class": "chat",
+      "prompt_tokens": 3,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 172,
+      "id": "abisee/cnn_dailymail:837d01a330fd53250a8b182276f0a41287714c52",
+      "class": "summ",
+      "prompt_tokens": 556,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 173,
+      "id": "openai/openai_humaneval:HumanEval/51",
+      "class": "code",
+      "prompt_tokens": 150,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 174,
+      "id": "mmlu-redux-2.0:high_school_european_history:9edf383fdf",
+      "class": "knowledge",
+      "prompt_tokens": 241,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 175,
+      "id": "google/IFEval:2404",
+      "class": "instruct",
+      "prompt_tokens": 37,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 176,
+      "id": "dgslibisey/MuSiQue:3hop1__379231_40769_64047",
+      "class": "rag_long",
+      "prompt_tokens": 2534,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 177,
+      "id": "mmlu-redux-2.0:management:6e3580d295",
+      "class": "knowledge",
+      "prompt_tokens": 44,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 178,
+      "id": "HuggingFaceH4/MATH-500:test/precalculus/695.json",
+      "class": "math",
+      "prompt_tokens": 53,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 179,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/378.json",
+      "class": "math",
+      "prompt_tokens": 228,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 180,
+      "id": "mbpp-sanitized:99",
+      "class": "code",
+      "prompt_tokens": 89,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 181,
+      "id": "madrylab/gsm8k-platinum:c865b98a9e13",
+      "class": "math",
+      "prompt_tokens": 78,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 182,
+      "id": "google/IFEval:1480",
+      "class": "instruct",
+      "prompt_tokens": 47,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 183,
+      "id": "HuggingFaceH4/MATH-500:test/geometry/283.json",
+      "class": "math",
+      "prompt_tokens": 286,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 184,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/2046.json",
+      "class": "math",
+      "prompt_tokens": 40,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 185,
+      "id": "platinum-bench/squad:5a2ed246a83784001a7d24e3",
+      "class": "rag_short",
+      "prompt_tokens": 349,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 186,
+      "id": "openai/openai_humaneval:HumanEval/42",
+      "class": "code",
+      "prompt_tokens": 131,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 187,
+      "id": "dgslibisey/MuSiQue:2hop__61318_362941",
+      "class": "rag_long",
+      "prompt_tokens": 3254,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 188,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_307",
+      "class": "tool",
+      "prompt_tokens": 272,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 189,
+      "id": "mmlu-redux-2.0:logical_fallacies:7050564ce7",
+      "class": "knowledge",
+      "prompt_tokens": 85,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 190,
+      "id": "google/IFEval:1153",
+      "class": "instruct",
+      "prompt_tokens": 29,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 191,
+      "id": "mmlu-redux-2.0:college_mathematics:2c24410fe7",
+      "class": "knowledge",
+      "prompt_tokens": 98,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 192,
+      "id": "platinum-bench/squad:571cdcb85efbb31900334e0e",
+      "class": "rag_short",
+      "prompt_tokens": 331,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 193,
+      "id": "google/IFEval:322",
+      "class": "instruct",
+      "prompt_tokens": 59,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 194,
+      "id": "mbpp-sanitized:88",
+      "class": "code",
+      "prompt_tokens": 220,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 195,
+      "id": "mmlu-redux-2.0:public_relations:7a1d0deff0",
+      "class": "knowledge",
+      "prompt_tokens": 62,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 196,
+      "id": "mbpp-sanitized:242",
+      "class": "code",
+      "prompt_tokens": 63,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 197,
+      "id": "mbpp-sanitized:239",
+      "class": "code",
+      "prompt_tokens": 120,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 198,
+      "id": "platinum-bench/hotpotqa:5a739ef955429978a71e904b",
+      "class": "rag_multihop",
+      "prompt_tokens": 261,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 199,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/1640.json",
+      "class": "math",
+      "prompt_tokens": 53,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 200,
+      "id": "openai/openai_humaneval:HumanEval/163",
+      "class": "code",
+      "prompt_tokens": 125,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 201,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/977.json",
+      "class": "math",
+      "prompt_tokens": 47,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 202,
+      "id": "madrylab/gsm8k-platinum:fed65b401673",
+      "class": "math",
+      "prompt_tokens": 117,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 203,
+      "id": "mbpp-sanitized:300",
+      "class": "code",
+      "prompt_tokens": 128,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 204,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/297.json",
+      "class": "math",
+      "prompt_tokens": 60,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 205,
+      "id": "mbpp-sanitized:90",
+      "class": "code",
+      "prompt_tokens": 77,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 206,
+      "id": "madrylab/gsm8k-platinum:e26b80ff38d6",
+      "class": "math",
+      "prompt_tokens": 82,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 207,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/207.json",
+      "class": "math",
+      "prompt_tokens": 73,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 208,
+      "id": "abisee/cnn_dailymail:922d5c5e082da055def1b1253ef1fd351769b4d7",
+      "class": "summ",
+      "prompt_tokens": 304,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 209,
+      "id": "abisee/cnn_dailymail:eeaadebf0fc8512031f7b509b236024fd8e7060e",
+      "class": "summ",
+      "prompt_tokens": 1368,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 210,
+      "id": "dgslibisey/MuSiQue:3hop1__36497_78276_68042",
+      "class": "rag_long",
+      "prompt_tokens": 3463,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 211,
+      "id": "platinum-bench/hotpotqa:5ae361605542994393b9e69b",
+      "class": "rag_multihop",
+      "prompt_tokens": 217,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 212,
+      "id": "google/IFEval:1566",
+      "class": "instruct",
+      "prompt_tokens": 36,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 213,
+      "id": "mmlu-redux-2.0:high_school_chemistry:1206f6dafb",
+      "class": "knowledge",
+      "prompt_tokens": 160,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 214,
+      "id": "madrylab/gsm8k-platinum:1cdba4980506",
+      "class": "math",
+      "prompt_tokens": 78,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 215,
+      "id": "openai/openai_humaneval:HumanEval/92",
+      "class": "code",
+      "prompt_tokens": 152,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 216,
+      "id": "openai/openai_humaneval:HumanEval/128",
+      "class": "code",
+      "prompt_tokens": 139,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 217,
+      "id": "platinum-bench/hotpotqa:5a86399e5542994775f60733",
+      "class": "rag_multihop",
+      "prompt_tokens": 244,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 218,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_81",
+      "class": "tool",
+      "prompt_tokens": 250,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 219,
+      "id": "mbpp-sanitized:265",
+      "class": "code",
+      "prompt_tokens": 256,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 220,
+      "id": "platinum-bench/hotpotqa:5ae361805542992e3233c3c9",
+      "class": "rag_multihop",
+      "prompt_tokens": 278,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 221,
+      "id": "allenai/WildChat-1M:9b5a95baaba1681cbb98b2eb9747cb4a",
+      "class": "chat",
+      "prompt_tokens": 74,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 222,
+      "id": "platinum-bench/hotpotqa:5a8d0be85542994ba4e3dbb2",
+      "class": "rag_multihop",
+      "prompt_tokens": 335,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 223,
+      "id": "google/IFEval:2921",
+      "class": "instruct",
+      "prompt_tokens": 49,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 224,
+      "id": "openai/openai_humaneval:HumanEval/137",
+      "class": "code",
+      "prompt_tokens": 160,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 225,
+      "id": "dgslibisey/MuSiQue:2hop__596188_297986",
+      "class": "rag_long",
+      "prompt_tokens": 2340,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 226,
+      "id": "platinum-bench/squad:5acf941b77cf76001a685331",
+      "class": "rag_short",
+      "prompt_tokens": 185,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 227,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/874.json",
+      "class": "math",
+      "prompt_tokens": 257,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 228,
+      "id": "mmlu-redux-2.0:nutrition:eabe3a0a54",
+      "class": "knowledge",
+      "prompt_tokens": 50,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 229,
+      "id": "dgslibisey/MuSiQue:3hop1__831162_831637_91775",
+      "class": "rag_long",
+      "prompt_tokens": 2170,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 230,
+      "id": "google/IFEval:2653",
+      "class": "instruct",
+      "prompt_tokens": 62,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 231,
+      "id": "platinum-bench/squad:5ad031ef77cf76001a686df5",
+      "class": "rag_short",
+      "prompt_tokens": 209,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 232,
+      "id": "allenai/WildChat-1M:bd3314d3ac207bd7870a8c0c26754243",
+      "class": "chat",
+      "prompt_tokens": 347,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 233,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_128",
+      "class": "tool",
+      "prompt_tokens": 242,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 234,
+      "id": "madrylab/gsm8k-platinum:6526d320ee93",
+      "class": "math",
+      "prompt_tokens": 91,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 235,
+      "id": "openai/openai_humaneval:HumanEval/134",
+      "class": "code",
+      "prompt_tokens": 154,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 236,
+      "id": "mbpp-sanitized:260",
+      "class": "code",
+      "prompt_tokens": 73,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 237,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/1143.json",
+      "class": "math",
+      "prompt_tokens": 59,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 238,
+      "id": "dgslibisey/MuSiQue:3hop1__847420_720378_15538",
+      "class": "rag_long",
+      "prompt_tokens": 2442,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 239,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_220",
+      "class": "tool",
+      "prompt_tokens": 313,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 240,
+      "id": "platinum-bench/squad:5730ab63396df91900096264",
+      "class": "rag_short",
+      "prompt_tokens": 261,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 241,
+      "id": "openai/openai_humaneval:HumanEval/31",
+      "class": "code",
+      "prompt_tokens": 127,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 242,
+      "id": "allenai/WildChat-1M:8dcd59341b63e06eaa608998c701b77c",
+      "class": "chat",
+      "prompt_tokens": 26,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 243,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/1072.json",
+      "class": "math",
+      "prompt_tokens": 65,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 244,
+      "id": "platinum-bench/squad:5ad3ff1b604f3c001a3ffc73",
+      "class": "rag_short",
+      "prompt_tokens": 172,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 245,
+      "id": "allenai/WildChat-1M:30a720d99e6346c2bda5761354295606",
+      "class": "chat",
+      "prompt_tokens": 11,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 246,
+      "id": "dgslibisey/MuSiQue:3hop1__64957_87694_124169",
+      "class": "rag_long",
+      "prompt_tokens": 2182,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 247,
+      "id": "allenai/WildChat-1M:a8f135a8cffdc1144c53dbe7c39ed1d7",
+      "class": "chat",
+      "prompt_tokens": 25,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 248,
+      "id": "platinum-bench/squad:5a25f133c93d92001a400353",
+      "class": "rag_short",
+      "prompt_tokens": 191,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 249,
+      "id": "mbpp-sanitized:422",
+      "class": "code",
+      "prompt_tokens": 81,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 250,
+      "id": "google/IFEval:2164",
+      "class": "instruct",
+      "prompt_tokens": 74,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 251,
+      "id": "mmlu-redux-2.0:high_school_microeconomics:9c1a07dca9",
+      "class": "knowledge",
+      "prompt_tokens": 124,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 252,
+      "id": "platinum-bench/squad:5ad406e9604f3c001a3ffe81",
+      "class": "rag_short",
+      "prompt_tokens": 351,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 253,
+      "id": "openai/openai_humaneval:HumanEval/54",
+      "class": "code",
+      "prompt_tokens": 161,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 254,
+      "id": "platinum-bench/hotpotqa:5a72dcb45542992359bc31af",
+      "class": "rag_multihop",
+      "prompt_tokens": 242,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 255,
+      "id": "mbpp-sanitized:95",
+      "class": "code",
+      "prompt_tokens": 103,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 256,
+      "id": "platinum-bench/hotpotqa:5a88fc4255429938390d4019",
+      "class": "rag_multihop",
+      "prompt_tokens": 294,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 257,
+      "id": "mbpp-sanitized:227",
+      "class": "code",
+      "prompt_tokens": 80,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 258,
+      "id": "mmlu-redux-2.0:high_school_microeconomics:dc76a0f19b",
+      "class": "knowledge",
+      "prompt_tokens": 70,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 259,
+      "id": "mmlu-redux-2.0:high_school_us_history:d046e6b40c",
+      "class": "knowledge",
+      "prompt_tokens": 300,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 260,
+      "id": "allenai/WildChat-1M:24681b1fddbb10282c42ed2a128e44c1",
+      "class": "chat",
+      "prompt_tokens": 2160,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 261,
+      "id": "platinum-bench/squad:572a02483f37b3190047864b",
+      "class": "rag_short",
+      "prompt_tokens": 227,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 262,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_366",
+      "class": "tool",
+      "prompt_tokens": 315,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 263,
+      "id": "allenai/WildChat-1M:a4ebf6a85bb13a0d78a25018526538d2",
+      "class": "chat",
+      "prompt_tokens": 190,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 264,
+      "id": "platinum-bench/hotpotqa:5ab9547755429970cfb8ea6c",
+      "class": "rag_multihop",
+      "prompt_tokens": 281,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 265,
+      "id": "dgslibisey/MuSiQue:3hop1__401538_132457_51423",
+      "class": "rag_long",
+      "prompt_tokens": 2311,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 266,
+      "id": "mmlu-redux-2.0:computer_security:f4113f9737",
+      "class": "knowledge",
+      "prompt_tokens": 80,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 267,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_301",
+      "class": "tool",
+      "prompt_tokens": 198,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 268,
+      "id": "platinum-bench/hotpotqa:5ae78f3b554299540e5a5608",
+      "class": "rag_multihop",
+      "prompt_tokens": 252,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 269,
+      "id": "google/IFEval:2118",
+      "class": "instruct",
+      "prompt_tokens": 39,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 270,
+      "id": "mmlu-redux-2.0:professional_psychology:f06d75815e",
+      "class": "knowledge",
+      "prompt_tokens": 43,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 271,
+      "id": "openai/openai_humaneval:HumanEval/11",
+      "class": "code",
+      "prompt_tokens": 99,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 272,
+      "id": "abisee/cnn_dailymail:7b6e3ef78add5d966f5421619401310fb100e613",
+      "class": "summ",
+      "prompt_tokens": 1259,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 273,
+      "id": "mmlu-redux-2.0:philosophy:4f6d64bceb",
+      "class": "knowledge",
+      "prompt_tokens": 128,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 274,
+      "id": "platinum-bench/squad:5a6cee244eec6b001a80a6e8",
+      "class": "rag_short",
+      "prompt_tokens": 186,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 275,
+      "id": "platinum-bench/hotpotqa:5a82fe5055429966c78a6ad3",
+      "class": "rag_multihop",
+      "prompt_tokens": 366,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 276,
+      "id": "dgslibisey/MuSiQue:4hop3__152056_698586_91248_54362",
+      "class": "rag_long",
+      "prompt_tokens": 2192,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 277,
+      "id": "abisee/cnn_dailymail:169f2f64514bd6b5d739e74d97eb1124fa0e0d33",
+      "class": "summ",
+      "prompt_tokens": 1184,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 278,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_322",
+      "class": "tool",
+      "prompt_tokens": 257,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 279,
+      "id": "platinum-bench/squad:5ad4faa45b96ef001a10a85a",
+      "class": "rag_short",
+      "prompt_tokens": 237,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 280,
+      "id": "mbpp-sanitized:128",
+      "class": "code",
+      "prompt_tokens": 88,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 281,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_56",
+      "class": "tool",
+      "prompt_tokens": 210,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 282,
+      "id": "mbpp-sanitized:69",
+      "class": "code",
+      "prompt_tokens": 98,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 283,
+      "id": "mbpp-sanitized:246",
+      "class": "code",
+      "prompt_tokens": 153,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 284,
+      "id": "dgslibisey/MuSiQue:3hop2__132957_133292_40768",
+      "class": "rag_long",
+      "prompt_tokens": 2630,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 285,
+      "id": "openai/openai_humaneval:HumanEval/62",
+      "class": "code",
+      "prompt_tokens": 129,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 286,
+      "id": "google/IFEval:3414",
+      "class": "instruct",
+      "prompt_tokens": 36,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 287,
+      "id": "allenai/WildChat-1M:56e06072c2f3e197c6d8aefe6c483b5d",
+      "class": "chat",
+      "prompt_tokens": 681,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 288,
+      "id": "allenai/WildChat-1M:7894733588cf44a056d8594efafab8ba",
+      "class": "chat",
+      "prompt_tokens": 8,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 289,
+      "id": "dgslibisey/MuSiQue:3hop1__857_846_7821",
+      "class": "rag_long",
+      "prompt_tokens": 2771,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 290,
+      "id": "mmlu-redux-2.0:high_school_psychology:468b634dc0",
+      "class": "knowledge",
+      "prompt_tokens": 79,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 291,
+      "id": "abisee/cnn_dailymail:596382734b3ab8dd717aec845ab452359b1398d3",
+      "class": "summ",
+      "prompt_tokens": 1006,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 292,
+      "id": "allenai/WildChat-1M:669d3894165053cd5b1510f098921dd1",
+      "class": "chat",
+      "prompt_tokens": 25,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 293,
+      "id": "platinum-bench/squad:57263eaa38643c19005ad373",
+      "class": "rag_short",
+      "prompt_tokens": 347,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 294,
+      "id": "mmlu-redux-2.0:moral_scenarios:27a83bc577",
+      "class": "knowledge",
+      "prompt_tokens": 111,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 295,
+      "id": "mbpp-sanitized:264",
+      "class": "code",
+      "prompt_tokens": 65,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 296,
+      "id": "openai/openai_humaneval:HumanEval/144",
+      "class": "code",
+      "prompt_tokens": 173,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 297,
+      "id": "madrylab/gsm8k-platinum:51c111021a0f",
+      "class": "math",
+      "prompt_tokens": 86,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 298,
+      "id": "mmlu-redux-2.0:clinical_knowledge:763eecc10d",
+      "class": "knowledge",
+      "prompt_tokens": 68,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 299,
+      "id": "mmlu-redux-2.0:conceptual_physics:6f40b10e93",
+      "class": "knowledge",
+      "prompt_tokens": 53,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 300,
+      "id": "platinum-bench/hotpotqa:5ac2f34455429921a00ab0b6",
+      "class": "rag_multihop",
+      "prompt_tokens": 296,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 301,
+      "id": "platinum-bench/squad:57112686b654c5140001fbd4",
+      "class": "rag_short",
+      "prompt_tokens": 182,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 302,
+      "id": "platinum-bench/hotpotqa:5a749e1855429979e28829c3",
+      "class": "rag_multihop",
+      "prompt_tokens": 231,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 303,
+      "id": "allenai/WildChat-1M:55643c52e37d37d05504c1ec648fa3a8",
+      "class": "chat",
+      "prompt_tokens": 59,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 304,
+      "id": "openai/openai_humaneval:HumanEval/107",
+      "class": "code",
+      "prompt_tokens": 239,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 305,
+      "id": "platinum-bench/hotpotqa:5ae2c416554299492dc91c67",
+      "class": "rag_multihop",
+      "prompt_tokens": 311,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 306,
+      "id": "platinum-bench/hotpotqa:5ab916e155429919ba4e23a4",
+      "class": "rag_multihop",
+      "prompt_tokens": 294,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 307,
+      "id": "mmlu-redux-2.0:high_school_statistics:c9654591f7",
+      "class": "knowledge",
+      "prompt_tokens": 81,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 308,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/337.json",
+      "class": "math",
+      "prompt_tokens": 62,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 309,
+      "id": "mmlu-redux-2.0:electrical_engineering:e0ce57fabe",
+      "class": "knowledge",
+      "prompt_tokens": 116,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 310,
+      "id": "mmlu-redux-2.0:international_law:ad2bf26cc4",
+      "class": "knowledge",
+      "prompt_tokens": 103,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 311,
+      "id": "openai/openai_humaneval:HumanEval/85",
+      "class": "code",
+      "prompt_tokens": 69,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 312,
+      "id": "madrylab/gsm8k-platinum:705d3295e034",
+      "class": "math",
+      "prompt_tokens": 81,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 313,
+      "id": "google/IFEval:1040",
+      "class": "instruct",
+      "prompt_tokens": 46,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 314,
+      "id": "platinum-bench/squad:57379a4b1c456719005744cf",
+      "class": "rag_short",
+      "prompt_tokens": 184,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 315,
+      "id": "mmlu-redux-2.0:high_school_macroeconomics:de10472fee",
+      "class": "knowledge",
+      "prompt_tokens": 55,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 316,
+      "id": "mmlu-redux-2.0:machine_learning:dd5cde7084",
+      "class": "knowledge",
+      "prompt_tokens": 88,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 317,
+      "id": "platinum-bench/hotpotqa:5abffc0d5542990832d3a1e2",
+      "class": "rag_multihop",
+      "prompt_tokens": 376,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 318,
+      "id": "mbpp-sanitized:428",
+      "class": "code",
+      "prompt_tokens": 232,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 319,
+      "id": "mmlu-redux-2.0:econometrics:ef24a42f5a",
+      "class": "knowledge",
+      "prompt_tokens": 100,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 320,
+      "id": "dgslibisey/MuSiQue:4hop1__93661_59747_211319_557671",
+      "class": "rag_long",
+      "prompt_tokens": 3319,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 321,
+      "id": "dgslibisey/MuSiQue:2hop__861047_110949",
+      "class": "rag_long",
+      "prompt_tokens": 2235,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 322,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_67",
+      "class": "tool",
+      "prompt_tokens": 248,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 323,
+      "id": "mmlu-redux-2.0:jurisprudence:658fc72e47",
+      "class": "knowledge",
+      "prompt_tokens": 81,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 324,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_263",
+      "class": "tool",
+      "prompt_tokens": 211,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 325,
+      "id": "openai/openai_humaneval:HumanEval/141",
+      "class": "code",
+      "prompt_tokens": 235,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 326,
+      "id": "mmlu-redux-2.0:world_religions:4d6e5f6050",
+      "class": "knowledge",
+      "prompt_tokens": 50,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 327,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/505.json",
+      "class": "math",
+      "prompt_tokens": 38,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 328,
+      "id": "abisee/cnn_dailymail:7dcf88724a7ac136386bda5df050e7ffc0267011",
+      "class": "summ",
+      "prompt_tokens": 1234,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 329,
+      "id": "madrylab/gsm8k-platinum:96f4eb023f26",
+      "class": "math",
+      "prompt_tokens": 89,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 330,
+      "id": "mmlu-redux-2.0:professional_psychology:4761cb99ce",
+      "class": "knowledge",
+      "prompt_tokens": 107,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 331,
+      "id": "allenai/WildChat-1M:9ac80c89e95e680c667c7a3024151a39",
+      "class": "chat",
+      "prompt_tokens": 92,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 332,
+      "id": "mmlu-redux-2.0:human_sexuality:a9dc9aacbe",
+      "class": "knowledge",
+      "prompt_tokens": 52,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 333,
+      "id": "google/IFEval:3750",
+      "class": "instruct",
+      "prompt_tokens": 41,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 334,
+      "id": "mmlu-redux-2.0:astronomy:35b28808a4",
+      "class": "knowledge",
+      "prompt_tokens": 146,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 335,
+      "id": "google/IFEval:2505",
+      "class": "instruct",
+      "prompt_tokens": 93,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 336,
+      "id": "platinum-bench/squad:572ff83ab2c2fd1400568684",
+      "class": "rag_short",
+      "prompt_tokens": 235,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 337,
+      "id": "platinum-bench/squad:572a07c11d046914007796d6",
+      "class": "rag_short",
+      "prompt_tokens": 169,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 338,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_254",
+      "class": "tool",
+      "prompt_tokens": 323,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 339,
+      "id": "openai/openai_humaneval:HumanEval/77",
+      "class": "code",
+      "prompt_tokens": 130,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 340,
+      "id": "dgslibisey/MuSiQue:2hop__13353_85402",
+      "class": "rag_long",
+      "prompt_tokens": 2923,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 341,
+      "id": "madrylab/gsm8k-platinum:c1223ad0290b",
+      "class": "math",
+      "prompt_tokens": 108,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 342,
+      "id": "google/IFEval:3445",
+      "class": "instruct",
+      "prompt_tokens": 31,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 343,
+      "id": "abisee/cnn_dailymail:189df7bd5ebe5e4e9c2c1fd6a72eeeb7f2aa5f0a",
+      "class": "summ",
+      "prompt_tokens": 913,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 344,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/893.json",
+      "class": "math",
+      "prompt_tokens": 73,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 345,
+      "id": "allenai/WildChat-1M:fe2a0be94eb9bf95d6084f83d6bc8606",
+      "class": "chat",
+      "prompt_tokens": 9,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 346,
+      "id": "mmlu-redux-2.0:sociology:a598697337",
+      "class": "knowledge",
+      "prompt_tokens": 78,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 347,
+      "id": "mbpp-sanitized:272",
+      "class": "code",
+      "prompt_tokens": 196,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 348,
+      "id": "allenai/WildChat-1M:7e19740b65df070dd6d5c247277b0623",
+      "class": "chat",
+      "prompt_tokens": 182,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 349,
+      "id": "mbpp-sanitized:458",
+      "class": "code",
+      "prompt_tokens": 67,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 350,
+      "id": "dgslibisey/MuSiQue:3hop2__36852_326964_7713",
+      "class": "rag_long",
+      "prompt_tokens": 2783,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 351,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_251",
+      "class": "tool",
+      "prompt_tokens": 219,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 352,
+      "id": "madrylab/gsm8k-platinum:1cf1bb33ee48",
+      "class": "math",
+      "prompt_tokens": 64,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 353,
+      "id": "dgslibisey/MuSiQue:3hop1__103197_214799_259594",
+      "class": "rag_long",
+      "prompt_tokens": 2012,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 354,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/128.json",
+      "class": "math",
+      "prompt_tokens": 71,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 355,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_308",
+      "class": "tool",
+      "prompt_tokens": 255,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 356,
+      "id": "mbpp-sanitized:470",
+      "class": "code",
+      "prompt_tokens": 150,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 357,
+      "id": "google/IFEval:2010",
+      "class": "instruct",
+      "prompt_tokens": 26,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 358,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/1837.json",
+      "class": "math",
+      "prompt_tokens": 79,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 359,
+      "id": "mbpp-sanitized:161",
+      "class": "code",
+      "prompt_tokens": 237,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 360,
+      "id": "openai/openai_humaneval:HumanEval/71",
+      "class": "code",
+      "prompt_tokens": 139,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 361,
+      "id": "google/IFEval:219",
+      "class": "instruct",
+      "prompt_tokens": 19,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 362,
+      "id": "HuggingFaceH4/MATH-500:test/number_theory/427.json",
+      "class": "math",
+      "prompt_tokens": 50,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 363,
+      "id": "abisee/cnn_dailymail:4ed342ed534d0ba5469d6383489758bdbae57ce3",
+      "class": "summ",
+      "prompt_tokens": 287,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 364,
+      "id": "google/IFEval:2432",
+      "class": "instruct",
+      "prompt_tokens": 47,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 365,
+      "id": "mbpp-sanitized:222",
+      "class": "code",
+      "prompt_tokens": 101,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 366,
+      "id": "HuggingFaceH4/MATH-500:test/precalculus/190.json",
+      "class": "math",
+      "prompt_tokens": 79,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 367,
+      "id": "openai/openai_humaneval:HumanEval/45",
+      "class": "code",
+      "prompt_tokens": 61,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 368,
+      "id": "mbpp-sanitized:401",
+      "class": "code",
+      "prompt_tokens": 295,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 369,
+      "id": "dgslibisey/MuSiQue:3hop2__43283_12039_93690",
+      "class": "rag_long",
+      "prompt_tokens": 2015,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 370,
+      "id": "abisee/cnn_dailymail:9bd599868cbde39cb8bec0f032e61c83f67ea6ea",
+      "class": "summ",
+      "prompt_tokens": 442,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 371,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_313",
+      "class": "tool",
+      "prompt_tokens": 217,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 372,
+      "id": "platinum-bench/squad:5a838f74e60761001a2eb7d3",
+      "class": "rag_short",
+      "prompt_tokens": 223,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 373,
+      "id": "mbpp-sanitized:132",
+      "class": "code",
+      "prompt_tokens": 111,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 374,
+      "id": "allenai/WildChat-1M:30c93f589b022701367cee039624e6a8",
+      "class": "chat",
+      "prompt_tokens": 17,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 375,
+      "id": "platinum-bench/squad:5ad4dc755b96ef001a10a470",
+      "class": "rag_short",
+      "prompt_tokens": 291,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 376,
+      "id": "platinum-bench/squad:5a3e5697378766001a002598",
+      "class": "rag_short",
+      "prompt_tokens": 197,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 377,
+      "id": "platinum-bench/squad:5ad21646d7d075001a4283c6",
+      "class": "rag_short",
+      "prompt_tokens": 255,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 378,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/722.json",
+      "class": "math",
+      "prompt_tokens": 33,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 379,
+      "id": "platinum-bench/squad:5a1c836ab4fb5d0018714638",
+      "class": "rag_short",
+      "prompt_tokens": 250,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 380,
+      "id": "openai/openai_humaneval:HumanEval/124",
+      "class": "code",
+      "prompt_tokens": 307,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 381,
+      "id": "HuggingFaceH4/MATH-500:test/number_theory/156.json",
+      "class": "math",
+      "prompt_tokens": 49,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 382,
+      "id": "openai/openai_humaneval:HumanEval/138",
+      "class": "code",
+      "prompt_tokens": 90,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 383,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/1519.json",
+      "class": "math",
+      "prompt_tokens": 35,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 384,
+      "id": "mmlu-redux-2.0:econometrics:e3fd8246dc",
+      "class": "knowledge",
+      "prompt_tokens": 170,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 385,
+      "id": "mmlu-redux-2.0:nutrition:f17fd995e2",
+      "class": "knowledge",
+      "prompt_tokens": 109,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 386,
+      "id": "openai/openai_humaneval:HumanEval/43",
+      "class": "code",
+      "prompt_tokens": 178,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 387,
+      "id": "mbpp-sanitized:419",
+      "class": "code",
+      "prompt_tokens": 159,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 388,
+      "id": "platinum-bench/squad:572985011d04691400779501",
+      "class": "rag_short",
+      "prompt_tokens": 205,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 389,
+      "id": "platinum-bench/hotpotqa:5ab985eb554299131ca42360",
+      "class": "rag_multihop",
+      "prompt_tokens": 207,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 390,
+      "id": "dgslibisey/MuSiQue:4hop2__161602_474028_88460_86452",
+      "class": "rag_long",
+      "prompt_tokens": 2506,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 391,
+      "id": "mbpp-sanitized:293",
+      "class": "code",
+      "prompt_tokens": 103,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 392,
+      "id": "mbpp-sanitized:138",
+      "class": "code",
+      "prompt_tokens": 92,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 393,
+      "id": "abisee/cnn_dailymail:94b165f9113586fb6544a3e493a43bda42e2c2af",
+      "class": "summ",
+      "prompt_tokens": 1330,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 394,
+      "id": "openai/openai_humaneval:HumanEval/46",
+      "class": "code",
+      "prompt_tokens": 191,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 395,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_395",
+      "class": "tool",
+      "prompt_tokens": 253,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 396,
+      "id": "mbpp-sanitized:417",
+      "class": "code",
+      "prompt_tokens": 151,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 397,
+      "id": "platinum-bench/hotpotqa:5ae588cb55429960a22e0300",
+      "class": "rag_multihop",
+      "prompt_tokens": 239,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 398,
+      "id": "mmlu-redux-2.0:virology:989a98d824",
+      "class": "knowledge",
+      "prompt_tokens": 51,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 399,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_50",
+      "class": "tool",
+      "prompt_tokens": 359,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 400,
+      "id": "mbpp-sanitized:296",
+      "class": "code",
+      "prompt_tokens": 89,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 401,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_223",
+      "class": "tool",
+      "prompt_tokens": 270,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 402,
+      "id": "allenai/WildChat-1M:d9c02b7ace9e48d8b432fedc06bce814",
+      "class": "chat",
+      "prompt_tokens": 291,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 403,
+      "id": "openai/openai_humaneval:HumanEval/143",
+      "class": "code",
+      "prompt_tokens": 175,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 404,
+      "id": "google/IFEval:1446",
+      "class": "instruct",
+      "prompt_tokens": 35,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 405,
+      "id": "mbpp-sanitized:278",
+      "class": "code",
+      "prompt_tokens": 125,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 406,
+      "id": "abisee/cnn_dailymail:9db925d4c6bd3becd7411ff74dab3b6295a4e827",
+      "class": "summ",
+      "prompt_tokens": 1029,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 407,
+      "id": "abisee/cnn_dailymail:1e4723d11958562d9e75e369977bd2c96f0ceb3b",
+      "class": "summ",
+      "prompt_tokens": 852,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 408,
+      "id": "HuggingFaceH4/MATH-500:test/counting_and_probability/803.json",
+      "class": "math",
+      "prompt_tokens": 71,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 409,
+      "id": "madrylab/gsm8k-platinum:a72c5d8c101a",
+      "class": "math",
+      "prompt_tokens": 80,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 410,
+      "id": "openai/openai_humaneval:HumanEval/116",
+      "class": "code",
+      "prompt_tokens": 190,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 411,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/1388.json",
+      "class": "math",
+      "prompt_tokens": 96,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 412,
+      "id": "mmlu-redux-2.0:logical_fallacies:eb52a34b1f",
+      "class": "knowledge",
+      "prompt_tokens": 97,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 413,
+      "id": "mmlu-redux-2.0:moral_scenarios:daaed64a81",
+      "class": "knowledge",
+      "prompt_tokens": 114,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 414,
+      "id": "google/IFEval:3608",
+      "class": "instruct",
+      "prompt_tokens": 74,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 415,
+      "id": "mbpp-sanitized:102",
+      "class": "code",
+      "prompt_tokens": 76,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 416,
+      "id": "dgslibisey/MuSiQue:2hop__580231_162399",
+      "class": "rag_long",
+      "prompt_tokens": 2102,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 417,
+      "id": "allenai/WildChat-1M:2ea41f902946357514acf34f522cc086",
+      "class": "chat",
+      "prompt_tokens": 14,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 418,
+      "id": "mbpp-sanitized:257",
+      "class": "code",
+      "prompt_tokens": 100,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 419,
+      "id": "allenai/WildChat-1M:25edfaa55565cb52fd02d1a535ed7729",
+      "class": "chat",
+      "prompt_tokens": 12,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 420,
+      "id": "google/IFEval:3371",
+      "class": "instruct",
+      "prompt_tokens": 83,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 421,
+      "id": "mbpp-sanitized:446",
+      "class": "code",
+      "prompt_tokens": 141,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 422,
+      "id": "google/IFEval:2713",
+      "class": "instruct",
+      "prompt_tokens": 91,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 423,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_227",
+      "class": "tool",
+      "prompt_tokens": 240,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 424,
+      "id": "madrylab/gsm8k-platinum:7cd028062e70",
+      "class": "math",
+      "prompt_tokens": 73,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 425,
+      "id": "google/IFEval:1535",
+      "class": "instruct",
+      "prompt_tokens": 39,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 426,
+      "id": "mmlu-redux-2.0:high_school_physics:78b1db1166",
+      "class": "knowledge",
+      "prompt_tokens": 129,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 427,
+      "id": "mbpp-sanitized:441",
+      "class": "code",
+      "prompt_tokens": 69,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 428,
+      "id": "allenai/WildChat-1M:aae046160b60fe79eb9698f650cce523",
+      "class": "chat",
+      "prompt_tokens": 903,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 429,
+      "id": "allenai/WildChat-1M:bcee62ac4b78322591f744bb10592eea",
+      "class": "chat",
+      "prompt_tokens": 14,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 430,
+      "id": "HuggingFaceH4/MATH-500:test/geometry/226.json",
+      "class": "math",
+      "prompt_tokens": 211,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 431,
+      "id": "abisee/cnn_dailymail:2fa4c6d44aa028b0281f534d9b4bd0ebd423ede1",
+      "class": "summ",
+      "prompt_tokens": 488,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 432,
+      "id": "dgslibisey/MuSiQue:2hop__85596_807969",
+      "class": "rag_long",
+      "prompt_tokens": 2722,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 433,
+      "id": "mmlu-redux-2.0:college_physics:265d015d4a",
+      "class": "knowledge",
+      "prompt_tokens": 95,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 434,
+      "id": "platinum-bench/squad:5a2ed136a83784001a7d24dd",
+      "class": "rag_short",
+      "prompt_tokens": 346,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 435,
+      "id": "platinum-bench/squad:5ad26839d7d075001a42925c",
+      "class": "rag_short",
+      "prompt_tokens": 308,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 436,
+      "id": "HuggingFaceH4/MATH-500:test/precalculus/927.json",
+      "class": "math",
+      "prompt_tokens": 85,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 437,
+      "id": "google/IFEval:3429",
+      "class": "instruct",
+      "prompt_tokens": 65,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 438,
+      "id": "mmlu-redux-2.0:high_school_microeconomics:a16421a4a7",
+      "class": "knowledge",
+      "prompt_tokens": 97,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 439,
+      "id": "dgslibisey/MuSiQue:2hop__82270_177869",
+      "class": "rag_long",
+      "prompt_tokens": 2457,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 440,
+      "id": "platinum-bench/hotpotqa:5a74f5155542993748c89750",
+      "class": "rag_multihop",
+      "prompt_tokens": 454,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 441,
+      "id": "mmlu-redux-2.0:college_computer_science:090854e4ed",
+      "class": "knowledge",
+      "prompt_tokens": 85,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 442,
+      "id": "mmlu-redux-2.0:prehistory:8665b4bdef",
+      "class": "knowledge",
+      "prompt_tokens": 79,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 443,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/2570.json",
+      "class": "math",
+      "prompt_tokens": 40,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 444,
+      "id": "openai/openai_humaneval:HumanEval/13",
+      "class": "code",
+      "prompt_tokens": 87,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 445,
+      "id": "madrylab/gsm8k-platinum:db0fc2f0d9fb",
+      "class": "math",
+      "prompt_tokens": 57,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 446,
+      "id": "platinum-bench/squad:5a564c956349e2001acdcd1d",
+      "class": "rag_short",
+      "prompt_tokens": 224,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 447,
+      "id": "dgslibisey/MuSiQue:2hop__10114_599630",
+      "class": "rag_long",
+      "prompt_tokens": 2701,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 448,
+      "id": "google/IFEval:3478",
+      "class": "instruct",
+      "prompt_tokens": 20,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 449,
+      "id": "platinum-bench/squad:571cb27fdd7acb1400e4c132",
+      "class": "rag_short",
+      "prompt_tokens": 262,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 450,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_101",
+      "class": "tool",
+      "prompt_tokens": 256,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 451,
+      "id": "mmlu-redux-2.0:conceptual_physics:cfdf53b5e1",
+      "class": "knowledge",
+      "prompt_tokens": 65,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 452,
+      "id": "mmlu-redux-2.0:high_school_physics:9040beb868",
+      "class": "knowledge",
+      "prompt_tokens": 118,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 453,
+      "id": "mbpp-sanitized:12",
+      "class": "code",
+      "prompt_tokens": 209,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 454,
+      "id": "google/IFEval:2590",
+      "class": "instruct",
+      "prompt_tokens": 36,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 455,
+      "id": "platinum-bench/hotpotqa:5ae127c9554299422ee99612",
+      "class": "rag_multihop",
+      "prompt_tokens": 237,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 456,
+      "id": "platinum-bench/squad:57297547af94a219006aa45f",
+      "class": "rag_short",
+      "prompt_tokens": 273,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 457,
+      "id": "mmlu-redux-2.0:professional_law:b179270839",
+      "class": "knowledge",
+      "prompt_tokens": 348,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 458,
+      "id": "mmlu-redux-2.0:philosophy:83fdfe2178",
+      "class": "knowledge",
+      "prompt_tokens": 43,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 459,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_303",
+      "class": "tool",
+      "prompt_tokens": 245,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 460,
+      "id": "mbpp-sanitized:411",
+      "class": "code",
+      "prompt_tokens": 80,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 461,
+      "id": "allenai/WildChat-1M:bcfcf0f9b1993a5b4953f0d0e4b391e2",
+      "class": "chat",
+      "prompt_tokens": 18,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 462,
+      "id": "allenai/WildChat-1M:cce50cc852f0f1a6187f2e2040e7d01c",
+      "class": "chat",
+      "prompt_tokens": 25,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 463,
+      "id": "platinum-bench/squad:572998673f37b319004784d6",
+      "class": "rag_short",
+      "prompt_tokens": 309,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 464,
+      "id": "abisee/cnn_dailymail:7d1bb7519f38beba071acf78081c65651df6a83c",
+      "class": "summ",
+      "prompt_tokens": 305,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 465,
+      "id": "madrylab/gsm8k-platinum:9518584b4b85",
+      "class": "math",
+      "prompt_tokens": 61,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 466,
+      "id": "madrylab/gsm8k-platinum:2d73dcd85275",
+      "class": "math",
+      "prompt_tokens": 79,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 467,
+      "id": "madrylab/gsm8k-platinum:d564e9ff9dab",
+      "class": "math",
+      "prompt_tokens": 82,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 468,
+      "id": "mbpp-sanitized:131",
+      "class": "code",
+      "prompt_tokens": 81,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 469,
+      "id": "openai/openai_humaneval:HumanEval/91",
+      "class": "code",
+      "prompt_tokens": 126,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 470,
+      "id": "google/IFEval:2337",
+      "class": "instruct",
+      "prompt_tokens": 82,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 471,
+      "id": "mmlu-redux-2.0:international_law:b6485abe74",
+      "class": "knowledge",
+      "prompt_tokens": 95,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 472,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_319",
+      "class": "tool",
+      "prompt_tokens": 240,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 473,
+      "id": "google/IFEval:1601",
+      "class": "instruct",
+      "prompt_tokens": 59,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 474,
+      "id": "platinum-bench/squad:572faf74b2c2fd1400568348",
+      "class": "rag_short",
+      "prompt_tokens": 200,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 475,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_288",
+      "class": "tool",
+      "prompt_tokens": 236,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 476,
+      "id": "platinum-bench/hotpotqa:5add43335542995b365faae1",
+      "class": "rag_multihop",
+      "prompt_tokens": 333,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 477,
+      "id": "madrylab/gsm8k-platinum:23c7b6716891",
+      "class": "math",
+      "prompt_tokens": 86,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 478,
+      "id": "abisee/cnn_dailymail:91fd3a0bc51ec5045c5378ba12f0da9206b79c63",
+      "class": "summ",
+      "prompt_tokens": 410,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 479,
+      "id": "platinum-bench/squad:573735e8c3c5551400e51e73",
+      "class": "rag_short",
+      "prompt_tokens": 259,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 480,
+      "id": "openai/openai_humaneval:HumanEval/132",
+      "class": "code",
+      "prompt_tokens": 149,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 481,
+      "id": "platinum-bench/hotpotqa:5a72f74a55429901807daf59",
+      "class": "rag_multihop",
+      "prompt_tokens": 257,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 482,
+      "id": "platinum-bench/squad:5acfed5277cf76001a68652f",
+      "class": "rag_short",
+      "prompt_tokens": 185,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 483,
+      "id": "mmlu-redux-2.0:moral_scenarios:b1a5667dbd",
+      "class": "knowledge",
+      "prompt_tokens": 114,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 484,
+      "id": "mmlu-redux-2.0:miscellaneous:37fe881496",
+      "class": "knowledge",
+      "prompt_tokens": 42,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 485,
+      "id": "platinum-bench/squad:5a6696d0f038b7001ab0c022",
+      "class": "rag_short",
+      "prompt_tokens": 207,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 486,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_250",
+      "class": "tool",
+      "prompt_tokens": 196,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 487,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/425.json",
+      "class": "math",
+      "prompt_tokens": 46,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 488,
+      "id": "platinum-bench/squad:5a89320b3b2508001a72a50f",
+      "class": "rag_short",
+      "prompt_tokens": 290,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 489,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_131",
+      "class": "tool",
+      "prompt_tokens": 332,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 490,
+      "id": "google/IFEval:2447",
+      "class": "instruct",
+      "prompt_tokens": 35,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 491,
+      "id": "mbpp-sanitized:390",
+      "class": "code",
+      "prompt_tokens": 143,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 492,
+      "id": "mbpp-sanitized:271",
+      "class": "code",
+      "prompt_tokens": 95,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 493,
+      "id": "mmlu-redux-2.0:us_foreign_policy:4965084b8d",
+      "class": "knowledge",
+      "prompt_tokens": 69,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 494,
+      "id": "dgslibisey/MuSiQue:2hop__556426_9237",
+      "class": "rag_long",
+      "prompt_tokens": 2681,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 495,
+      "id": "platinum-bench/hotpotqa:5a8ac4dd5542992d82986f76",
+      "class": "rag_multihop",
+      "prompt_tokens": 295,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 496,
+      "id": "mmlu-redux-2.0:high_school_microeconomics:f4d04cf31e",
+      "class": "knowledge",
+      "prompt_tokens": 83,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 497,
+      "id": "google/IFEval:3130",
+      "class": "instruct",
+      "prompt_tokens": 21,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 498,
+      "id": "dgslibisey/MuSiQue:3hop1__63037_567566_84283",
+      "class": "rag_long",
+      "prompt_tokens": 2275,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 499,
+      "id": "allenai/WildChat-1M:cc45b3702d4e6caf2ceb4f9d68be7c8f",
+      "class": "chat",
+      "prompt_tokens": 15,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 500,
+      "id": "google/IFEval:2436",
+      "class": "instruct",
+      "prompt_tokens": 33,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 501,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_296",
+      "class": "tool",
+      "prompt_tokens": 298,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 502,
+      "id": "madrylab/gsm8k-platinum:e7e2ab2580d2",
+      "class": "math",
+      "prompt_tokens": 76,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 503,
+      "id": "mbpp-sanitized:98",
+      "class": "code",
+      "prompt_tokens": 148,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 504,
+      "id": "abisee/cnn_dailymail:82b42afac77cd7c964b004103cd98467a047b1bf",
+      "class": "summ",
+      "prompt_tokens": 373,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 505,
+      "id": "mmlu-redux-2.0:econometrics:be2c7deabc",
+      "class": "knowledge",
+      "prompt_tokens": 79,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 506,
+      "id": "platinum-bench/hotpotqa:5a774e415542994aec3b7280",
+      "class": "rag_multihop",
+      "prompt_tokens": 241,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 507,
+      "id": "madrylab/gsm8k-platinum:d8bfdd5dc78d",
+      "class": "math",
+      "prompt_tokens": 75,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 508,
+      "id": "mmlu-redux-2.0:electrical_engineering:c29ee3a22f",
+      "class": "knowledge",
+      "prompt_tokens": 50,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 509,
+      "id": "dgslibisey/MuSiQue:4hop1__819901_32392_823060_610794",
+      "class": "rag_long",
+      "prompt_tokens": 2783,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 510,
+      "id": "google/IFEval:1147",
+      "class": "instruct",
+      "prompt_tokens": 83,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 511,
+      "id": "dgslibisey/MuSiQue:2hop__341176_711757",
+      "class": "rag_long",
+      "prompt_tokens": 1498,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 512,
+      "id": "platinum-bench/squad:5733647e4776f419006609b0",
+      "class": "rag_short",
+      "prompt_tokens": 239,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 513,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/1804.json",
+      "class": "math",
+      "prompt_tokens": 334,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 514,
+      "id": "madrylab/gsm8k-platinum:9e39482db11b",
+      "class": "math",
+      "prompt_tokens": 61,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 515,
+      "id": "mmlu-redux-2.0:security_studies:a00297b5ff",
+      "class": "knowledge",
+      "prompt_tokens": 177,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 516,
+      "id": "allenai/WildChat-1M:16865870e23728db5d76fef3bd4e96e5",
+      "class": "chat",
+      "prompt_tokens": 7,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 517,
+      "id": "mmlu-redux-2.0:high_school_psychology:ceb5b86ea9",
+      "class": "knowledge",
+      "prompt_tokens": 40,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 518,
+      "id": "madrylab/gsm8k-platinum:2c51ff78f923",
+      "class": "math",
+      "prompt_tokens": 112,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 519,
+      "id": "mmlu-redux-2.0:marketing:d1a59daa50",
+      "class": "knowledge",
+      "prompt_tokens": 82,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 520,
+      "id": "mmlu-redux-2.0:high_school_european_history:1819adc7f8",
+      "class": "knowledge",
+      "prompt_tokens": 167,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 521,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/964.json",
+      "class": "math",
+      "prompt_tokens": 242,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 522,
+      "id": "allenai/WildChat-1M:5e3cdb6ace3be46454e876549a5882d5",
+      "class": "chat",
+      "prompt_tokens": 9,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 523,
+      "id": "madrylab/gsm8k-platinum:1e98bac203ec",
+      "class": "math",
+      "prompt_tokens": 82,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 524,
+      "id": "platinum-bench/hotpotqa:5a8b50475542997f31a41cd4",
+      "class": "rag_multihop",
+      "prompt_tokens": 194,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 525,
+      "id": "mbpp-sanitized:56",
+      "class": "code",
+      "prompt_tokens": 65,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 526,
+      "id": "google/IFEval:1691",
+      "class": "instruct",
+      "prompt_tokens": 75,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 527,
+      "id": "allenai/WildChat-1M:1ee8a2ea5a59f52103237bd1111ddc10",
+      "class": "chat",
+      "prompt_tokens": 16,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 528,
+      "id": "abisee/cnn_dailymail:6c4a189f88973ac357f51498512f758c86105305",
+      "class": "summ",
+      "prompt_tokens": 474,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 529,
+      "id": "platinum-bench/squad:5a7b070121c2de001afe9cee",
+      "class": "rag_short",
+      "prompt_tokens": 191,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 530,
+      "id": "mmlu-redux-2.0:high_school_microeconomics:2d4f054e9f",
+      "class": "knowledge",
+      "prompt_tokens": 64,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 531,
+      "id": "abisee/cnn_dailymail:8f5eb904e400e14968ed02e691819161fe9a82cb",
+      "class": "summ",
+      "prompt_tokens": 341,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 532,
+      "id": "platinum-bench/squad:5a564c956349e2001acdcd1a",
+      "class": "rag_short",
+      "prompt_tokens": 231,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 533,
+      "id": "allenai/WildChat-1M:d37218e35792325a3c76cea25d54e12c",
+      "class": "chat",
+      "prompt_tokens": 22,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 534,
+      "id": "platinum-bench/hotpotqa:5a81108855429926c1cdace2",
+      "class": "rag_multihop",
+      "prompt_tokens": 261,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 535,
+      "id": "allenai/WildChat-1M:49eafbb41366fdac64dafcef552f968b",
+      "class": "chat",
+      "prompt_tokens": 219,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 536,
+      "id": "mmlu-redux-2.0:business_ethics:ce2f36f907",
+      "class": "knowledge",
+      "prompt_tokens": 146,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 537,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/1272.json",
+      "class": "math",
+      "prompt_tokens": 66,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 538,
+      "id": "mmlu-redux-2.0:elementary_mathematics:ecebfcc728",
+      "class": "knowledge",
+      "prompt_tokens": 84,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 539,
+      "id": "platinum-bench/squad:572870b2ff5b5019007da224",
+      "class": "rag_short",
+      "prompt_tokens": 223,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 540,
+      "id": "platinum-bench/hotpotqa:5a73b55855429978a71e9086",
+      "class": "rag_multihop",
+      "prompt_tokens": 271,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 541,
+      "id": "google/IFEval:3534",
+      "class": "instruct",
+      "prompt_tokens": 46,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 542,
+      "id": "allenai/WildChat-1M:3d16e347cb8fcb2447142cfea632fe4e",
+      "class": "chat",
+      "prompt_tokens": 19,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 543,
+      "id": "mbpp-sanitized:276",
+      "class": "code",
+      "prompt_tokens": 167,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 544,
+      "id": "platinum-bench/squad:5ad28ea7d7d075001a429a51",
+      "class": "rag_short",
+      "prompt_tokens": 226,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 545,
+      "id": "mmlu-redux-2.0:college_chemistry:5323d124ad",
+      "class": "knowledge",
+      "prompt_tokens": 97,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 546,
+      "id": "mbpp-sanitized:277",
+      "class": "code",
+      "prompt_tokens": 256,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 547,
+      "id": "HuggingFaceH4/MATH-500:test/precalculus/675.json",
+      "class": "math",
+      "prompt_tokens": 122,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 548,
+      "id": "madrylab/gsm8k-platinum:87dd61979706",
+      "class": "math",
+      "prompt_tokens": 104,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 549,
+      "id": "mmlu-redux-2.0:high_school_geography:27616f0d4e",
+      "class": "knowledge",
+      "prompt_tokens": 41,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 550,
+      "id": "mmlu-redux-2.0:econometrics:cf046e43ef",
+      "class": "knowledge",
+      "prompt_tokens": 80,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 551,
+      "id": "google/IFEval:3752",
+      "class": "instruct",
+      "prompt_tokens": 49,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 552,
+      "id": "mmlu-redux-2.0:high_school_geography:e649e8f5fd",
+      "class": "knowledge",
+      "prompt_tokens": 47,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 553,
+      "id": "mmlu-redux-2.0:high_school_psychology:dff667cf11",
+      "class": "knowledge",
+      "prompt_tokens": 71,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 554,
+      "id": "allenai/WildChat-1M:6c7ff143765c0ce536310a5feb3e2036",
+      "class": "chat",
+      "prompt_tokens": 30,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 555,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/1255.json",
+      "class": "math",
+      "prompt_tokens": 25,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 556,
+      "id": "platinum-bench/squad:5a580429770dc0001aeeff48",
+      "class": "rag_short",
+      "prompt_tokens": 342,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 557,
+      "id": "abisee/cnn_dailymail:0416271ba28bcdcfe08b12d068b23a1055dd8462",
+      "class": "summ",
+      "prompt_tokens": 1100,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 558,
+      "id": "dgslibisey/MuSiQue:4hop1__89632_32392_823060_610794",
+      "class": "rag_long",
+      "prompt_tokens": 3156,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 559,
+      "id": "dgslibisey/MuSiQue:4hop1__342858_131850_33952_34109",
+      "class": "rag_long",
+      "prompt_tokens": 2180,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 560,
+      "id": "mmlu-redux-2.0:high_school_computer_science:a83b88ef57",
+      "class": "knowledge",
+      "prompt_tokens": 48,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 561,
+      "id": "mmlu-redux-2.0:management:04a8af4463",
+      "class": "knowledge",
+      "prompt_tokens": 50,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 562,
+      "id": "platinum-bench/hotpotqa:5ae528ed5542993aec5ec16e",
+      "class": "rag_multihop",
+      "prompt_tokens": 272,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 563,
+      "id": "allenai/WildChat-1M:88f1da7a5ffa7eac2758142a74fe794f",
+      "class": "chat",
+      "prompt_tokens": 8,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 564,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_330",
+      "class": "tool",
+      "prompt_tokens": 264,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 565,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/834.json",
+      "class": "math",
+      "prompt_tokens": 55,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 566,
+      "id": "mmlu-redux-2.0:prehistory:7d4f91cae3",
+      "class": "knowledge",
+      "prompt_tokens": 47,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 567,
+      "id": "allenai/WildChat-1M:8c034da2edc9f678a35e1f83d3419c51",
+      "class": "chat",
+      "prompt_tokens": 25,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 568,
+      "id": "openai/openai_humaneval:HumanEval/96",
+      "class": "code",
+      "prompt_tokens": 176,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 569,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_213",
+      "class": "tool",
+      "prompt_tokens": 344,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 570,
+      "id": "mmlu-redux-2.0:professional_law:b3a8140045",
+      "class": "knowledge",
+      "prompt_tokens": 432,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 571,
+      "id": "allenai/WildChat-1M:794fec000c5f6037e253870f3ace7b2f",
+      "class": "chat",
+      "prompt_tokens": 27,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 572,
+      "id": "mmlu-redux-2.0:medical_genetics:1f40d45c8d",
+      "class": "knowledge",
+      "prompt_tokens": 53,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 573,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_368",
+      "class": "tool",
+      "prompt_tokens": 249,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 574,
+      "id": "mmlu-redux-2.0:computer_security:16c0f45e1e",
+      "class": "knowledge",
+      "prompt_tokens": 73,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 575,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_371",
+      "class": "tool",
+      "prompt_tokens": 224,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 576,
+      "id": "madrylab/gsm8k-platinum:e9e2031c1ace",
+      "class": "math",
+      "prompt_tokens": 70,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 577,
+      "id": "mbpp-sanitized:240",
+      "class": "code",
+      "prompt_tokens": 167,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 578,
+      "id": "platinum-bench/hotpotqa:5a8cfa2e554299585d9e378b",
+      "class": "rag_multihop",
+      "prompt_tokens": 213,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 579,
+      "id": "google/IFEval:2136",
+      "class": "instruct",
+      "prompt_tokens": 25,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 580,
+      "id": "mmlu-redux-2.0:sociology:893a5d1afd",
+      "class": "knowledge",
+      "prompt_tokens": 78,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 581,
+      "id": "openai/openai_humaneval:HumanEval/60",
+      "class": "code",
+      "prompt_tokens": 123,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 582,
+      "id": "dgslibisey/MuSiQue:3hop2__90098_76623_10557",
+      "class": "rag_long",
+      "prompt_tokens": 3043,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 583,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_171",
+      "class": "tool",
+      "prompt_tokens": 260,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 584,
+      "id": "madrylab/gsm8k-platinum:f51c02780aca",
+      "class": "math",
+      "prompt_tokens": 63,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 585,
+      "id": "allenai/WildChat-1M:10cfa605ce3c441ae25f14337aacbbdd",
+      "class": "chat",
+      "prompt_tokens": 278,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 586,
+      "id": "mmlu-redux-2.0:machine_learning:93fddd473e",
+      "class": "knowledge",
+      "prompt_tokens": 67,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 587,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/1797.json",
+      "class": "math",
+      "prompt_tokens": 76,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 588,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/2517.json",
+      "class": "math",
+      "prompt_tokens": 88,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 589,
+      "id": "platinum-bench/squad:5ad25878d7d075001a428dc7",
+      "class": "rag_short",
+      "prompt_tokens": 184,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 590,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_157",
+      "class": "tool",
+      "prompt_tokens": 284,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 591,
+      "id": "platinum-bench/squad:572847dd4b864d19001648bd",
+      "class": "rag_short",
+      "prompt_tokens": 286,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 592,
+      "id": "allenai/WildChat-1M:7b6ccfae5a88cc5b32d1b4eecd7896a0",
+      "class": "chat",
+      "prompt_tokens": 24,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 593,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_365",
+      "class": "tool",
+      "prompt_tokens": 263,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 594,
+      "id": "mmlu-redux-2.0:high_school_mathematics:66826b002d",
+      "class": "knowledge",
+      "prompt_tokens": 163,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 595,
+      "id": "google/IFEval:3718",
+      "class": "instruct",
+      "prompt_tokens": 77,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 596,
+      "id": "madrylab/gsm8k-platinum:11d38dc6fe2f",
+      "class": "math",
+      "prompt_tokens": 130,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 597,
+      "id": "mmlu-redux-2.0:world_religions:1789baf859",
+      "class": "knowledge",
+      "prompt_tokens": 45,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 598,
+      "id": "mbpp-sanitized:139",
+      "class": "code",
+      "prompt_tokens": 146,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 599,
+      "id": "mbpp-sanitized:267",
+      "class": "code",
+      "prompt_tokens": 81,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 600,
+      "id": "mmlu-redux-2.0:high_school_computer_science:198024437f",
+      "class": "knowledge",
+      "prompt_tokens": 126,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 601,
+      "id": "platinum-bench/hotpotqa:5a7b85ac5542997c3ec971ef",
+      "class": "rag_multihop",
+      "prompt_tokens": 192,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 602,
+      "id": "HuggingFaceH4/MATH-500:test/intermediate_algebra/47.json",
+      "class": "math",
+      "prompt_tokens": 86,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 603,
+      "id": "HuggingFaceH4/MATH-500:test/prealgebra/572.json",
+      "class": "math",
+      "prompt_tokens": 30,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 604,
+      "id": "madrylab/gsm8k-platinum:d1e09e8d0c25",
+      "class": "math",
+      "prompt_tokens": 150,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 605,
+      "id": "mmlu-redux-2.0:college_medicine:22da548269",
+      "class": "knowledge",
+      "prompt_tokens": 71,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 606,
+      "id": "openai/openai_humaneval:HumanEval/9",
+      "class": "code",
+      "prompt_tokens": 116,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 607,
+      "id": "madrylab/gsm8k-platinum:219da5a44b44",
+      "class": "math",
+      "prompt_tokens": 57,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 608,
+      "id": "madrylab/gsm8k-platinum:459a33211b40",
+      "class": "math",
+      "prompt_tokens": 102,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 609,
+      "id": "madrylab/gsm8k-platinum:67c955c56f39",
+      "class": "math",
+      "prompt_tokens": 60,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 610,
+      "id": "mbpp-sanitized:116",
+      "class": "code",
+      "prompt_tokens": 81,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 611,
+      "id": "mbpp-sanitized:19",
+      "class": "code",
+      "prompt_tokens": 95,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 612,
+      "id": "allenai/WildChat-1M:88165b4b5c1f604fbb3d1e84985a093c",
+      "class": "chat",
+      "prompt_tokens": 7,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 613,
+      "id": "allenai/WildChat-1M:8b000d34d03133bf0458a35f69f696a5",
+      "class": "chat",
+      "prompt_tokens": 12,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 614,
+      "id": "mbpp-sanitized:77",
+      "class": "code",
+      "prompt_tokens": 79,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 615,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_30",
+      "class": "tool",
+      "prompt_tokens": 272,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 616,
+      "id": "mbpp-sanitized:244",
+      "class": "code",
+      "prompt_tokens": 78,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 617,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_151",
+      "class": "tool",
+      "prompt_tokens": 247,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 618,
+      "id": "mmlu-redux-2.0:college_medicine:d299d091a4",
+      "class": "knowledge",
+      "prompt_tokens": 142,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 619,
+      "id": "platinum-bench/squad:5a8929e43b2508001a72a4dd",
+      "class": "rag_short",
+      "prompt_tokens": 259,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 620,
+      "id": "madrylab/gsm8k-platinum:fed24ff52b60",
+      "class": "math",
+      "prompt_tokens": 81,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 621,
+      "id": "mmlu-redux-2.0:high_school_world_history:4ffcd6a89f",
+      "class": "knowledge",
+      "prompt_tokens": 268,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 622,
+      "id": "madrylab/gsm8k-platinum:086ca4d9ded3",
+      "class": "math",
+      "prompt_tokens": 91,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 623,
+      "id": "openai/openai_humaneval:HumanEval/119",
+      "class": "code",
+      "prompt_tokens": 189,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 624,
+      "id": "mbpp-sanitized:414",
+      "class": "code",
+      "prompt_tokens": 99,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 625,
+      "id": "platinum-bench/squad:5ad21f6fd7d075001a4284a7",
+      "class": "rag_short",
+      "prompt_tokens": 200,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 626,
+      "id": "mmlu-redux-2.0:clinical_knowledge:a5c0b40d4c",
+      "class": "knowledge",
+      "prompt_tokens": 64,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 627,
+      "id": "openai/openai_humaneval:HumanEval/147",
+      "class": "code",
+      "prompt_tokens": 188,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 628,
+      "id": "allenai/WildChat-1M:78f18bf2187c9646e3bf3619296926cc",
+      "class": "chat",
+      "prompt_tokens": 85,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 629,
+      "id": "madrylab/gsm8k-platinum:e3dd53cc71fd",
+      "class": "math",
+      "prompt_tokens": 97,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 630,
+      "id": "mmlu-redux-2.0:high_school_mathematics:f53d23652d",
+      "class": "knowledge",
+      "prompt_tokens": 71,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 631,
+      "id": "google/IFEval:1776",
+      "class": "instruct",
+      "prompt_tokens": 68,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 632,
+      "id": "mbpp-sanitized:96",
+      "class": "code",
+      "prompt_tokens": 65,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 633,
+      "id": "abisee/cnn_dailymail:f285c60e8d46fc15eb1e36e7c432794e84276ff8",
+      "class": "summ",
+      "prompt_tokens": 562,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 634,
+      "id": "google/IFEval:3203",
+      "class": "instruct",
+      "prompt_tokens": 63,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 635,
+      "id": "dgslibisey/MuSiQue:2hop__650138_22402",
+      "class": "rag_long",
+      "prompt_tokens": 3267,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 636,
+      "id": "dgslibisey/MuSiQue:4hop1__567737_141375_458768_33632",
+      "class": "rag_long",
+      "prompt_tokens": 2024,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 637,
+      "id": "allenai/WildChat-1M:c3eb662f40bfe6eeb9ef0c2931cd6fc9",
+      "class": "chat",
+      "prompt_tokens": 106,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 638,
+      "id": "madrylab/gsm8k-platinum:77f0709bd1ca",
+      "class": "math",
+      "prompt_tokens": 61,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 639,
+      "id": "platinum-bench/squad:5a667f50846392001a1e1c6b",
+      "class": "rag_short",
+      "prompt_tokens": 206,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 640,
+      "id": "allenai/WildChat-1M:37cf5a769af267461512e0b998bf4905",
+      "class": "chat",
+      "prompt_tokens": 52,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 641,
+      "id": "madrylab/gsm8k-platinum:4e6868558acb",
+      "class": "math",
+      "prompt_tokens": 103,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 642,
+      "id": "allenai/WildChat-1M:8f8edddff11079060e3ba511b60a3825",
+      "class": "chat",
+      "prompt_tokens": 9,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 643,
+      "id": "mbpp-sanitized:67",
+      "class": "code",
+      "prompt_tokens": 122,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 644,
+      "id": "dgslibisey/MuSiQue:2hop__195917_575657",
+      "class": "rag_long",
+      "prompt_tokens": 2852,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 645,
+      "id": "google/IFEval:1658",
+      "class": "instruct",
+      "prompt_tokens": 36,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 646,
+      "id": "mmlu-redux-2.0:us_foreign_policy:e96c188bdd",
+      "class": "knowledge",
+      "prompt_tokens": 102,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 647,
+      "id": "mmlu-redux-2.0:astronomy:2c8abce9fb",
+      "class": "knowledge",
+      "prompt_tokens": 78,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 648,
+      "id": "google/IFEval:3401",
+      "class": "instruct",
+      "prompt_tokens": 54,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 649,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/2046.json",
+      "class": "math",
+      "prompt_tokens": 57,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 650,
+      "id": "mbpp-sanitized:137",
+      "class": "code",
+      "prompt_tokens": 221,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 651,
+      "id": "openai/openai_humaneval:HumanEval/49",
+      "class": "code",
+      "prompt_tokens": 135,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 652,
+      "id": "google/IFEval:1262",
+      "class": "instruct",
+      "prompt_tokens": 45,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 653,
+      "id": "madrylab/gsm8k-platinum:d67ad1d8fa73",
+      "class": "math",
+      "prompt_tokens": 53,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 654,
+      "id": "HuggingFaceH4/MATH-500:test/algebra/114.json",
+      "class": "math",
+      "prompt_tokens": 52,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 655,
+      "id": "dgslibisey/MuSiQue:2hop__658472_5385",
+      "class": "rag_long",
+      "prompt_tokens": 2526,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 656,
+      "id": "google/IFEval:3256",
+      "class": "instruct",
+      "prompt_tokens": 47,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 657,
+      "id": "madrylab/gsm8k-platinum:66561af1a702",
+      "class": "math",
+      "prompt_tokens": 102,
+      "max_tokens": 512
+    },
+    {
+      "request_id": 658,
+      "id": "abisee/cnn_dailymail:2fd9d5470c00af32434dfbdbc02cdeba7e162162",
+      "class": "summ",
+      "prompt_tokens": 815,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 659,
+      "id": "mmlu-redux-2.0:high_school_biology:9a861bcb81",
+      "class": "knowledge",
+      "prompt_tokens": 103,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 660,
+      "id": "mmlu-redux-2.0:prehistory:2569dae60a",
+      "class": "knowledge",
+      "prompt_tokens": 86,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 661,
+      "id": "mmlu-redux-2.0:moral_scenarios:e55388a53d",
+      "class": "knowledge",
+      "prompt_tokens": 135,
+      "max_tokens": 8
+    },
+    {
+      "request_id": 662,
+      "id": "platinum-bench/hotpotqa:5a81711455429938b614233e",
+      "class": "rag_multihop",
+      "prompt_tokens": 235,
+      "max_tokens": 64
+    },
+    {
+      "request_id": 663,
+      "id": "gorilla-llm/BFCL_v3_simple:simple_36",
+      "class": "tool",
+      "prompt_tokens": 252,
+      "max_tokens": 256
+    },
+    {
+      "request_id": 664,
+      "id": "allenai/WildChat-1M:c53496d852d48034177f5cf3f04f0494",
+      "class": "chat",
+      "prompt_tokens": 13,
+      "max_tokens": 1024
+    },
+    {
+      "request_id": 665,
+      "id": "mmlu-redux-2.0:high_school_computer_science:2cdaa549df",
+      "class": "knowledge",
+      "prompt_tokens": 125,
+      "max_tokens": 8
+    }
+  ]
+}

@@ -53,7 +53,7 @@ scripts/
   simulation/         run_study.sh
 data/                 frozen inputs; see data/README.md
 results/
-  physical/<fleet>/<scenario>/<method>/   experiment.json, result.json, attempt-NN/ (raw request log, not in git)
+  physical/<fleet>/<scenario>/<method>/   experiment.json, result.json, attempt-NN/ (raw request log)
   simulation/{gate,ablation}/             one JSON per fleet setting
   main-table.json
 docs/ablation.md      what each RO-S component contributes (simulation)

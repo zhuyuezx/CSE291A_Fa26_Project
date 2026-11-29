@@ -1,0 +1,270 @@
+{
+  "ids": [
+    "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+    "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28",
+    "allenai/WildChat-1M:453d09f34bae3c2ce20ba9086a234eb0",
+    "allenai/WildChat-1M:3cfcf705ffad057aa904af860679433b",
+    "platinum-bench/hotpotqa:5a807ceb554299485f598616",
+    "platinum-bench/hotpotqa:5a78b5f7554299148911f95b",
+    "gorilla-llm/BFCL_v3_simple:simple_382",
+    "allenai/WildChat-1M:ed5ff1a04354297b05c0726223a2cf80"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    5.118474404005139,
+    10.236948808010277,
+    15.355423212015417
+  ],
+  "observations": [
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+      "worker": "C1",
+      "latency_s": 47.94433735898929,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.4664598684163031,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28",
+      "worker": "C1",
+      "latency_s": 107.93241576600121,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+          "elapsed": 0.0018075839907396585,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        9.717913925339648,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.46465228442556344,
+        46.481624785665,
+        0.0,
+        0.0018075839907396585,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:453d09f34bae3c2ce20ba9086a234eb0",
+      "worker": "C1",
+      "latency_s": 155.47648412798299,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+          "elapsed": 0.0030699440103489906,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28"
+        ]
+      },
+      "features": [
+        1.0,
+        0.11106187343245312,
+        46.481624785665,
+        9.717913925339648,
+        46.481624785665,
+        0.4633899244059541,
+        46.481624785665,
+        1.0,
+        0.0030699440103489906,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:3cfcf705ffad057aa904af860679433b",
+      "worker": "C1",
+      "latency_s": 216.70716966601321,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+          "elapsed": 0.007439745997544378,
+          "processed": 0,
+          "total": 54,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28",
+          "allenai/WildChat-1M:453d09f34bae3c2ce20ba9086a234eb0"
+        ]
+      },
+      "features": [
+        1.0,
+        10.5397717887398,
+        46.481624785665,
+        9.8289757987721,
+        92.96324957133,
+        0.4664598684163031,
+        46.481624785665,
+        2.0,
+        0.007439745997544378,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5a807ceb554299485f598616",
+      "worker": "C1",
+      "latency_s": 223.33950380401802,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+          "elapsed": 0.007704805000685155,
+          "processed": 0,
+          "total": 54,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28",
+          "allenai/WildChat-1M:453d09f34bae3c2ce20ba9086a234eb0",
+          "allenai/WildChat-1M:3cfcf705ffad057aa904af860679433b"
+        ]
+      },
+      "features": [
+        1.0,
+        3.90937794482235,
+        2.9051015491040624,
+        20.3687475875119,
+        139.444874356995,
+        0.4664598684163031,
+        46.481624785665,
+        3.0,
+        0.007704805000685155,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5a78b5f7554299148911f95b",
+      "worker": "C1",
+      "latency_s": 222.0061659560015,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+          "elapsed": 5.1177734270168,
+          "processed": 54,
+          "total": 54,
+          "decoded": 102
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28",
+          "allenai/WildChat-1M:453d09f34bae3c2ce20ba9086a234eb0",
+          "allenai/WildChat-1M:3cfcf705ffad057aa904af860679433b",
+          "platinum-bench/hotpotqa:5a807ceb554299485f598616"
+        ]
+      },
+      "features": [
+        1.0,
+        3.4984490131222734,
+        2.9051015491040624,
+        24.27812553233425,
+        142.34997590609905,
+        0.0,
+        41.8516191917804,
+        4.0,
+        5.1177734270168,
+        1.0
+      ],
+      "output_tokens": 7
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_382",
+      "worker": "C1",
+      "latency_s": 223.1285790760012,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+          "elapsed": 10.23781618499197,
+          "processed": 54,
+          "total": 54,
+          "decoded": 215
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28",
+          "allenai/WildChat-1M:453d09f34bae3c2ce20ba9086a234eb0",
+          "allenai/WildChat-1M:3cfcf705ffad057aa904af860679433b",
+          "platinum-bench/hotpotqa:5a807ceb554299485f598616",
+          "platinum-bench/hotpotqa:5a78b5f7554299148911f95b"
+        ]
+      },
+      "features": [
+        1.0,
+        3.8205284460763873,
+        11.62040619641625,
+        27.776574545456526,
+        145.25507745520312,
+        0.0,
+        36.72229926914354,
+        5.0,
+        10.23781618499197,
+        1.0
+      ],
+      "output_tokens": 57
+    },
+    {
+      "workload": "allenai/WildChat-1M:ed5ff1a04354297b05c0726223a2cf80",
+      "worker": "C1",
+      "latency_s": 224.97968929001945,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/357.json",
+          "elapsed": 15.354632297996432,
+          "processed": 54,
+          "total": 54,
+          "decoded": 327
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d8d9d403450739f8f85c46eaa86bcf28",
+          "allenai/WildChat-1M:453d09f34bae3c2ce20ba9086a234eb0",
+          "allenai/WildChat-1M:3cfcf705ffad057aa904af860679433b",
+          "platinum-bench/hotpotqa:5a807ceb554299485f598616",
+          "platinum-bench/hotpotqa:5a78b5f7554299148911f95b",
+          "gorilla-llm/BFCL_v3_simple:simple_382"
+        ]
+      },
+      "features": [
+        1.0,
+        1.6992466635165326,
+        46.481624785665,
+        31.59710299153291,
+        156.87548365161936,
+        0.0,
+        31.63837155821143,
+        6.0,
+        15.354632297996432,
+        1.0
+      ],
+      "output_tokens": 116
+    }
+  ]
+}

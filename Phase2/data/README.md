@@ -36,4 +36,4 @@ seed above (on Windows: the files were written with CRLF line endings, and the p
 those exact bytes, so git must not convert them; see `.gitattributes`). The `*-trace2` bundles are
 the trace-1 bundle with `plan_sha256` (and `purpose`) changed to the trace-2 plan.
 
-`workloads/` and `measurements/` and the two large `length-predictor/` files are not in git.
+

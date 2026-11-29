@@ -1,0 +1,980 @@
+{
+  "ids": [
+    "gorilla-llm/BFCL_v3_simple:simple_107",
+    "mmlu-redux-2.0:astronomy:8740e4133a",
+    "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+    "google/IFEval:3424",
+    "mbpp-sanitized:103",
+    "google/IFEval:1825",
+    "gorilla-llm/BFCL_v3_simple:simple_62",
+    "dgslibisey/MuSiQue:2hop__341305_332933",
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+    "gorilla-llm/BFCL_v3_simple:simple_37",
+    "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+    "madrylab/gsm8k-platinum:338ea768c17e",
+    "google/IFEval:1248",
+    "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+    "gorilla-llm/BFCL_v3_simple:simple_325",
+    "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+    "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+    "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+    "platinum-bench/hotpotqa:5ac19f405542991316484b5b",
+    "allenai/WildChat-1M:32ce0e68a5fe5e6347c548228d6bedf3",
+    "allenai/WildChat-1M:bc426acff971b3024ed3dbfddbc75771",
+    "allenai/WildChat-1M:348972dcdceaffff3e19d18d5bd9d8c2",
+    "platinum-bench/squad:5a8359c1e60761001a2eb5f3",
+    "google/IFEval:1314"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    0.01,
+    0.012,
+    0.014,
+    0.016,
+    0.018000000000000002,
+    0.02,
+    0.022,
+    0.024,
+    0.026000000000000002,
+    0.028,
+    0.03,
+    0.032,
+    0.034,
+    8.805562717694961,
+    17.611125435389923,
+    26.416688153084884,
+    35.222250870779845,
+    44.02781358847481,
+    52.83337630616977
+  ],
+  "observations": [
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+      "worker": "C2",
+      "latency_s": 5.195138613024028,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.8546820135759774,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 33
+    },
+    {
+      "workload": "mmlu-redux-2.0:astronomy:8740e4133a",
+      "worker": "C2",
+      "latency_s": 6.260151183989365,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.001721498992992565,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7418728054303909,
+        0.7796688841237096,
+        0.0,
+        0.0,
+        1.8529605145829848,
+        24.949404291958707,
+        0.0,
+        0.001721498992992565,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+      "worker": "C2",
+      "latency_s": 19.642325166001683,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.0034188379941042513,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a"
+        ]
+      },
+      "features": [
+        1.0,
+        2.358595617264545,
+        24.949404291958707,
+        0.7418728054303909,
+        0.7796688841237096,
+        1.8512631755818731,
+        24.949404291958707,
+        1.0,
+        0.0034188379941042513,
+        1.0
+      ],
+      "output_tokens": 111
+    },
+    {
+      "workload": "google/IFEval:3424",
+      "worker": "C2",
+      "latency_s": 42.09757919298136,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.009505594993242994,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1"
+        ]
+      },
+      "features": [
+        1.0,
+        0.18196880133198268,
+        99.79761716783483,
+        3.1004684226949357,
+        25.729073176082416,
+        1.8546820135759774,
+        24.949404291958707,
+        2.0,
+        0.009505594993242994,
+        1.0
+      ],
+      "output_tokens": 221
+    },
+    {
+      "workload": "mbpp-sanitized:103",
+      "worker": "C2",
+      "latency_s": 94.05593669399968,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.009991371975047514,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424"
+        ]
+      },
+      "features": [
+        1.0,
+        0.545906403995948,
+        49.898808583917415,
+        3.2824372240269186,
+        125.52669034391724,
+        1.8546820135759774,
+        24.949404291958707,
+        3.0,
+        0.009991371975047514,
+        1.0
+      ],
+      "output_tokens": 512
+    },
+    {
+      "workload": "google/IFEval:1825",
+      "worker": "C2",
+      "latency_s": 117.53966132202186,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.028195253980811685,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103"
+        ]
+      },
+      "features": [
+        1.0,
+        0.41292920302257613,
+        99.79761716783483,
+        3.8283436280228664,
+        175.42549892783467,
+        1.8546820135759774,
+        24.949404291958707,
+        4.0,
+        0.028195253980811685,
+        1.0
+      ],
+      "output_tokens": 229
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:338ea768c17e",
+      "worker": "C2",
+      "latency_s": 167.15995047599426,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.032279445993481204,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6438896047131695,
+        49.898808583917415,
+        4.241272831045443,
+        275.22311609566947,
+        1.8546820135759774,
+        24.949404291958707,
+        5.0,
+        0.032279445993481204,
+        1.0
+      ],
+      "output_tokens": 488
+    },
+    {
+      "workload": "google/IFEval:1248",
+      "worker": "C2",
+      "latency_s": 218.0793979220034,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.03259419399546459,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e"
+        ]
+      },
+      "features": [
+        1.0,
+        0.31494600230535463,
+        99.79761716783483,
+        4.8851624357586125,
+        325.12192467958687,
+        1.8546820135759774,
+        24.949404291958707,
+        6.0,
+        0.03259419399546459,
+        1.0
+      ],
+      "output_tokens": 506
+    },
+    {
+      "workload": "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+      "worker": "C2",
+      "latency_s": 241.53343277500244,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.033918790984898806,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248"
+        ]
+      },
+      "features": [
+        1.0,
+        7.894646457787557,
+        24.949404291958707,
+        5.200108438063967,
+        424.9195418474217,
+        1.8546820135759774,
+        24.949404291958707,
+        7.0,
+        0.033918790984898806,
+        1.0
+      ],
+      "output_tokens": 158
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__341305_332933",
+      "worker": "C2",
+      "latency_s": 256.074815097003,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.034111114975530654,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6"
+        ]
+      },
+      "features": [
+        1.0,
+        14.711477707685678,
+        6.237351072989677,
+        13.094754895851523,
+        449.8689461393804,
+        1.8546820135759774,
+        24.949404291958707,
+        8.0,
+        0.034111114975530654,
+        1.0
+      ],
+      "output_tokens": 6
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_37",
+      "worker": "C2",
+      "latency_s": 262.24286973499693,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.034468822996132076,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933"
+        ]
+      },
+      "features": [
+        1.0,
+        2.04364961495919,
+        24.949404291958707,
+        27.8062326035372,
+        456.1062972123701,
+        1.8546820135759774,
+        24.949404291958707,
+        9.0,
+        0.034468822996132076,
+        1.0
+      ],
+      "output_tokens": 42
+    },
+    {
+      "workload": "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+      "worker": "C2",
+      "latency_s": 271.6056775129982,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.034719933988526464,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37"
+        ]
+      },
+      "features": [
+        1.0,
+        0.06998800051230103,
+        99.79761716783483,
+        29.84988221849639,
+        481.0557015043288,
+        1.8546820135759774,
+        24.949404291958707,
+        10.0,
+        0.034719933988526464,
+        1.0
+      ],
+      "output_tokens": 92
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+      "worker": "C2",
+      "latency_s": 343.0058525589993,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.03511593598523177,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d"
+        ]
+      },
+      "features": [
+        1.0,
+        0.3779352027664256,
+        99.79761716783483,
+        29.919870219008693,
+        580.8533186721636,
+        1.8546820135759774,
+        24.949404291958707,
+        11.0,
+        0.03511593598523177,
+        1.0
+      ],
+      "output_tokens": 708
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_325",
+      "worker": "C2",
+      "latency_s": 347.5112536410161,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.03535825098515488,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json"
+        ]
+      },
+      "features": [
+        1.0,
+        1.6587156121415345,
+        24.949404291958707,
+        30.297805421775116,
+        680.6509358399985,
+        1.8546820135759774,
+        24.949404291958707,
+        12.0,
+        0.03535825098515488,
+        1.0
+      ],
+      "output_tokens": 29
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+      "worker": "C2",
+      "latency_s": 355.7768566769955,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 0.035583424993092194,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325"
+        ]
+      },
+      "features": [
+        1.0,
+        1.8616808136272076,
+        6.237351072989677,
+        31.95652103391665,
+        705.6003401319572,
+        1.8546820135759774,
+        24.949404291958707,
+        13.0,
+        0.035583424993092194,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+      "worker": "C2",
+      "latency_s": 360.27462514699437,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 1.06832427700283,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d"
+        ]
+      },
+      "features": [
+        1.0,
+        1.8126892132685968,
+        6.237351072989677,
+        33.81820184754386,
+        711.8376912049469,
+        1.8546820135759774,
+        24.949404291958707,
+        14.0,
+        1.06832427700283,
+        1.0
+      ],
+      "output_tokens": 37
+    },
+    {
+      "workload": "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+      "worker": "C2",
+      "latency_s": 368.26399921797565,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 1.0687336940027308,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066"
+        ]
+      },
+      "features": [
+        1.0,
+        1.623721611885384,
+        6.237351072989677,
+        35.63089106081246,
+        718.0750422779365,
+        1.8546820135759774,
+        24.949404291958707,
+        15.0,
+        1.0687336940027308,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_62",
+      "worker": "C2",
+      "latency_s": 375.60147524700733,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_107",
+          "elapsed": 1.0690139599901158,
+          "processed": 0,
+          "total": 277,
+          "decoded": 0
+        },
+        "waiting": [
+          "mmlu-redux-2.0:astronomy:8740e4133a",
+          "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+          "platinum-bench/squad:571117d4a58dae1900cd6c0e"
+        ]
+      },
+      "features": [
+        1.0,
+        2.1066388154202613,
+        24.949404291958707,
+        37.25461267269784,
+        724.3123933509262,
+        1.8546820135759774,
+        24.949404291958707,
+        16.0,
+        1.0690139599901158,
+        1.0
+      ],
+      "output_tokens": 54
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5ac19f405542991316484b5b",
+      "worker": "C2",
+      "latency_s": 375.8031840409967,
+      "state": {
+        "active": {
+          "workload": "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "elapsed": 2.5397647219942883,
+          "processed": 349,
+          "total": 349,
+          "decoded": 2
+        },
+        "waiting": [
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+          "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+          "gorilla-llm/BFCL_v3_simple:simple_62"
+        ]
+      },
+      "features": [
+        1.0,
+        1.560732411424313,
+        6.237351072989677,
+        36.26078306542317,
+        723.5327244668025,
+        0.0,
+        24.75448707092778,
+        15.0,
+        2.5397647219942883,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "allenai/WildChat-1M:32ce0e68a5fe5e6347c548228d6bedf3",
+      "worker": "C2",
+      "latency_s": 437.3292863959796,
+      "state": {
+        "active": {
+          "workload": "abisee/cnn_dailymail:8d6a67153dbc650912943f799afb675b50c149e1",
+          "elapsed": 11.345362432999536,
+          "processed": 349,
+          "total": 349,
+          "decoded": 90
+        },
+        "waiting": [
+          "google/IFEval:3424",
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+          "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+          "gorilla-llm/BFCL_v3_simple:simple_62",
+          "platinum-bench/hotpotqa:5ac19f405542991316484b5b"
+        ]
+      },
+      "features": [
+        1.0,
+        1.4137576103484808,
+        99.79761716783483,
+        37.82151547684748,
+        729.7700755397922,
+        0.0,
+        16.178129345566973,
+        16.0,
+        11.345362432999536,
+        1.0
+      ],
+      "output_tokens": 685
+    },
+    {
+      "workload": "allenai/WildChat-1M:bc426acff971b3024ed3dbfddbc75771",
+      "worker": "C2",
+      "latency_s": 512.1014480160084,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:3424",
+          "elapsed": 6.7660311560030095,
+          "processed": 38,
+          "total": 38,
+          "decoded": 63
+        },
+        "waiting": [
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+          "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+          "gorilla-llm/BFCL_v3_simple:simple_62",
+          "platinum-bench/hotpotqa:5ac19f405542991316484b5b",
+          "allenai/WildChat-1M:32ce0e68a5fe5e6347c548228d6bedf3"
+        ]
+      },
+      "features": [
+        1.0,
+        0.21696280158813322,
+        99.79761716783483,
+        39.05330428586398,
+        729.7700755397922,
+        0.0,
+        93.65772470536061,
+        16.0,
+        6.7660311560030095,
+        1.0
+      ],
+      "output_tokens": 827
+    },
+    {
+      "workload": "allenai/WildChat-1M:348972dcdceaffff3e19d18d5bd9d8c2",
+      "worker": "C2",
+      "latency_s": 528.9712221839873,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:3424",
+          "elapsed": 15.571572639018996,
+          "processed": 38,
+          "total": 38,
+          "decoded": 151
+        },
+        "waiting": [
+          "mbpp-sanitized:103",
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+          "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+          "gorilla-llm/BFCL_v3_simple:simple_62",
+          "platinum-bench/hotpotqa:5ac19f405542991316484b5b",
+          "allenai/WildChat-1M:32ce0e68a5fe5e6347c548228d6bedf3",
+          "allenai/WildChat-1M:bc426acff971b3024ed3dbfddbc75771"
+        ]
+      },
+      "features": [
+        1.0,
+        0.07698680056353113,
+        99.79761716783483,
+        39.27026708745211,
+        829.567692707627,
+        0.0,
+        85.08136697999981,
+        17.0,
+        15.571572639018996,
+        1.0
+      ],
+      "output_tokens": 255
+    },
+    {
+      "workload": "platinum-bench/squad:5a8359c1e60761001a2eb5f3",
+      "worker": "C2",
+      "latency_s": 528.1792359460087,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:103",
+          "elapsed": 1.9157225980015937,
+          "processed": 90,
+          "total": 90,
+          "decoded": 11
+        },
+        "waiting": [
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+          "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+          "gorilla-llm/BFCL_v3_simple:simple_62",
+          "platinum-bench/hotpotqa:5ac19f405542991316484b5b",
+          "allenai/WildChat-1M:32ce0e68a5fe5e6347c548228d6bedf3",
+          "allenai/WildChat-1M:bc426acff971b3024ed3dbfddbc75771",
+          "allenai/WildChat-1M:348972dcdceaffff3e19d18d5bd9d8c2"
+        ]
+      },
+      "features": [
+        1.0,
+        1.5817288115780035,
+        6.237351072989677,
+        38.80134748401969,
+        879.4665012915444,
+        0.0,
+        48.82676386824731,
+        17.0,
+        1.9157225980015937,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "google/IFEval:1314",
+      "worker": "C2",
+      "latency_s": 567.6320410929911,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:103",
+          "elapsed": 10.721641973999795,
+          "processed": 90,
+          "total": 90,
+          "decoded": 100
+        },
+        "waiting": [
+          "google/IFEval:1825",
+          "madrylab/gsm8k-platinum:338ea768c17e",
+          "google/IFEval:1248",
+          "abisee/cnn_dailymail:b88fbf448a4eb96612c76787f7601e4d4f8573c6",
+          "dgslibisey/MuSiQue:2hop__341305_332933",
+          "gorilla-llm/BFCL_v3_simple:simple_37",
+          "allenai/WildChat-1M:f4228131c050b479a8e86fa97aa4922d",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/216.json",
+          "gorilla-llm/BFCL_v3_simple:simple_325",
+          "platinum-bench/hotpotqa:5a83411655429966c78a6b5d",
+          "platinum-bench/hotpotqa:5ac2cb09554299657fa29066",
+          "platinum-bench/squad:571117d4a58dae1900cd6c0e",
+          "gorilla-llm/BFCL_v3_simple:simple_62",
+          "platinum-bench/hotpotqa:5ac19f405542991316484b5b",
+          "allenai/WildChat-1M:32ce0e68a5fe5e6347c548228d6bedf3",
+          "allenai/WildChat-1M:bc426acff971b3024ed3dbfddbc75771",
+          "allenai/WildChat-1M:348972dcdceaffff3e19d18d5bd9d8c2",
+          "platinum-bench/squad:5a8359c1e60761001a2eb5f3"
+        ]
+      },
+      "features": [
+        1.0,
+        0.3849340028176557,
+        99.79761716783483,
+        40.3830762955977,
+        885.7038523645341,
+        0.0,
+        40.152947532371044,
+        18.0,
+        10.721641973999795,
+        1.0
+      ],
+      "output_tokens": 478
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "ids": [
+    "allenai/WildChat-1M:6fcbe710a46d85279063c9fa1ef409f5",
+    "gorilla-llm/BFCL_v3_simple:simple_396",
+    "mbpp-sanitized:284",
+    "abisee/cnn_dailymail:4fe1f7d5e17d369f7a36ee514643bf80486e2e41",
+    "allenai/WildChat-1M:f948fc1da25ae6a6d8994433d3891aa4",
+    "mmlu-redux-2.0:prehistory:abb443e179",
+    "google/IFEval:1001",
+    "madrylab/gsm8k-platinum:a61da77ba013"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "workload": "allenai/WildChat-1M:6fcbe710a46d85279063c9fa1ef409f5",
+      "worker": "C2",
+      "latency_s": 42.366598703025375,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        3.3314288243855295,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 387
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_396",
+      "worker": "C2",
+      "latency_s": 5.35563222100609,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.0576472150616505,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 33
+    },
+    {
+      "workload": "mbpp-sanitized:284",
+      "worker": "C2",
+      "latency_s": 12.974908289994346,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7068788051742404,
+        49.898808583917415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 121
+    },
+    {
+      "workload": "abisee/cnn_dailymail:4fe1f7d5e17d369f7a36ee514643bf80486e2e41",
+      "worker": "C2",
+      "latency_s": 40.30819145499845,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        13.892618101691756,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 254
+    },
+    {
+      "workload": "allenai/WildChat-1M:f948fc1da25ae6a6d8994433d3891aa4",
+      "worker": "C2",
+      "latency_s": 74.44766045501456,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.2589556018955138,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 733
+    },
+    {
+      "workload": "mmlu-redux-2.0:prehistory:abb443e179",
+      "worker": "C2",
+      "latency_s": 0.7266470019822009,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.3919328028688858,
+        0.7796688841237096,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "google/IFEval:1001",
+      "worker": "C2",
+      "latency_s": 15.044937193015357,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.2659544019467439,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 142
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:a61da77ba013",
+      "worker": "C2",
+      "latency_s": 45.95419096999103,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.811860805942692,
+        49.898808583917415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 449
+    }
+  ]
+}

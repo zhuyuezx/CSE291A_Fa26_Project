@@ -1,10 +1,3 @@
-# Large inputs and raw request logs stay local (see data/README.md).
-data/workloads/
-data/measurements/
-data/length-predictor/dataset.json
-data/length-predictor/prompts.jsonl
-results/physical/**/attempt-*/
-archive/old-results/
 # Research-process documents and earlier code stay local.
 archive/
 docs/experiment-log/
