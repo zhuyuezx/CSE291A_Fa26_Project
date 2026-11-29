@@ -5,4 +5,3 @@ data/length-predictor/dataset.json
 data/length-predictor/prompts.jsonl
 results/physical/**/attempt-*/
 archive/old-results/
-archive/failed/
