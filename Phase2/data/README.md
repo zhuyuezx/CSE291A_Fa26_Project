@@ -30,10 +30,14 @@ SHA-256, and the dispatcher refuses to run if a hash differs.
 | `gpu-trace2.json` | GPU, second trace (same prompts, new arrivals) | 0.5557 | 2611281 | `ros.prep.make_plan` |
 | `mixed-trace1.json` | Mixed (T4, C2, C3) | 0.5493 | 2611272 | `ros.prep.make_plan` |
 | `mixed-trace2.json` | Mixed, second trace | 0.5493 | 2611291 | `ros.prep.make_plan` |
+| `mixed-heavy.json` | Mixed, 1.5× the trace-1 rate | 0.824 | 2611272 | `ros.prep.make_plan` |
+| `six-trace1.json` | Six devices (C1, C2, C3, T4, L4A, L4B); also staged join/leave | 0.7354 | 2611301 | `ros.prep.make_plan` |
+| `six-trace2.json` | Six devices, second trace | 0.7354 | 2611311 | `ros.prep.make_plan` |
 
 The four GPU and mixed plans regenerate byte-identically with `ros.prep.make_plan` and the rate and
 seed above (on Windows: the files were written with CRLF line endings, and the pinned hashes are of
 those exact bytes, so git must not convert them; see `.gitattributes`). The `*-trace2` bundles are
-the trace-1 bundle with `plan_sha256` (and `purpose`) changed to the trace-2 plan.
+the trace-1 bundle with `plan_sha256` (and `purpose`) changed to the trace-2 plan; `six-trace2` was
+made directly with `ros.prep.make_bundle` (same predictor, class lengths and hashes as `six-trace1`).
 
 

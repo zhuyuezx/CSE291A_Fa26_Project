@@ -22,7 +22,7 @@ PLANS, PHYSICAL = PHASE2 / "data" / "plans", PHASE2 / "results" / "physical"
 METHODS = [("fifo", "FIFO"), ("round-robin", "Round robin"), ("goodserve", "GoodServe"), ("ect", "ECT"),
            ("tail-capability-prior", "Frozen prior"), ("ep-capability", "EP"), ("ep-ect", "EPI"),
            ("ro-g", "RO-G"), ("ro-s", "RO-S")]
-# (key, label, [(plan, scenario directory), ...], index where a device joins/leaves)
+# (key, label, [(plan, scenario directory), ...], index where a device joins/leaves, or a tuple of them)
 SETTINGS = [
     ("cpu_fixed", "CPU fleet (C1, C2, C3), fixed", [("cpu-chat", "cpu-fleet/fixed")], None),
     ("gpu_fixed_t1", "GPU fleet (T4, L4A, L4B), fixed, trace 1", [("gpu-trace1", "gpu-fleet/fixed-trace1")], None),
@@ -37,8 +37,13 @@ SETTINGS = [
     ("mixed_join", "Mixed fleet, C3 joins at request 500", [("mixed-trace1", "mixed-fleet/join-C3")], 500),
     ("mixed_leave", "Mixed fleet, C3 leaves at request 500", [("mixed-trace1", "mixed-fleet/leave-C3")], 500),
     ("mixed_heavy", "Mixed fleet, fixed, 1.5x load", [("mixed-heavy", "mixed-fleet/fixed-heavy")], None),
-    ("six_fixed", "Six-device fleet (C1, C2, C3, T4, L4A, L4B), fixed", [("six-trace1", "six-fleet/fixed")], None),
+    ("six_fixed", "Six-device fleet (C1, C2, C3, T4, L4A, L4B), fixed, trace 1", [("six-trace1", "six-fleet/fixed-trace1")], None),
+    ("six_fixed_t2", "Six-device fleet, fixed, trace 2", [("six-trace2", "six-fleet/fixed-trace2")], None),
+    ("six_fixed_pooled", "Six-device fleet, fixed, traces 1+2 pooled",
+     [("six-trace1", "six-fleet/fixed-trace1"), ("six-trace2", "six-fleet/fixed-trace2")], None),
     ("cpu_fixed_sameday", "CPU fleet, fixed, RO-S and ECT on the same day", [("cpu-chat", "cpu-fleet/fixed-sameday")], None),
+    ("six_leave", "Six-device fleet, L4B leaves at 300, C3 at 600", [("six-trace1", "six-fleet/leave-L4B-C3")], (300, 600)),
+    ("six_join", "Six-device fleet, C3 joins at 300, L4B at 600", [("six-trace1", "six-fleet/join-C3-L4B")], (300, 600)),
 ]
 
 
@@ -79,10 +84,12 @@ def main():
             row = {"name": name, "p50_s": t["p50"], "p95_s": t["p95"], "p99_s": t["p99"], "mean_s": t["mean"],
                    "slo": m["deadline_fraction"], "decision_p50_ms": 1000 * pct(dec, 50) if dec else None,
                    "decision_p95_ms": 1000 * pct(dec, 95) if dec else None}
-            if split is not None:
+            if isinstance(split, int):
                 for seg, rows in (("before", runs[p][:split]), ("after", runs[p][split:])):
-                    s = latency_metrics(rows, 25.)["turnaround_s"]
-                    row[f"{seg}_p95_s"] = s["p95"]
+                    row[f"{seg}_p95_s"] = latency_metrics(rows, 25.)["turnaround_s"]["p95"]
+            elif split is not None:   # staged events: p95 from each event on
+                for i in split:
+                    row[f"from_{i}_p95_s"] = latency_metrics(runs[p][i:], 25.)["turnaround_s"]["p95"]
             if "ro-s" in runs and p != "ro-s":
                 c = compare(runs[p], runs["ro-s"])
                 low, high = c["blocks"]["50"]["descriptive_95_interval_s"]
