@@ -10,6 +10,7 @@ usage (from Phase2/): python -m ros.live.dispatch --data data/workloads/gpu-test
     --endpoint T4=http://... --anchor data/anchors/T4.json ... --ro-pool data/ro-pool.json --ro-beta 0.25
     --policies ect goodserve ro-g ro-s --out results/physical/gpu-fleet/fixed-trace1
     [--join L4B@500 ... | --leave L4B@300 --leave C3@600]   (each device joins or leaves at most once)
+    [--policies ro-s-oracle --true-lengths data/true-lengths/gpu-fleet.json]   (diagnostic upper bound)
 """
 
 import argparse
@@ -17,20 +18,20 @@ from collections import Counter
 import hashlib
 from pathlib import Path
 
-from ros.common import DEADLINE, GENERATION, TELEMETRY, read, write_json
+from ros.common import DEADLINE, GENERATION, read, write_json
 from ros.devices import calibration
 from ros.lengths import ClassRemainder, HttpEmbedder, LinearLengthPredictor
-from ros.live.client import deployment_check, endpoints_from
+from ros.live.client import chat_body, deployment_check, endpoints_from
 from ros.live.replay import run_policy
 from ros.routers.base import Router
 from ros.routers.baselines import ECT_MODEL, GoodServeDispatch, PrefetchEmbedProgressRouter, TailShapeRouter
 from ros.routers.rog import ROGRouter
-from ros.routers.ros import ROSRouter
+from ros.routers.ros import ROSRouter, TrueLengthROSRouter
 from ros.workload import demands_for, read_pool
 
 
 POLICIES = ("fifo", "round-robin", "ect", "goodserve", "tail-capability-prior", "ep-capability", "ep-ect",
-            "ro-g", "ro-s")
+            "ro-g", "ro-s", "ro-s-oracle")
 
 
 def digest(path):
@@ -54,11 +55,15 @@ def main():
     parser.add_argument("--ro-beta", type=float, help="rollout guard beta (0.25); required by ro-s, optional for ro-g (omit = no guard)")
     parser.add_argument("--ros-q", type=float, default=4., help="RO-S insertion cost exponent")
     parser.add_argument("--ros-m", type=int, default=1, help="RO-S: most waiting requests one request may overtake")
+    parser.add_argument("--true-lengths", type=Path,
+                        help="measured output tokens per request and device (ros.prep.true_lengths); for ro-s-oracle")
     args = parser.parse_args()
-    if {"ro-g", "ro-s"} & set(args.policies) and args.ro_pool is None:
-        raise ValueError("ro-g and ro-s need --ro-pool")
-    if "ro-s" in args.policies and args.ro_beta is None:
-        raise ValueError("ro-s needs --ro-beta")
+    if {"ro-g", "ro-s", "ro-s-oracle"} & set(args.policies) and args.ro_pool is None:
+        raise ValueError("ro-g, ro-s and ro-s-oracle need --ro-pool")
+    if {"ro-s", "ro-s-oracle"} & set(args.policies) and args.ro_beta is None:
+        raise ValueError("ro-s and ro-s-oracle need --ro-beta")
+    if ("ro-s-oracle" in args.policies) != (args.true_lengths is not None):
+        raise ValueError("--true-lengths goes with ro-s-oracle, and only with it")
 
     endpoints = endpoints_from(args.endpoint)
     names = tuple(endpoints)
@@ -101,9 +106,10 @@ def main():
         if (row["request_id"], row["prompt_tokens"], row["max_tokens"], row["class"]) != (
                 index, item["prompt_tokens"], item["max_tokens"], item["cls"]):
             raise ValueError("The frozen request differs from the dataset")
-        trace.append((index, row["arrival_s"], row["id"], {
-            "messages": item["messages"], "max_tokens": row["max_tokens"], "stream": True,
-            "stream_options": {"include_usage": True}, "cache_prompt": False, **GENERATION, **TELEMETRY}))
+        trace.append((index, row["arrival_s"], row["id"], chat_body(item, row["max_tokens"])))
+    true_lengths = read(args.true_lengths)["lengths"] if args.true_lengths else None
+    if true_lengths and any(set(names) - set(true_lengths.get(k, {})) for k in keys):
+        raise ValueError("--true-lengths must give every plan request a length on every fleet device")
 
     args.rate, args.pattern, args.seed = plan["rate"], plan["pattern"], plan["seed"]
     args.deadline = DEADLINE
@@ -119,10 +125,12 @@ def main():
     def manifest_for(policy):
         """Run conditions recorded in <out>/<policy>/experiment.json; rollout settings only where used."""
         spec = dict(specification)
-        if policy in ("ro-g", "ro-s"):
+        if policy in ("ro-g", "ro-s", "ro-s-oracle"):
             spec.update(ro_pool_sha256=digest(args.ro_pool), ro_beta=args.ro_beta)
-        if policy == "ro-s":
+        if policy in ("ro-s", "ro-s-oracle"):
             spec["ros"] = {"q": args.ros_q, "m": args.ros_m}
+        if policy == "ro-s-oracle":
+            spec["true_lengths_sha256"] = digest(args.true_lengths)
         return spec
 
     pending = [p for p in args.policies if not (args.out / p / "result.json").exists()]
@@ -149,6 +157,10 @@ def main():
                 router = ROSRouter(profile, metadata, hw, predictor, remainder, embedder, policy,
                                    read(args.ro_pool), plan["rate"], plan["seed"], beta=args.ro_beta,
                                    q=args.ros_q, m=args.ros_m)
+            elif policy == "ro-s-oracle":
+                router = TrueLengthROSRouter(profile, metadata, hw, predictor, remainder, embedder, policy,
+                                             read(args.ro_pool), plan["rate"], plan["seed"], beta=args.ro_beta,
+                                             q=args.ros_q, m=args.ros_m, true_lengths=true_lengths)
             elif policy == "ep-ect":
                 router = PrefetchEmbedProgressRouter(profile, metadata, ECT_MODEL, hw, predictor, remainder, embedder, policy)
             else:

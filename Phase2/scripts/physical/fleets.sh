@@ -7,6 +7,12 @@ T4=${T4:-http://172.31.11.54:8080}; L4A=${L4A:-http://172.31.56.6:8080}; L4B=${L
 FROZEN=(--models data/baseline-models/shared-and-sota.json --capability-model data/baseline-models/capability.json
         --ro-pool data/ro-pool.json --ro-beta 0.25 --timeout 5400)
 
+oracle_args() {  # oracle_args POLICY...  ->  sets ORACLE (measured lengths of $fleet, only for ro-s-oracle)
+  ORACLE=()
+  for p in "$@"; do [ "$p" = ro-s-oracle ] && ORACLE=(--true-lengths "data/true-lengths/$fleet-fleet.json"); done
+  return 0
+}
+
 fleet_args() {   # fleet_args FLEET TRACE  ->  sets ARGS
   local fleet=$1 trace=$2
   case $fleet in

@@ -1,0 +1,6 @@
+{"workload": "mmlu-redux-2.0:high_school_government_and_politics:38f0a6e4ac", "endpoint": "T4", "ok": true, "output_tokens": 2, "decode_ms": 10.467}
+{"workload": "mmlu-redux-2.0:high_school_geography:bac956d00c", "endpoint": "T4", "ok": true, "output_tokens": 2, "decode_ms": 10.185}
+{"workload": "mmlu-redux-2.0:professional_medicine:6a3af7e2c3", "endpoint": "T4", "ok": true, "output_tokens": 2, "decode_ms": 10.334}
+{"workload": "mmlu-redux-2.0:medical_genetics:4ae8b2cc0e", "endpoint": "T4", "ok": true, "output_tokens": 2, "decode_ms": 10.259}
+{"workload": "mmlu-redux-2.0:security_studies:5f2be383e1", "endpoint": "T4", "ok": true, "output_tokens": 2, "decode_ms": 10.39}
+{"workload": "mmlu-redux-2.0:nutrition:f52602ee9a", "endpoint": "T4", "ok": true, "output_tokens": 2, "decode_ms": 10.216}

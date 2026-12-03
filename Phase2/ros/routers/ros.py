@@ -106,3 +106,20 @@ class ROSRouter(ROGRouter):
         index = head + positions[worker]
         return worker, completion, RouteContext((), now, 0, {"model_scores": costs, "waits": waits,
                                                             "insert_index": index}), index
+
+
+class TrueLengthROSRouter(ROSRouter):
+    """Diagnostic upper bound: RO-S with each request's measured output length on each device
+    (true_lengths[workload][device]) in place of the prediction. The embedding call still runs, so
+    decision time stays comparable; sampled futures keep their predicted sizes."""
+
+    def __init__(self, *args, true_lengths, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.true_lengths = true_lengths
+
+    def estimate_service(self, workload, available):
+        self.predicted_length(workload)
+        item, true = self.metadata[workload], self.true_lengths[workload]
+        return {name: (item["prompt_tokens"] / self.hardware[name]["prefill_tps"] +
+                       true[name] / self.hardware[name]["decode_tps"] + self.hardware[name]["health_rtt_s"])
+                for name in available}

@@ -19,6 +19,8 @@ SHA-256, and the dispatcher refuses to run if a hash differs.
 | `anchors/*.json` | Per-device speed grid (prefill/decode tokens/s, health RTT). `cpu-C1-C2.json` holds C1 and C2, `cpu-C3-C4.json` holds C3 (and C4, unused). | `ros.live.anchor` (seed 43 for the CPU files, 0 for the GPUs) |
 | `plans/*.json` | 1,000-request evaluation traces: request ids, arrival times, pool hash. | see below |
 | `bundles/*.json` | Per-plan routing bundle: predictor, class length lists, embedding endpoints, pinned hashes. | `ros.prep.make_bundle` |
+| `measurements/holdout-lengths/{T4,C2,C3}.jsonl` | Held-out requests sent one at a time to fill lengths that no physical run had logged (for the ro-s-oracle diagnostic). | `ros.prep.true_lengths` |
+| `true-lengths/mixed-fleet.json` | Measured output length of every mixed-trace request on T4, C2 and C3, read by `ro-s-oracle` only. | `ros.prep.true_lengths` |
 | `ro-pool.json` | RO pool: 1,000 training requests with out-of-fold predicted lengths and class-mix weights; RO-G/RO-S sample futures from it. | one-off script (no file): the training ids of `measurements/gpu/T4.jsonl`, lengths from `oof-predictions.json`, weights = class quota / class frequency |
 
 ## Plans

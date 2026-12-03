@@ -11,4 +11,5 @@ fleet_args "$fleet" trace1
 flags=(); names=()
 for e in $events; do flags+=(--leave "$e"); names+=("${e%@*}"); done
 out=results/physical/$fleet-fleet/leave-$(IFS=-; echo "${names[*]}")
-python -u -m ros.live.dispatch "${FROZEN[@]}" "${ARGS[@]}" "${flags[@]}" --out "$out" --policies "$@"
+oracle_args "$@"
+python -u -m ros.live.dispatch "${FROZEN[@]}" "${ARGS[@]}" "${ORACLE[@]}" "${flags[@]}" --out "$out" --policies "$@"

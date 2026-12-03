@@ -13,10 +13,16 @@ from urllib.parse import urlsplit
 
 import requests
 
-from ros.common import verify_templates
+from ros.common import GENERATION, TELEMETRY, verify_templates
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "Phase1" / "harness"))
 from workloads import length_prompt  # noqa: E402  (Phase1 prompt builder)
+
+
+def chat_body(item, max_tokens):
+    """The streamed chat request a physical run sends for one dataset item."""
+    return {"messages": item["messages"], "max_tokens": max_tokens, "stream": True,
+            "stream_options": {"include_usage": True}, "cache_prompt": False, **GENERATION, **TELEMETRY}
 
 
 def completion_body(prompt, limit):

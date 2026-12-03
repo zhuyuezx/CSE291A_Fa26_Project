@@ -9,4 +9,5 @@ source "$(dirname "$0")/fleets.sh"
 fleet=$1; trace=$2; shift 2
 fleet_args "$fleet" "$trace"
 out=results/physical/$fleet-fleet/fixed-$trace; [ "$fleet" = cpu ] && out=results/physical/cpu-fleet/fixed
-python -u -m ros.live.dispatch "${FROZEN[@]}" "${ARGS[@]}" --out "$out" --policies "$@"
+oracle_args "$@"
+python -u -m ros.live.dispatch "${FROZEN[@]}" "${ARGS[@]}" "${ORACLE[@]}" --out "$out" --policies "$@"

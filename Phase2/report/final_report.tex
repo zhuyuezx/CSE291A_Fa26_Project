@@ -270,7 +270,9 @@ join, or leave after it drains its queue.
 
 \textbf{Request.} Request $r$ arrives at time $t_r$ with a prompt of $p_r$
 tokens and an output cap. Its output length $L_r$ is unknown until it
-finishes. Its service time on device $d$ is
+finishes; we treat it as the same on every device, which holds within a
+hardware type but only approximately across types (Section~\ref{sec:conclusion}).
+Its service time on device $d$ is
 \begin{equation}
 s_{r,d} \;=\; p_r/\pi_d \;+\; L_r/\delta_d \;+\; \rho_d .
 \label{eq:service}
@@ -703,11 +705,16 @@ higher. Two devices remain, the T4 and the slow-decoding C2, and RO-S's tail
 is on the C2: 35 of its 50 slowest requests ran there, against 15 under
 ECT. On the C2, its completion estimates were too optimistic by 23\,s on
 average, against 10\,s under ECT. A length misprediction costs ten times
-more on a device that decodes ten tokens per second, and the estimate made
-at arrival does not foresee later requests inserted ahead. The same fleet
-at 1.5 times the load, with all three devices (Section~\ref{sec:stress}),
-does not show this loss, so it is tied to a fleet left with one fast and one
-very slow device, not to overload alone. Besides the fixed six-device fleet
+more on a device that decodes ten tokens per second. To test this
+explanation, we reran the same plan with RO-S given each request's measured
+output length on each device in place of the prediction, keeping
+everything else, including insertion (q = 4, m = 1). Its p95 is 81.7\,s,
+22\% below ECT and 25\% below RO-S, and only 3 of its 50 slowest requests
+ran on the C2. Both differences are separable. The loss therefore comes
+from length mispredictions on the slow device, not from insertion. The same
+fleet at 1.5 times the load, with all three devices
+(Section~\ref{sec:stress}), does not show this loss, so it is tied to a
+fleet left with one fast and one very slow device, not to overload alone. Besides the fixed six-device fleet
 (+2.9\% pooled, Section~\ref{sec:stress}), this is the only hardware setting in which
 RO-S's p95 point estimate is above ECT's.
 
@@ -973,26 +980,32 @@ decisions and both safeguards matter. On real fleets it lowers p95 by up to
 requests within the SLO; p99 improves on the CPU and GPU fleets and is 4\%
 higher on the mixed fleet. The two hardware settings where RO-S's p95 is
 above ECT's, a mixed fleet losing a device and the fixed
-six-device fleet, point to the next step:
-estimates that account for later insertions and for mispredictions on slow
-devices.
+six-device fleet, point to the next step. On the first, RO-S with measured
+output lengths is 22\% below ECT, so the next step is better length
+prediction, especially on slow devices.
 
 \textbf{Limitations.}
 \begin{itemize}
   \item The gain is small when one device dominates the fleet: on our
   mixed fleet the p95 gain over ECT is 10\% over two traces and absent on one of them, and p99 is slightly
   higher. When C3 leaves that fleet, RO-S is worse than ECT on p95 (+4\%) and on p99 (+19\%): with one fast and one very slow device
-  left, length mispredictions on the slow device and later insertions make
-  its estimates too optimistic. Bounding how often a request can be
-  overtaken, or accounting for future insertions in the estimate, are
-  natural fixes that we have not evaluated.
+  left, length mispredictions on the slow device make its estimates too
+  optimistic. With measured lengths in place of the prediction, RO-S is
+  22\% below ECT on this setting and 23--40\% below ECT on the fixed mixed
+  fleet (one run each, compared with runs from earlier days). These
+  measured lengths differ by device, so no predictor can reach this bound,
+  but better length prediction is the largest remaining gain on this fleet.
   \item The CPU fleet has one trace and the GPU and mixed fleets two; with
   1{,}000 requests per trace, a p95 rests on 50 requests, so a small p95 difference between two runs is not reliable. We report no significance test.
   \item On the CPU fleet the baselines were run on earlier days than RO-S,
   with the same plan, model and deployment checks.
-  \item Greedy decoding is not bit-identical across CPUs and GPUs, so a
-  request's output length can depend on the device it runs on. The policies
-  therefore see slightly different output lengths for the same trace.
+  \item Greedy decoding is deterministic on a device and identical on devices
+  of the same type (the two L4s agree on all 805 requests both served), but
+  not across hardware types: a T4 and an L4 give the same output length for
+  72\% of requests, and two CPU types for about 65\%, with a 90th-percentile
+  difference of 19--34\%. Eq.~\eqref{eq:service} uses one length per request,
+  so this is a source of error that no predictor of $L_r$ can remove, and the
+  policies see somewhat different output lengths for the same trace.
   \item Each device serves one request at a time; continuous batching
   changes the service model of Eq.~\eqref{eq:service} and is future work.
   \item The length predictor needs an embedding server (here a separate
@@ -1448,7 +1461,7 @@ requests per second. Both pools are held out from training.
 \caption{The ten request classes and their datasets. The GPU and mixed
 fleets use one held-out pool and the CPU fleet another. Token counts are
 medians on GPU trace 1: prompt tokens before the chat template, and output
-tokens in the RO-S run (greedy outputs vary slightly across devices; the
+tokens in the RO-S run (greedy outputs differ across hardware types; the
 instruction-following median ranges from 296 to 369 across runs). Offered
 rates are 0.556 (GPU), 0.549 (mixed) and 0.18 (CPU) requests per second.}
 \label{tab:classes}
