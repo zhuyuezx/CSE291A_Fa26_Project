@@ -30,7 +30,7 @@ from ros.routers.ros import ROSRouter, TrueLengthROSRouter
 from ros.workload import demands_for, read_pool
 
 
-POLICIES = ("fifo", "round-robin", "ect", "goodserve", "tail-capability-prior", "ep-capability", "ep-ect",
+POLICIES = ("fifo", "round-robin", "least-outstanding", "ect", "goodserve", "tail-capability-prior", "ep-capability", "ep-ect",
             "ro-g", "ro-s", "ro-s-oracle")
 
 

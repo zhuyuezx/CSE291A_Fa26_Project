@@ -172,8 +172,9 @@ def event_availability(events):
 
 
 # ------------------------------------------------------------------ traces
-def quotas_for(count):
-    raw = {kind: quota * count / 1000 for kind, quota in CLASS_QUOTAS.items()}
+def quotas_for(count, quotas=CLASS_QUOTAS):
+    total = sum(quotas.values())
+    raw = {kind: quota * count / total for kind, quota in quotas.items()}
     counts = {kind: int(math.floor(value)) for kind, value in raw.items()}
     missing = count - sum(counts.values())
     for kind in sorted(raw, key=lambda key: (-(raw[key] - counts[key]), key))[:missing]:
@@ -181,14 +182,14 @@ def quotas_for(count):
     return counts
 
 
-def mixed_trace(keys, metadata, count, seed, rate, bursty):
-    """Sample `count` requests with the declared class mix; Poisson or bursty arrivals at `rate`."""
+def mixed_trace(keys, metadata, count, seed, rate, bursty, quotas=CLASS_QUOTAS):
+    """Sample `count` requests with the class mix `quotas`; steady (evenly spaced) or bursty arrivals at `rate`."""
     rng = random.Random(seed)
     groups = defaultdict(list)
     for key in keys:
         groups[metadata[key]["cls"]].append(key)
     selected = []
-    for kind, amount in quotas_for(count).items():
+    for kind, amount in quotas_for(count, quotas).items():
         if amount and not groups[kind]:
             raise ValueError(f"No held-out measured training IDs for class {kind}")
         selected.extend(rng.choices(sorted(groups[kind]), k=amount))
@@ -226,12 +227,12 @@ def service_matrices(trace, metadata, hardware, prior, samples):
     return estimate, actual
 
 
-def build_trace(state, keys, exclude, seed, rate, bursty, requests):
+def build_trace(state, keys, exclude, seed, rate, bursty, requests, quotas=CLASS_QUOTAS):
     """A sampled trace and its (estimate, actual) service matrices; the ridge prior trains outside `exclude`."""
     samples, hardware, metadata = state["samples"], state["hardware"], state["metadata"]
     train = set(samples) - exclude
     prior = service_prior(train, metadata, samples, hardware, "ridge")
-    trace = mixed_trace(keys, metadata, requests, seed, rate, bursty)
+    trace = mixed_trace(keys, metadata, requests, seed, rate, bursty, quotas)
     estimate, actual = service_matrices(trace, metadata, hardware, prior, samples)
     return trace, estimate, actual
 

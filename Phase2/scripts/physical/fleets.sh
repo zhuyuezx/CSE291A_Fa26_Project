@@ -16,8 +16,13 @@ oracle_args() {  # oracle_args POLICY...  ->  sets ORACLE (measured lengths of $
 fleet_args() {   # fleet_args FLEET TRACE  ->  sets ARGS
   local fleet=$1 trace=$2
   case $fleet in
-    cpu)   ARGS=(--data data/workloads/cpu-test-chat --plan data/plans/cpu-chat.json --ep-bundle data/bundles/cpu-chat.json
-                 --endpoint C1=$C1 --endpoint C2=$C2 --endpoint C3=$C3
+    cpu)   if [ "$trace" = trace2 ]; then   # trace 1 is the earlier cpu-chat plan
+             ARGS=(--data data/workloads/gpu-test-holdout --plan data/plans/cpu-trace2.json
+                   --ep-bundle "${EP_BUNDLE:-data/bundles/cpu-trace2.json}")   # EP_BUNDLE: another embedding server
+           else
+             ARGS=(--data data/workloads/cpu-test-chat --plan data/plans/cpu-chat.json --ep-bundle data/bundles/cpu-chat.json)
+           fi
+           ARGS+=(--endpoint C1=$C1 --endpoint C2=$C2 --endpoint C3=$C3
                  --anchor data/anchors/cpu-C1-C2.json --anchor data/anchors/cpu-C3-C4.json) ;;
     gpu)   ARGS=(--data data/workloads/gpu-test-holdout --plan data/plans/gpu-$trace.json --ep-bundle data/bundles/gpu-$trace.json
                  --endpoint T4=$T4 --endpoint L4A=$L4A --endpoint L4B=$L4B

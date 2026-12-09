@@ -185,7 +185,25 @@ def make_policies(ctx, avail):
         d = min(costs, key=costs.get)
         return d, pos[d]
 
-    return {"ect-embed": ect,                                   # ECT with embedding lengths
+    turn = [0]
+
+    def round_robin(i, r, running, pending, now):
+        names = avail(i)
+        turn[0] += 1
+        return names[(turn[0] - 1) % len(names)], None
+
+    def least_outstanding(i, r, running, pending, now):     # fewest running + waiting requests
+        return min(avail(i), key=lambda d: len(pending[d]) + (running[d] is not None)), None
+
+    def always(slot):                                       # one device only (falls back to ECT if it is absent)
+        def fn(i, r, running, pending, now):
+            return (slot, None) if slot in avail(i) else ect(i, r, running, pending, now)
+        return fn
+
+    return {**{f"always-{d}": always(d) for d in SLOTS},
+            "round-robin": round_robin,
+            "least-outstanding": least_outstanding,
+            "ect-embed": ect,                                   # ECT with embedding lengths
             "ect-queue": ect_seq,                               # ECT device + RO-S queue placement
             "ro-e": lambda *a: rog(*a, beta=1e9),               # rollout without the guard
             "ro-g": rog,

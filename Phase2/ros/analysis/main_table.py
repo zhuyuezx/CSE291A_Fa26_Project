@@ -83,7 +83,12 @@ def main():
             dec = [r["router_decision_s"] for r in runs[p] if r.get("router_decision_s") is not None]
             row = {"name": name, "p50_s": t["p50"], "p95_s": t["p95"], "p99_s": t["p99"], "mean_s": t["mean"],
                    "slo": m["deadline_fraction"], "decision_p50_ms": 1000 * pct(dec, 50) if dec else None,
-                   "decision_p95_ms": 1000 * pct(dec, 95) if dec else None}
+                   "decision_p95_ms": 1000 * pct(dec, 95) if dec else None,
+                   # per trace, then averaged: pooled traces all start at time 0
+                   **{k: float(np.mean([latency_metrics(rows_for([t], p), 25.)[k] for t in traces]))
+                      for k in ("throughput_rps", "goodput_rps")},
+                   **{f"{k}_per_request": float(np.mean([r[k] for r in runs[p] if k in r])) if any(k in r for r in runs[p]) else None
+                      for k in ("client_request_body_bytes", "upstream_request_body_bytes", "sse_line_bytes")}}
             if isinstance(split, int):
                 for seg, rows in (("before", runs[p][:split]), ("after", runs[p][split:])):
                     row[f"{seg}_p95_s"] = latency_metrics(rows, 25.)["turnaround_s"]["p95"]

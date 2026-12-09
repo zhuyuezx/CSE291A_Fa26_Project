@@ -3,7 +3,9 @@
 Each cell = (held-out fold, seed, load, bursty) x scenario. Requests come from the held-out fold;
 the RO pool and the ridge prior are built from the other folds. ECT and GoodServe use ridge
 service estimates; the methods in --methods use out-of-fold embedding lengths (--oof). A method
-name ending in "-oracle" uses the true service times instead (upper bound).
+name ending in "-oracle" uses the true service times instead (upper bound). --mix draws the trace
+from another class mix (classes absent from the training pool are dropped), while RO-S still samples
+its futures from the declared mix, so the router never sees the new mix.
 
 usage: python -m ros.sim.run --old-measurements ... --device C1=cpu:C1 ... --seeds 1171 1181 --out x.json
 """
@@ -21,6 +23,7 @@ from ros.common import write_json
 from ros.sim.engine import SLOTS, replay, replay_order, summarize
 from ros.sim.fleet import RATES, availability, build_state, build_trace, event_availability, predicted_lengths, service_time
 from ros.sim.policies import BETA, ect_policy, future_pool, goodserve_policy, make_policies, rog_policy
+from ros.workload import CLASS_QUOTAS
 
 STATE = {}          # per-process cache of the loaded measurements
 ORACLE = "-oracle"
@@ -51,7 +54,7 @@ def cell(job):
     train = sorted(set(samples) - held)
     S_pool, p = future_pool(train, metadata, hardware, oof)
     offered = rate * STATE["scale"] * (job["leave_rate_factor"] if scenario == "leave" else 1.)
-    trace, estimate, actual = build_trace(STATE, held, held, seed, offered, bursty, 400)
+    trace, estimate, actual = build_trace(STATE, held, held, seed, offered, bursty, 400, job["quotas"])
     lhat = predicted_lengths({r.workload for r in trace}, metadata, oof)
     look = {w: {r.workload: service_time(metadata[r.workload], lhat[r.workload], hardware[w]) for r in trace}
             for w in SLOTS}
@@ -78,8 +81,12 @@ def cell(job):
             for w in SLOTS:
                 look_true[w].setdefault(r.workload, realized[i][w])
         pol_or = make_policies(dict(ctx, look=look_true), avail)
+    slot_of = dict(zip(STATE["names"], SLOTS))
     for name in job["methods"]:
-        policy = pol_or[name[:-len(ORACLE)]] if name.endswith(ORACLE) else pol[name]
+        if name.startswith("always-"):                 # always-<device name> -> that device's slot
+            policy = pol[f"always-{slot_of[name[len('always-'):]]}"]
+        else:
+            policy = pol_or[name[:-len(ORACLE)]] if name.endswith(ORACLE) else pol[name]
         rows = replay_order(trace, realized, policy)
         out[name] = metrics(rows)
         if name == "ro-g":      # the two engines must agree on RO-G
@@ -99,17 +106,24 @@ def main():
     parser.add_argument("--methods", nargs="+", default=["ro-g", "ro-s"])
     parser.add_argument("--churn-slot", type=int, help="slot index that joins/leaves (default: fastest decode)")
     parser.add_argument("--leave-rate-factor", type=float, default=.56)
+    parser.add_argument("--mix", metavar="FILE:NAME", help="trace class mix from a mixes.json (default: declared mix)")
     parser.add_argument("--rates", type=float, nargs="+", default=list(RATES),
                         help="loads per CPU-fleet capacity unit; the middle one is the target cell")
     a = parser.parse_args()
     a.cpu_paths = (a.old_measurements, a.new_plan, a.new_root, a.data)
     oof = json.loads(a.oof.read_text(encoding="utf-8"))["predictions_log1p"]
+    quotas = CLASS_QUOTAS
+    if a.mix:
+        path, name = a.mix.rsplit(":", 1)
+        quotas = {k: v for k, v in json.loads(Path(path).read_text(encoding="utf-8"))[name].items()
+                  if k in CLASS_QUOTAS}
     with ProcessPoolExecutor(15) as pool:
         jobs = [{"args": a, "key": (hd, s, r, b), "scenario": sc, "oof": oof, "methods": a.methods,
-                 "churn_slot": a.churn_slot, "leave_rate_factor": a.leave_rate_factor, "events": a.events}
+                 "churn_slot": a.churn_slot, "leave_rate_factor": a.leave_rate_factor, "events": a.events,
+                 "quotas": quotas}
                 for sc in a.scenarios for hd in range(4) for s in a.seeds for r in a.rates for b in (False, True)]
         rows = list(pool.map(cell, jobs))
-    result = {"devices": a.device, "seeds": a.seeds,
+    result = {"devices": a.device, "seeds": a.seeds, "mix": quotas, "rates": a.rates,
               "consistency_max_s": max(r.get("consistency_s", 0.) for r in rows), "results": {}}
     for sc in a.scenarios:
         sub = [r for r in rows if r["scenario"] == sc]

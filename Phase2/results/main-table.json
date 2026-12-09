@@ -12,6 +12,11 @@
         "slo": 0.597,
         "decision_p50_ms": 0.03806350287050009,
         "decision_p95_ms": 0.04865323717240243,
+        "throughput_rps": 0.17919570756683548,
+        "goodput_rps": 0.10697983741740079,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95264.479,
         "ros_vs": {
           "p95_change_pct": -19.744157657601292,
           "interval_s": [
@@ -30,6 +35,11 @@
         "slo": 0.644,
         "decision_p50_ms": 0.03346102312207222,
         "decision_p95_ms": 0.04207537276670336,
+        "throughput_rps": 0.17957259996751856,
+        "goodput_rps": 0.11564475437908196,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95278.117,
         "ros_vs": {
           "p95_change_pct": -9.251612492530832,
           "interval_s": [
@@ -48,6 +58,11 @@
         "slo": 0.667,
         "decision_p50_ms": 0.05675549618899822,
         "decision_p95_ms": 0.07108461286406963,
+        "throughput_rps": 0.1795791511218584,
+        "goodput_rps": 0.11977929379827956,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95160.097,
         "ros_vs": {
           "p95_change_pct": 1.5764653132781428,
           "interval_s": [
@@ -66,6 +81,11 @@
         "slo": 0.665,
         "decision_p50_ms": 45.43163446942344,
         "decision_p95_ms": 510.16947132302437,
+        "throughput_rps": 0.17973131047292482,
+        "goodput_rps": 0.11952132146449501,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 94579.429,
         "ros_vs": {
           "p95_change_pct": -5.234285411430008,
           "interval_s": [
@@ -84,6 +104,11 @@
         "slo": 0.583,
         "decision_p50_ms": 45.05554598290473,
         "decision_p95_ms": 516.6501450905344,
+        "throughput_rps": 0.17967139470113566,
+        "goodput_rps": 0.10474842311076209,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95413.981,
         "ros_vs": {
           "p95_change_pct": -16.499729400121314,
           "interval_s": [
@@ -102,6 +127,11 @@
         "slo": 0.662,
         "decision_p50_ms": 50.738049496430904,
         "decision_p95_ms": 576.0973015450868,
+        "throughput_rps": 0.17972586322108172,
+        "goodput_rps": 0.11897852145235611,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95478.132,
         "ros_vs": {
           "p95_change_pct": -5.464830946350968,
           "interval_s": [
@@ -119,7 +149,12 @@
         "mean_s": 21.325729400976112,
         "slo": 0.688,
         "decision_p50_ms": 49.92074999609031,
-        "decision_p95_ms": 555.0186014050265
+        "decision_p95_ms": 555.0186014050265,
+        "throughput_rps": 0.1796541649099083,
+        "goodput_rps": 0.12360206545801691,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95013.694
       }
     }
   },
@@ -136,6 +171,11 @@
         "slo": 0.501,
         "decision_p50_ms": 0.04743254976347089,
         "decision_p95_ms": 0.09748533484525979,
+        "throughput_rps": 0.5303263480646943,
+        "goodput_rps": 0.2656935003804118,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126472.317,
         "ros_vs": {
           "p95_change_pct": -7.187403974156411,
           "interval_s": [
@@ -154,6 +194,11 @@
         "slo": 0.207,
         "decision_p50_ms": 0.10911052231676877,
         "decision_p95_ms": 0.13676821254193783,
+        "throughput_rps": 0.17189172869295308,
+        "goodput_rps": 0.035581587839441285,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 125018.375,
         "ros_vs": {
           "p95_change_pct": -97.90844399023831,
           "interval_s": [
@@ -172,6 +217,11 @@
         "slo": 0.411,
         "decision_p50_ms": 0.0431280059274286,
         "decision_p95_ms": 0.053038302576169365,
+        "throughput_rps": 0.5234313703121372,
+        "goodput_rps": 0.21513029319828836,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126866.886,
         "ros_vs": {
           "p95_change_pct": -14.831966698724434,
           "interval_s": [
@@ -190,6 +240,11 @@
         "slo": 0.538,
         "decision_p50_ms": 0.034810014767572284,
         "decision_p95_ms": 0.05004014237783849,
+        "throughput_rps": 0.5343693566581702,
+        "goodput_rps": 0.28749071388209557,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127833.268,
         "ros_vs": {
           "p95_change_pct": -14.759903270896633,
           "interval_s": [
@@ -208,6 +263,11 @@
         "slo": 0.582,
         "decision_p50_ms": 0.0593160220887512,
         "decision_p95_ms": 0.07496815815102308,
+        "throughput_rps": 0.5299522303907256,
+        "goodput_rps": 0.3084321980874023,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127336.99,
         "ros_vs": {
           "p95_change_pct": -18.707463984132737,
           "interval_s": [
@@ -226,6 +286,11 @@
         "slo": 0.582,
         "decision_p50_ms": 75.71170898154378,
         "decision_p95_ms": 729.6927919029258,
+        "throughput_rps": 0.5173040932528105,
+        "goodput_rps": 0.3010709822731357,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127528.143,
         "ros_vs": {
           "p95_change_pct": -2.0533925669729354,
           "interval_s": [
@@ -244,6 +309,11 @@
         "slo": 0.597,
         "decision_p50_ms": 77.82345149996672,
         "decision_p95_ms": 743.845547099897,
+        "throughput_rps": 0.5362870063244525,
+        "goodput_rps": 0.32016334277569813,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127397.498,
         "ros_vs": {
           "p95_change_pct": -3.8991071045637478,
           "interval_s": [
@@ -261,7 +331,12 @@
         "mean_s": 22.53072846858802,
         "slo": 0.675,
         "decision_p50_ms": 77.81386950045999,
-        "decision_p95_ms": 768.0178653998153
+        "decision_p95_ms": 768.0178653998153,
+        "throughput_rps": 0.5283420661814829,
+        "goodput_rps": 0.3566308946725009,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126712.312
       }
     }
   },
@@ -278,6 +353,11 @@
         "slo": 0.4155,
         "decision_p50_ms": 0.04343950240581762,
         "decision_p95_ms": 0.0567792187212035,
+        "throughput_rps": 0.5336019268516341,
+        "goodput_rps": 0.22175736811128172,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126545.3495,
         "ros_vs": {
           "p95_change_pct": -20.192741866705084,
           "interval_s": [
@@ -296,6 +376,11 @@
         "slo": 0.529,
         "decision_p50_ms": 0.035824981750920415,
         "decision_p95_ms": 0.05252714036032556,
+        "throughput_rps": 0.543431623544861,
+        "goodput_rps": 0.28739376845325126,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127091.7895,
         "ros_vs": {
           "p95_change_pct": -17.846790711623683,
           "interval_s": [
@@ -314,6 +399,11 @@
         "slo": 0.5805,
         "decision_p50_ms": 78.34245300125531,
         "decision_p95_ms": 743.845547099897,
+        "throughput_rps": 0.5331649406725194,
+        "goodput_rps": 0.3095537621436544,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127500.634,
         "ros_vs": {
           "p95_change_pct": -12.656972882656474,
           "interval_s": [
@@ -331,7 +421,12 @@
         "mean_s": 23.15120774832682,
         "slo": 0.655,
         "decision_p50_ms": 78.59402450048947,
-        "decision_p95_ms": 764.4119258002319
+        "decision_p95_ms": 764.4119258002319,
+        "throughput_rps": 0.5368576991861158,
+        "goodput_rps": 0.3514714803068132,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126841.423
       }
     }
   },
@@ -348,6 +443,11 @@
         "slo": 0.323,
         "decision_p50_ms": 0.043147500036866404,
         "decision_p95_ms": 0.05532470063371875,
+        "throughput_rps": 0.5321143607762117,
+        "goodput_rps": 0.17187293853071636,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126359.109,
         "before_p95_s": 78.4573625860088,
         "after_p95_s": 94.51868452780877,
         "ros_vs": {
@@ -368,6 +468,11 @@
         "slo": 0.463,
         "decision_p50_ms": 0.03532699975039577,
         "decision_p95_ms": 0.048688699871490826,
+        "throughput_rps": 0.5349155098767262,
+        "goodput_rps": 0.24766588107292425,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127050.098,
         "before_p95_s": 72.03378518694802,
         "after_p95_s": 88.70256358584265,
         "ros_vs": {
@@ -388,6 +493,11 @@
         "slo": 0.474,
         "decision_p50_ms": 76.87766649996775,
         "decision_p95_ms": 751.5902996008205,
+        "throughput_rps": 0.5287315112318278,
+        "goodput_rps": 0.25061873632388637,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126568.286,
         "before_p95_s": 82.31252167822288,
         "after_p95_s": 86.21631744579167,
         "ros_vs": {
@@ -408,6 +518,11 @@
         "slo": 0.502,
         "decision_p50_ms": 77.46168749872595,
         "decision_p95_ms": 758.1281463473715,
+        "throughput_rps": 0.536029450984825,
+        "goodput_rps": 0.26908678439438216,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127143.365,
         "before_p95_s": 76.61381714914555,
         "after_p95_s": 83.13610671530023
       }
@@ -426,6 +541,11 @@
         "slo": 0.298,
         "decision_p50_ms": 0.04565549988910789,
         "decision_p95_ms": 0.06234250149645959,
+        "throughput_rps": 0.5208105766643765,
+        "goodput_rps": 0.1552015518459842,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127597.086,
         "before_p95_s": 80.02258350323757,
         "after_p95_s": 128.9127071159321,
         "ros_vs": {
@@ -446,6 +566,11 @@
         "slo": 0.39,
         "decision_p50_ms": 0.03775049844989553,
         "decision_p95_ms": 0.05558819966609008,
+        "throughput_rps": 0.5233789004977009,
+        "goodput_rps": 0.20411777119410332,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127143.301,
         "before_p95_s": 71.63528293832451,
         "after_p95_s": 126.01983941703634,
         "ros_vs": {
@@ -466,6 +591,11 @@
         "slo": 0.408,
         "decision_p50_ms": 77.40374349941703,
         "decision_p95_ms": 747.4741271006678,
+        "throughput_rps": 0.5217746809293515,
+        "goodput_rps": 0.2128840698191754,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128266.771,
         "before_p95_s": 59.144020878489926,
         "after_p95_s": 135.36929130795397,
         "ros_vs": {
@@ -486,6 +616,11 @@
         "slo": 0.436,
         "decision_p50_ms": 75.9426530021301,
         "decision_p95_ms": 755.8126354491832,
+        "throughput_rps": 0.5156904062915225,
+        "goodput_rps": 0.22484101714310384,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127224.282,
         "before_p95_s": 62.032631973588366,
         "after_p95_s": 113.90751243584964
       }
@@ -504,6 +639,11 @@
         "slo": 0.486,
         "decision_p50_ms": 0.04292300218367018,
         "decision_p95_ms": 0.051747202815022306,
+        "throughput_rps": 0.5267999802345552,
+        "goodput_rps": 0.25602479039399384,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127571.463,
         "ros_vs": {
           "p95_change_pct": -7.663333114035375,
           "interval_s": [
@@ -522,6 +662,11 @@
         "slo": 0.701,
         "decision_p50_ms": 0.03428399941185489,
         "decision_p95_ms": 0.046086702786851674,
+        "throughput_rps": 0.5271369409331385,
+        "goodput_rps": 0.36952299559413004,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126677.465,
         "ros_vs": {
           "p95_change_pct": 1.1048128597805849,
           "interval_s": [
@@ -540,6 +685,11 @@
         "slo": 0.749,
         "decision_p50_ms": 80.15951749985106,
         "decision_p95_ms": 730.4334372496667,
+        "throughput_rps": 0.5271193915456835,
+        "goodput_rps": 0.39481242426771695,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126041.601,
         "ros_vs": {
           "p95_change_pct": -8.036119000964183,
           "interval_s": [
@@ -557,7 +707,12 @@
         "mean_s": 19.1762516840894,
         "slo": 0.766,
         "decision_p50_ms": 81.1745589999191,
-        "decision_p95_ms": 754.320808695047
+        "decision_p95_ms": 754.320808695047,
+        "throughput_rps": 0.5299533843721129,
+        "goodput_rps": 0.4059442924290385,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127647.905
       }
     }
   },
@@ -574,6 +729,11 @@
         "slo": 0.261,
         "decision_p50_ms": 0.04514349711826071,
         "decision_p95_ms": 0.056164752459153505,
+        "throughput_rps": 0.5335365703652593,
+        "goodput_rps": 0.1392530448653327,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127847.598,
         "ros_vs": {
           "p95_change_pct": -24.660615697088463,
           "interval_s": [
@@ -592,6 +752,11 @@
         "slo": 0.421,
         "decision_p50_ms": 0.03731699689524248,
         "decision_p95_ms": 0.05046680671512149,
+        "throughput_rps": 0.5378341276046826,
+        "goodput_rps": 0.22642816772157137,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127459.871,
         "ros_vs": {
           "p95_change_pct": -9.255790088169427,
           "interval_s": [
@@ -610,6 +775,11 @@
         "slo": 0.455,
         "decision_p50_ms": 79.54266251181252,
         "decision_p95_ms": 730.8592169822075,
+        "throughput_rps": 0.531835734710439,
+        "goodput_rps": 0.24198525929324974,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127630.465,
         "ros_vs": {
           "p95_change_pct": -4.619061130025035,
           "interval_s": [
@@ -627,7 +797,12 @@
         "mean_s": 28.22293567942785,
         "slo": 0.544,
         "decision_p50_ms": 83.07215450622607,
-        "decision_p95_ms": 758.0671885494666
+        "decision_p95_ms": 758.0671885494666,
+        "throughput_rps": 0.5371832837128346,
+        "goodput_rps": 0.29222770633978207,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126544.348
       }
     }
   },
@@ -644,6 +819,11 @@
         "slo": 0.3735,
         "decision_p50_ms": 0.043836000259034336,
         "decision_p95_ms": 0.05455129212350584,
+        "throughput_rps": 0.5301682752999073,
+        "goodput_rps": 0.19763891762966326,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127709.5305,
         "ros_vs": {
           "p95_change_pct": -21.924013999070976,
           "interval_s": [
@@ -662,6 +842,11 @@
         "slo": 0.561,
         "decision_p50_ms": 0.03507149813231081,
         "decision_p95_ms": 0.048526347745792,
+        "throughput_rps": 0.5324855342689105,
+        "goodput_rps": 0.2979755816578507,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127068.668,
         "ros_vs": {
           "p95_change_pct": -10.357015378678456,
           "interval_s": [
@@ -680,6 +865,11 @@
         "slo": 0.602,
         "decision_p50_ms": 79.94470999983605,
         "decision_p95_ms": 730.7540764832082,
+        "throughput_rps": 0.5294775631280613,
+        "goodput_rps": 0.31839884178048333,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126836.033,
         "ros_vs": {
           "p95_change_pct": -3.2868766261616775,
           "interval_s": [
@@ -697,7 +887,12 @@
         "mean_s": 23.699593681758625,
         "slo": 0.655,
         "decision_p50_ms": 81.87806049681967,
-        "decision_p95_ms": 757.3432961438812
+        "decision_p95_ms": 757.3432961438812,
+        "throughput_rps": 0.5335683340424737,
+        "goodput_rps": 0.3490859993844103,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127096.1265
       }
     }
   },
@@ -714,6 +909,11 @@
         "slo": 0.449,
         "decision_p50_ms": 0.035896497138310224,
         "decision_p95_ms": 0.04905160603811963,
+        "throughput_rps": 0.5243978431768153,
+        "goodput_rps": 0.23545463158639007,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126929.964,
         "before_p95_s": 60.69468902658548,
         "after_p95_s": 90.26732136880128,
         "ros_vs": {
@@ -734,6 +934,11 @@
         "slo": 0.621,
         "decision_p50_ms": 83.23603800090495,
         "decision_p95_ms": 791.1377788608655,
+        "throughput_rps": 0.5153792858672209,
+        "goodput_rps": 0.32005053652354415,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 125784.923,
         "before_p95_s": 51.67549078727882,
         "after_p95_s": 74.98862424419349
       }
@@ -752,6 +957,11 @@
         "slo": 0.48,
         "decision_p50_ms": 0.03624950477387756,
         "decision_p95_ms": 0.04969395013176836,
+        "throughput_rps": 0.5122551898048482,
+        "goodput_rps": 0.24588249110632715,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128030.423,
         "before_p95_s": 37.59755988669332,
         "after_p95_s": 111.41206505781702,
         "ros_vs": {
@@ -772,6 +982,11 @@
         "slo": 0.524,
         "decision_p50_ms": 84.8525659966981,
         "decision_p95_ms": 791.377285507042,
+        "throughput_rps": 0.5150543256144955,
+        "goodput_rps": 0.26988846662199567,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128570.665,
         "before_p95_s": 39.074760853470764,
         "after_p95_s": 130.4694918641676
       }
@@ -790,6 +1005,11 @@
         "slo": 0.018,
         "decision_p50_ms": 0.06688899884466082,
         "decision_p95_ms": 0.13032040442340073,
+        "throughput_rps": 0.5696814867526709,
+        "goodput_rps": 0.010254266761548078,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128210.449,
         "ros_vs": {
           "p95_change_pct": -11.340557602874604,
           "interval_s": [
@@ -807,7 +1027,12 @@
         "mean_s": 175.67609674368046,
         "slo": 0.035,
         "decision_p50_ms": 95.29974399629282,
-        "decision_p95_ms": 856.4267510038917
+        "decision_p95_ms": 856.4267510038917,
+        "throughput_rps": 0.6071402528325215,
+        "goodput_rps": 0.021249908849138254,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128460.515
       }
     }
   },
@@ -824,6 +1049,11 @@
         "slo": 0.399,
         "decision_p50_ms": 0.05686099757440388,
         "decision_p95_ms": 0.0703462013916578,
+        "throughput_rps": 0.7293176792648857,
+        "goodput_rps": 0.29099775402668937,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126883.428,
         "ros_vs": {
           "p95_change_pct": -8.267104005621364,
           "interval_s": [
@@ -842,6 +1072,11 @@
         "slo": 0.602,
         "decision_p50_ms": 0.0450804946012795,
         "decision_p95_ms": 0.06286810530582443,
+        "throughput_rps": 0.7208956482319279,
+        "goodput_rps": 0.4339791802356206,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126353.13,
         "ros_vs": {
           "p95_change_pct": 7.892150166667963,
           "interval_s": [
@@ -859,7 +1094,12 @@
         "mean_s": 23.055312459264567,
         "slo": 0.651,
         "decision_p50_ms": 88.89910249126842,
-        "decision_p95_ms": 799.8239173510226
+        "decision_p95_ms": 799.8239173510226,
+        "throughput_rps": 0.7310597897492723,
+        "goodput_rps": 0.47591992312677633,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 129069.19
       }
     }
   },
@@ -876,6 +1116,11 @@
         "slo": 0.667,
         "decision_p50_ms": 0.046756002120673656,
         "decision_p95_ms": 0.06596164312213659,
+        "throughput_rps": 0.7115504636000609,
+        "goodput_rps": 0.4746041592212406,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126294.643,
         "ros_vs": {
           "p95_change_pct": -3.9342762083831997,
           "interval_s": [
@@ -893,7 +1138,12 @@
         "mean_s": 19.611150437601687,
         "slo": 0.732,
         "decision_p50_ms": 85.44325549155474,
-        "decision_p95_ms": 770.0526151325903
+        "decision_p95_ms": 770.0526151325903,
+        "throughput_rps": 0.7220513823617163,
+        "goodput_rps": 0.5285416118887764,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126949.877
       }
     }
   },
@@ -910,6 +1160,11 @@
         "slo": 0.6345,
         "decision_p50_ms": 0.04603750130627304,
         "decision_p95_ms": 0.06468098872574045,
+        "throughput_rps": 0.7162230559159943,
+        "goodput_rps": 0.4542916697284306,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126323.8865,
         "ros_vs": {
           "p95_change_pct": 2.945008579387179,
           "interval_s": [
@@ -927,7 +1182,12 @@
         "mean_s": 21.33323144843313,
         "slo": 0.6915,
         "decision_p50_ms": 87.55067049787613,
-        "decision_p95_ms": 792.9545392522413
+        "decision_p95_ms": 792.9545392522413,
+        "throughput_rps": 0.7265555860554943,
+        "goodput_rps": 0.5022307675077764,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128009.5335
       }
     }
   },
@@ -944,6 +1204,11 @@
         "slo": 0.663,
         "decision_p50_ms": 0.033155498385895044,
         "decision_p95_ms": 0.04304100220906548,
+        "throughput_rps": 0.17957424330052096,
+        "goodput_rps": 0.1190577233082454,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 94977.39,
         "ros_vs": {
           "p95_change_pct": -11.06485789213238,
           "interval_s": [
@@ -961,7 +1226,12 @@
         "mean_s": 21.325729400976112,
         "slo": 0.688,
         "decision_p50_ms": 49.92074999609031,
-        "decision_p95_ms": 555.0186014050265
+        "decision_p95_ms": 555.0186014050265,
+        "throughput_rps": 0.1796541649099083,
+        "goodput_rps": 0.12360206545801691,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95013.694
       }
     }
   },
@@ -978,6 +1248,11 @@
         "slo": 0.45,
         "decision_p50_ms": 0.04845600051339716,
         "decision_p95_ms": 0.07690634374739601,
+        "throughput_rps": 0.6424563524857269,
+        "goodput_rps": 0.2891053586185771,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126163.974,
         "from_300_p95_s": 141.549714548084,
         "from_600_p95_s": 149.5448429868286,
         "ros_vs": {
@@ -998,6 +1273,11 @@
         "slo": 0.525,
         "decision_p50_ms": 86.77356849511852,
         "decision_p95_ms": 786.5930630119691,
+        "throughput_rps": 0.6740270515282031,
+        "goodput_rps": 0.3538642020523066,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126109.799,
         "from_300_p95_s": 142.34800068434947,
         "from_600_p95_s": 147.7993388019704
       }
@@ -1016,6 +1296,11 @@
         "slo": 0.341,
         "decision_p50_ms": 0.05139200948178768,
         "decision_p95_ms": 0.06929446826688945,
+        "throughput_rps": 0.7184904387321815,
+        "goodput_rps": 0.24500523960767392,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126959.572,
         "from_300_p95_s": 85.07301789607857,
         "from_600_p95_s": 102.77193909652715,
         "ros_vs": {
@@ -1036,6 +1321,11 @@
         "slo": 0.589,
         "decision_p50_ms": 88.20904350432102,
         "decision_p95_ms": 788.9703297812954,
+        "throughput_rps": 0.7322773503548995,
+        "goodput_rps": 0.4313113593590358,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 125833.163,
         "from_300_p95_s": 63.76367863624591,
         "from_600_p95_s": 71.98563403279081
       }
