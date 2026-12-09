@@ -1,0 +1,103 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bertsekas et~al.(1997)Bertsekas, Tsitsiklis, and Wu]{rollout}
+Dimitri~P. Bertsekas, John~N. Tsitsiklis, and Cynara Wu.
+\newblock Rollout algorithms for combinatorial optimization.
+\newblock \emph{Journal of Heuristics}, 3\penalty0 (3):\penalty0 245--262, 1997.
+
+\bibitem[{Qwen Team}(2026)]{qwen35}
+{Qwen Team}.
+\newblock Qwen3.5.
+\newblock \url{https://huggingface.co/collections/Qwen/qwen35}, 2026.
+
+\bibitem[{ggml-org}(2026)]{llamacpp}
+{ggml-org}.
+\newblock llama.cpp: {LLM} inference in {C/C++}.
+\newblock \url{https://github.com/ggml-org/llama.cpp}, 2026.
+
+\bibitem[Du et~al.(2026)Du, Huangfu, Luo, Chen, Li, Yu, Fan, and Guo]{goodserve}
+Boxiao Du, Boning Huangfu, Yizhou Luo, Chen Chen, Zijun Li, Minchen Yu, Xiaoyi Fan, and Minyi Guo.
+\newblock {GoodServe}: Globally-coordinated routing of agentic {LLM} inferences for high goodput.
+\newblock arXiv:2605.16867, 2026.
+
+\bibitem[Mitzenmacher(2001)]{mitzenmacher}
+Michael Mitzenmacher.
+\newblock The power of two choices in randomized load balancing.
+\newblock \emph{IEEE Transactions on Parallel and Distributed Systems}, 12\penalty0 (10):\penalty0 1094--1104, 2001.
+
+\bibitem[Schrage(1968)]{schrage}
+Linus Schrage.
+\newblock A proof of the optimality of the shortest remaining processing time discipline.
+\newblock \emph{Operations Research}, 16\penalty0 (3):\penalty0 687--690, 1968.
+
+\bibitem[Harchol-Balter(2013)]{harchol}
+Mor Harchol-Balter.
+\newblock \emph{Performance Modeling and Design of Computer Systems: Queueing Theory in Action}.
+\newblock Cambridge University Press, 2013.
+
+\bibitem[Hyyti{\"a} et~al.(2012)Hyyti{\"a}, Penttinen, and Aalto]{hyytia}
+Esa Hyyti{\"a}, Aleksi Penttinen, and Samuli Aalto.
+\newblock Size- and state-aware dispatching problem with queue-specific job sizes.
+\newblock \emph{European Journal of Operational Research}, 217\penalty0 (2):\penalty0 357--370, 2012.
+
+\bibitem[Wu et~al.(2023)Wu, Zhong, Zhang, Liu, Liu, Sun, Huang, Liu, and Jin]{fastserve}
+Bingyang Wu, Yinmin Zhong, Zili Zhang, Shengyu Liu, Fangyue Liu, Yuanhao Sun, Gang Huang, Xuanzhe Liu, and Xin Jin.
+\newblock Fast distributed inference serving for large language models.
+\newblock arXiv:2305.05920, 2023.
+
+\bibitem[Fu et~al.(2024)Fu, Zhu, Su, Qiao, Stoica, and Zhang]{ltr}
+Yichao Fu, Siqi Zhu, Runlong Su, Aurick Qiao, Ion Stoica, and Hao Zhang.
+\newblock Efficient {LLM} scheduling by learning to rank.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem[Jin et~al.(2023)Jin, Wu, Brooks, and Wei]{s3}
+Yunho Jin, Chun-Feng Wu, David Brooks, and Gu-Yeon Wei.
+\newblock {S$^3$}: Increasing {GPU} utilization during generative inference for higher throughput.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+
+\bibitem[Griggs et~al.(2024)Griggs, Liu, Yu, Kim, Chiang, Cheung, and Stoica]{melange}
+Tyler Griggs, Xiaoxuan Liu, Jiaxiang Yu, Doyoung Kim, Wei-Lin Chiang, Alvin Cheung, and Ion Stoica.
+\newblock M{\'e}lange: Cost efficient large language model serving by exploiting {GPU} heterogeneity.
+\newblock arXiv:2404.14527, 2024.
+
+\bibitem[Srivatsa et~al.(2024)Srivatsa, He, Abhyankar, Li, and Zhang]{preble}
+Vikranth Srivatsa, Zijian He, Reyna Abhyankar, Dongming Li, and Yiying Zhang.
+\newblock Preble: Efficient distributed prompt scheduling for {LLM} serving.
+\newblock arXiv:2407.00023, 2024.
+
+\bibitem[Zhong et~al.(2024)Zhong, Liu, Chen, Hu, Zhu, Liu, Jin, and Zhang]{distserve}
+Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin, and Hao Zhang.
+\newblock {DistServe}: Disaggregating prefill and decoding for goodput-optimized large language model serving.
+\newblock In \emph{18th USENIX Symposium on Operating Systems Design and Implementation (OSDI)}, 2024.
+
+\bibitem[Tumkur et~al.(2026)Tumkur, Iyer, Simhadri, Kumar, Kumar, and Nampelly]{calibrate}
+Srikanta~Datta Tumkur, Jay Iyer, Mehar Simhadri, Sai~Pavan Kumar, Sai~Kapil Kumar, and Ramesh Nampelly.
+\newblock Calibrate, then route: A measured study of learned request routing for disaggregated {LLM} serving.
+\newblock arXiv:2609.16206, 2026.
+
+\bibitem[Lim et~al.(2026)Lim, Zhao, Godfrey, Shan, Xu, and Xie]{lodestar}
+Gangmuk Lim, Wanyu Zhao, Brighten Godfrey, Jiaxin Shan, Le~Xu, and Liguang Xie.
+\newblock Lodestar: An online-learning {LLM} inference router.
+\newblock arXiv:2606.00946, 2026.
+
+\bibitem[Ong et~al.(2024)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and Stoica]{routellm}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph~E. Gonzalez, M~Waleed Kadous, and Ion Stoica.
+\newblock {RouteLLM}: Learning to route {LLMs} with preference data.
+\newblock arXiv:2406.18665, 2024.
+
+\bibitem[Chen et~al.(2023)Chen, Zaharia, and Zou]{frugalgpt}
+Lingjiao Chen, Matei Zaharia, and James Zou.
+\newblock {FrugalGPT}: How to use large language models while reducing cost and improving performance.
+\newblock arXiv:2305.05176, 2023.
+
+\bibitem[Ding et~al.(2024)Ding, Mallick, Wang, Sim, Mukherjee, R{\"u}hle, Lakshmanan, and Awadallah]{hybridllm}
+Dujian Ding, Ankur Mallick, Chi Wang, Robert Sim, Subhabrata Mukherjee, Victor R{\"u}hle, Laks V.~S. Lakshmanan, and Ahmed~Hassan Awadallah.
+\newblock Hybrid {LLM}: Cost-efficient and quality-aware query routing.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\end{thebibliography}
