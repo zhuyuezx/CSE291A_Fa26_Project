@@ -38,12 +38,14 @@
     tick align=outside, tick style={black!70, line width=0.3pt},
     major tick length=2pt,
     axis line style={black!70, line width=0.4pt},
+    title style={font=\footnotesize, anchor=south west, at={(0,1)},
+                 inner sep=0pt, yshift=2pt},
   },
 }
 % Gantt bars used in Figure 1
 \tikzset{
   bar/.style={draw=black!75, line width=0.3pt, minimum height=0.3cm, inner sep=0pt,
-              outer sep=0pt, anchor=west, font=\tiny},
+              outer sep=0pt, anchor=west, font=\scriptsize},
   reqA/.style={bar, fill=black!12},
   reqB/.style={bar, fill=ours!30, draw=ours},
   busy/.style={bar, fill=white, pattern=north east lines, pattern color=black!45},
@@ -185,8 +187,8 @@ letting it go first costs the long request 1\,s.
 \foreach \y in {3.0,1.9} { \draw[ours, line width=0.6pt, densely dotted] ($(\bx+\ts,\y-0.55)$) -- ++(0,0.71); }
 \draw[axis] (\bx,1.1) -- ++(12*\ts,0);
 \foreach \t in {0,3,6,9,12} { \draw[axis] ($(\bx+\ts*\t,1.1)$) -- ++(0,-0.05)
-  node[below, inner sep=1pt, font=\tiny, text=black!80] {\t}; }
-\node[font=\tiny, text=black!80] at (\bx+6*\ts,0.7) {time (s)};
+  node[below, inner sep=1pt, font=\scriptsize, text=black!80] {\t}; }
+\node[font=\scriptsize, text=black!80] at (\bx+6*\ts,0.58) {time (s)};
 
 % ---------- (c) which position ----------
 \def\cx{10.25}
@@ -198,8 +200,8 @@ letting it go first costs the long request 1\,s.
 \node[note] at (\cx-0.03,1.57) {short \textbf{3}, long 13};
 \draw[axis] (\cx,1.1) -- ++(13*\ts,0);
 \foreach \t in {0,3,6,9,12} { \draw[axis] ($(\cx+\ts*\t,1.1)$) -- ++(0,-0.05)
-  node[below, inner sep=1pt, font=\tiny, text=black!80] {\t}; }
-\node[font=\tiny, text=black!80] at (\cx+6.5*\ts,0.7) {time (s)};
+  node[below, inner sep=1pt, font=\scriptsize, text=black!80] {\t}; }
+\node[font=\scriptsize, text=black!80] at (\cx+6.5*\ts,0.58) {time (s)};
 
 % panel labels
 \node[font=\footnotesize] at (2.45,-0.05) {(a) The router};
@@ -608,10 +610,10 @@ most 0.023 (Appendix~\ref{app:quality}).
 \begin{axis}[paper, name=leave, width=0.52\linewidth, height=3.8cm, xmin=100, xmax=1000, ymin=0, ymax=130,
   xtick={100,300,500,700,900}, ytick={0,40,80,120},
   xlabel={Request index}, ylabel={Mean latency (s)},
-  legend style={at={(0.02,0.80)}, anchor=north west, row sep=-1pt},
+  title={(a) L4B leaves at request 500},
+  legend style={at={(0.02,0.98)}, anchor=north west, row sep=-1pt},
   legend image post style={xscale=0.7}]
 \draw[black!50, line width=0.4pt, densely dotted] (axis cs:500,0) -- (axis cs:500,130);
-\node[anchor=north west, inner sep=2pt, font=\footnotesize] at (rel axis cs:0,1) {(a) L4B leaves at 500};
 \addplot[black!45, line width=0.8pt] coordinates {(100,20.2) (150,29.6) (200,42.2) (250,40.7) (300,21.7) (350,21.5) (400,30.9) (450,28.7) (500,23.1) (550,26.9) (600,45.9) (650,70.1) (700,87.3) (750,109.2) (800,113.6) (850,97.0) (900,83.0) (950,68.9) (1000,76.0)};
 \addplot[black, line width=0.8pt, densely dashed] coordinates {(100,10.4) (150,18.0) (200,32.5) (250,30.9) (300,11.4) (350,14.8) (400,35.5) (450,32.8) (500,12.8) (550,19.3) (600,44.4) (650,69.0) (700,85.8) (750,99.9) (800,98.3) (850,82.6) (900,68.6) (950,48.3) (1000,56.2)};
 \addplot[ours, line width=1.2pt] coordinates {(100,12.9) (150,20.9) (200,29.5) (250,23.1) (300,7.6) (350,11.6) (400,22.2) (450,19.0) (500,9.2) (550,15.9) (600,34.4) (650,53.6) (700,72.2) (750,85.1) (800,82.1) (850,76.5) (900,67.0) (950,53.5) (1000,57.2)};
@@ -619,9 +621,8 @@ most 0.023 (Appendix~\ref{app:quality}).
 \end{axis}
 \begin{axis}[paper, at={(leave.east)}, anchor=west, xshift=0.5cm, width=0.52\linewidth, height=3.8cm,
   xmin=100, xmax=1000, ymin=0, ymax=130, xtick={100,300,500,700,900}, ytick={0,40,80,120},
-  yticklabels={}, xlabel={Request index}]
+  yticklabels={}, xlabel={Request index}, title={(b) L4B joins at request 500}]
 \draw[black!50, line width=0.4pt, densely dotted] (axis cs:500,0) -- (axis cs:500,130);
-\node[anchor=north west, inner sep=2pt, font=\footnotesize] at (rel axis cs:0,1) {(b) L4B joins at 500};
 \addplot[black!45, line width=0.8pt] coordinates {(100,20.0) (150,31.0) (200,49.3) (250,49.9) (300,25.1) (350,25.5) (400,40.9) (450,39.4) (500,28.5) (550,24.8) (600,33.9) (650,47.5) (700,62.4) (750,78.6) (800,61.4) (850,29.9) (900,23.2) (950,29.0) (1000,34.5)};
 \addplot[black, line width=0.8pt, densely dashed] coordinates {(100,11.2) (150,24.5) (200,50.5) (250,49.1) (300,21.4) (350,21.0) (400,32.0) (450,34.9) (500,23.1) (550,19.9) (600,31.6) (650,39.2) (700,49.9) (750,61.3) (800,54.5) (850,29.8) (900,11.1) (950,6.8) (1000,25.5)};
 \addplot[ours, line width=1.2pt] coordinates {(100,10.9) (150,24.4) (200,42.5) (250,36.0) (300,14.8) (350,16.7) (400,38.5) (450,44.4) (500,24.8) (550,18.1) (600,28.4) (650,39.3) (700,49.1) (750,63.1) (800,53.8) (850,27.1) (900,12.6) (950,8.0) (1000,16.6)};
@@ -700,6 +701,7 @@ prediction on the slow device, not from insertion.
   xtick={5,10,25,50,100}, xticklabels={5,10,25,50,100},
   ytick={1,0.1,0.01,0.001}, yticklabels={1,0.1,0.01,0.001},
   xlabel={Latency $t$ (s)}, ylabel={Share of requests $> t$},
+  title={(a) Latency tail},
   legend style={at={(0.02,0.03)}, anchor=south west, row sep=-1pt},
   legend image post style={xscale=0.7}]
 \draw[black!40, line width=0.3pt, densely dotted] (axis cs:30,0.05) -- (axis cs:170,0.05);
@@ -708,28 +710,23 @@ prediction on the slow device, not from insertion.
 \addplot[black, densely dashed, line width=0.8pt] coordinates {(5.0,0.8030) (5.6,0.7850) (6.3,0.7750) (7.1,0.7580) (7.9,0.7415) (8.9,0.7255) (10.0,0.6945) (11.2,0.6785) (12.6,0.6555) (14.1,0.6300) (15.8,0.6070) (17.8,0.5820) (20.0,0.5480) (22.4,0.5145) (25.1,0.4700) (28.2,0.4205) (31.6,0.3700) (35.5,0.3185) (39.8,0.2600) (44.7,0.2270) (50.1,0.1920) (56.2,0.1655) (63.1,0.1315) (70.8,0.0920) (79.4,0.0670) (89.1,0.0495) (100.0,0.0345) (112.2,0.0280) (125.9,0.0255) (141.3,0.0200) (158.5,0.0070)};
 \addplot[ours!55, line width=0.8pt] coordinates {(5.0,0.8095) (5.6,0.7930) (6.3,0.7760) (7.1,0.7600) (7.9,0.7410) (8.9,0.7145) (10.0,0.6865) (11.2,0.6515) (12.6,0.6245) (14.1,0.5895) (15.8,0.5580) (17.8,0.5250) (20.0,0.4945) (22.4,0.4615) (25.1,0.4170) (28.2,0.3755) (31.6,0.3250) (35.5,0.2710) (39.8,0.2280) (44.7,0.1905) (50.1,0.1615) (56.2,0.1410) (63.1,0.1095) (70.8,0.0810) (79.4,0.0580) (89.1,0.0455) (100.0,0.0225) (112.2,0.0130) (125.9,0.0105) (141.3,0.0075) (158.5,0.0020)};
 \addplot[ours, line width=1.2pt] coordinates {(5.0,0.7770) (5.6,0.7575) (6.3,0.7400) (7.1,0.7130) (7.9,0.6900) (8.9,0.6705) (10.0,0.6350) (11.2,0.6050) (12.6,0.5745) (14.1,0.5435) (15.8,0.5065) (17.8,0.4740) (20.0,0.4290) (22.4,0.3845) (25.1,0.3425) (28.2,0.2965) (31.6,0.2600) (35.5,0.2250) (39.8,0.1945) (44.7,0.1570) (50.1,0.1285) (56.2,0.1035) (63.1,0.0880) (70.8,0.0540) (79.4,0.0285) (89.1,0.0125) (100.0,0.0060) (112.2,0.0025) (125.9,0.0010) (141.3,0.0005)};
-\node[anchor=north east, inner sep=2pt, font=\footnotesize] at (rel axis cs:1,1) {(a) Latency tail};
 \legend{GoodServe, ECT, RO-S w/o ins., RO-S}
 \end{axis}
 \begin{axis}[paper, at={(ccdf.east)}, anchor=west, xshift=1.3cm, width=0.47\linewidth, height=4.0cm,
-  ybar=0.6pt, bar width=5pt, enlarge x limits=0.22,
-  ymin=0, ymax=45, ytick={0,10,20,30,40}, ylabel={Mean latency (s)},
-  symbolic x coords={S,M,L}, xtick=data, xmajorgrids=false, axis x line*=bottom,
+  xmin=0.75, xmax=3.25, xtick={1,2,3}, xmajorgrids=false,
   xticklabels={{$\le 64$},{65--256},{$> 256$}}, xlabel={Output tokens},
-  legend style={at={(0.5,1.02)}, anchor=south, legend columns=4,
-                /tikz/every even column/.append style={column sep=5pt}},
-  legend image code/.code={\draw[#1] (0cm,-0.06cm) rectangle (0.2cm,0.08cm);}]
-\node[anchor=north east, inner sep=2pt, font=\footnotesize] at (rel axis cs:1,1) {(b) By output length};
-\addplot[draw=black!60, fill=black!8] coordinates {(S,36.9) (M,32.4) (L,35.3)};
-\addplot[draw=black!80, fill=black!35] coordinates {(S,29.3) (M,26.7) (L,35.2)};
-\addplot[draw=ours!80, fill=ours!30] coordinates {(S,23.6) (M,27.3) (L,35.1)};
-\addplot[draw=ours, fill=ours] coordinates {(S,17.1) (M,23.7) (L,34.9)};
-\legend{GoodServe, ECT, w/o ins., RO-S}
+  ymin=10, ymax=40, ytick={10,20,30,40}, ylabel={Mean latency (s)},
+  title={(b) Mean latency by output length},
+  every axis plot/.append style={mark=*, mark size=1.4pt, mark options={solid}}]
+\addplot[black!45, line width=0.8pt] coordinates {(1,36.9) (2,32.4) (3,35.3)};
+\addplot[black, densely dashed, line width=0.8pt] coordinates {(1,29.3) (2,26.7) (3,35.2)};
+\addplot[ours!55, line width=0.8pt] coordinates {(1,23.6) (2,27.3) (3,35.1)};
+\addplot[ours, line width=1.2pt] coordinates {(1,17.1) (2,23.7) (3,34.9)};
 \end{axis}
 \end{tikzpicture}
 \caption{GPU fleet, two traces pooled (2{,}000 requests per method).
 \textbf{(a)} RO-S is below both baselines over the whole tail; rollout alone
-(w/o ins.) helps beyond about 10\,s. \textbf{(b)} Requests with at most 64
+(w/o ins.) helps beyond about 10\,s. \textbf{(b)} Same line styles. Requests with at most 64
 output tokens are 57\% of the trace and gain the most; requests above 256
 tokens (29\%) are not slower on average.}
 \label{fig:tail}
