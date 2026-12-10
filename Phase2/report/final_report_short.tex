@@ -1,0 +1,651 @@
+\documentclass[letterpaper,twocolumn,10pt]{article}
+% Course format: 10-point type on 12-point leading, two columns, Times, 7in x 9in text block,
+% numbered pages, 4-6 pages excluding references. The full version is final_report.tex.
+\usepackage[letterpaper,textwidth=7in,textheight=9in,columnsep=0.33in,centering,footskip=0.35in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx,booktabs,multirow,xcolor,colortbl,subcaption,url}
+\usepackage{tikz,pgfplots}
+\usepackage{titlesec,enumitem,caption}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+\setlist{leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\pagestyle{plain}
+
+\definecolor{ours}{HTML}{1F5FA8}
+\pgfplotsset{
+  paper/.style={
+    width=\linewidth, height=4.4cm,
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=black!50, line width=0.3pt, fill=white,
+                  inner sep=1.5pt, legend cell align=left},
+    grid=major, major grid style={dotted, black!35},
+    tick align=inside, tick style={black, line width=0.3pt},
+    axis line style={black, line width=0.4pt},
+  },
+}
+\tikzset{
+  job/.style={draw=black, line width=0.3pt, fill=black!12, minimum height=0.24cm,
+              inner sep=0pt, outer sep=0pt, anchor=west, font=\tiny},
+  run/.style={job, fill=white, pattern=north east lines, pattern color=black!45},
+  new/.style={job, fill=ours!30, draw=ours},
+  fut/.style={job, fill=white, densely dashed},
+  lbl/.style={font=\scriptsize, anchor=east, inner sep=1pt},
+  tax/.style={black, line width=0.3pt},
+}
+\newcommand{\bx}[5][job]{\node[#1, minimum width=#4*0.17cm] at (#2,#3) {#5};}
+\newcommand{\shat}{\hat s}
+\newcommand{\sep}{$^{\ast}$}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\LARGE\bfseries RO-S: Rollout with Sequencing for Routing Requests\\[3pt]
+on Heterogeneous LLM Serving Fleets\par}
+\vspace{10pt}
+{\setlength{\tabcolsep}{9pt}%
+\begin{tabular}{ccccc}
+Jason Zhu & Hanyu Li & Mengyao Ma & Zavier Zhao & Fengfei Yu\\
+\small\texttt{jaz019@ucsd.edu} & \small\texttt{hal209@ucsd.edu} & \small\texttt{mem032@ucsd.edu} &
+\small\texttt{zhz214@ucsd.edu} & \small\texttt{fey006@ucsd.edu}
+\end{tabular}\par}
+\vspace{2pt}
+UC San Diego\par
+\end{center}
+\vspace{8pt}}]
+
+\section*{Abstract}
+A small LLM is often served by a fleet of unequal devices: CPUs, fractional GPUs and full GPUs that
+run the same weights at very different speeds. The common routing rule, earliest completion time
+(ECT), is greedy. It ignores that a request can occupy a fast device that a later request needs
+more, and that a short request can wait behind a long one. We present RO-S (Rollout with
+Sequencing), a router that chooses each request's device by simulating sampled future arrivals and
+its position in that device's queue with a cost that protects requests that have already waited.
+Planning takes about 2\,ms. On real AWS fleets of CPUs and GPUs, fixed or with devices joining and
+leaving, RO-S has a lower p95 latency than ECT in 9 of 11 settings and a higher share of requests
+within the SLO in all 11; on a GPU fleet it lowers p95 by 17.8\% and p99 from 152.5\,s to 91.0\,s.
+Repeating two settings shows that p95 differences under about 10\% are within run-to-run variation:
+RO-S reproduced exactly on a CPU fleet but not on a mixed fleet. Code, raw logs and an extended
+version: \url{https://github.com/zhuyuezx/CSE291A_Fa26_Project}.
+
+\section{Introduction}
+\label{sec:intro}
+
+One quantized checkpoint of a small language model can be served by a CPU instance, a fractional
+cloud GPU or a full GPU, and a deployment often owns a mix of them. These devices are not uniformly
+fast or slow: in our measurements a fractional L4 GPU processes a prompt nine times faster than a
+Graviton CPU but generates tokens more slowly (Table~\ref{tab:devices}). The best device for a
+request therefore depends on its shape: a long prompt with a short answer needs fast prefill, and a
+short prompt with a long answer needs fast decode.
+
+We study the router in front of such a fleet. \emph{When every device serves the same model, which
+device should run each request, and in what order should waiting requests run, so that tail latency
+stays low?} Fixing the model removes answer quality from the comparison and leaves a hardware and
+queueing problem. The standard rule, ECT, sends a request to the device where it is estimated to
+finish first. ECT is cheap and hard to beat, but it optimizes one request at a time, so it cannot
+see two costs.
+
+\textbf{Externality.} A request placed on the fast device delays every later request that needs
+that device more. Suppose A takes 6\,s on a fast device and 9\,s on a slow one, and B, arriving
+1\,s later, takes 6\,s and 30\,s. ECT gives A the fast device and B waits behind it, for a latency
+of 11\,s. Sending A to the slow device costs A 3\,s and saves B 5\,s.
+
+\textbf{Head-of-line blocking.} Each device runs its queue in arrival order, so a 1\,s request
+behind a 10\,s request waits 10\,s, although letting it go first would cost the long request 1\,s.
+
+RO-S prices both costs with quantities it can estimate online (Figure~\ref{fig:method}). Its
+\emph{rollout} chooses the device: it places the request on each plausible device in turn,
+simulates sampled future arrivals, and keeps the placement that leaves the fleet in the best state.
+Its \emph{sequencing} step chooses the position in that device's queue, with a cost that grows
+steeply with how long an overtaken request has already waited. We evaluate RO-S in 11 hardware
+settings on AWS, repeat two of them, and test its parts in a trace-driven simulator.
+Section~\ref{sec:lessons} reports what we tried that did not work.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  stage/.style={draw=black, line width=0.5pt, fill=white},
+  ttl/.style={font=\footnotesize\bfseries, anchor=north west, inner sep=2pt},
+  txt/.style={font=\scriptsize, anchor=north west, inner sep=2pt, align=left},
+  flow/.style={-{Stealth[length=4pt]}, line width=0.6pt},
+  dev/.style={draw=black, line width=0.4pt, font=\scriptsize, minimum width=0.85cm,
+              minimum height=0.3cm, inner sep=0pt}]
+
+% ---------------- top row: the three steps ----------------
+\node[draw=black, line width=0.5pt, font=\scriptsize, align=center, inner sep=3pt] (req) at (0.55,3.75)
+  {request\\$r$};
+\draw[stage] (1.5,2.0) rectangle (4.55,5.45);
+\draw[stage] (4.85,2.0) rectangle (9.55,5.45);
+\draw[stage] (9.85,2.0) rectangle (13.9,5.45);
+\draw[flow] (req.east) -- (1.5,3.75);
+\draw[flow] (4.55,3.75) -- (4.85,3.75);
+\draw[flow] (9.55,3.75) -- (9.85,3.75);
+
+% step 1
+\node[ttl] at (1.55,5.42) {1\ \ Estimate service};
+\node[txt, text width=2.85cm] at (1.55,4.95)
+  {$\hat L_r$: output length, from a ridge on the model's own embedding of the
+   prompt\\[4pt]
+   $\pi_d,\delta_d$: prefill and decode speed of device $d$, from one probe};
+\node[font=\footnotesize, anchor=west, inner sep=2pt] at (1.55,2.55)
+  {$\hat s_{r,d}=\dfrac{p_r}{\pi_d}+\dfrac{\hat L_r}{\delta_d}+\rho_d$};
+
+% step 2
+\node[ttl] at (4.9,5.42) {2\ \ Rollout (RO): device};
+\node[txt] at (4.9,5.0) {try $r$ on each device within the guard};
+\node[txt] at (4.9,4.62) {$r$ on T4:\quad $J = 606$};
+\node[txt] at (4.9,3.68) {$r$ on L4A:\quad $J = \mathbf{513}$};
+\begin{scope}[shift={(5.7,0)}, x=0.17cm]
+  \node[lbl] at (-0.3,4.14) {T4}; \node[lbl] at (-0.3,3.86) {L4A};
+  \bx{0}{4.14}{9}{} \bx[new]{9}{4.14}{2}{$r$} \bx[fut]{11}{4.14}{4}{} \bx[fut]{15}{4.14}{4}{}
+  \bx{0}{3.86}{9.5}{}
+  \node[lbl] at (-0.3,3.2) {T4}; \node[lbl] at (-0.3,2.92) {L4A};
+  \bx{0}{3.2}{9}{} \bx[fut]{9}{3.2}{4}{} \bx[fut]{13}{3.2}{4}{}
+  \bx{0}{2.92}{9.5}{} \bx[new]{9.5}{2.92}{2.5}{$r$}
+\end{scope}
+\node[txt] at (4.9,2.7) {dashed: sampled future arrivals (ECT)};
+\node[txt] at (4.9,2.38) {$J$: mean of $\sum \text{latency}^2$ over $K$ futures};
+
+% step 3
+\node[ttl] at (9.9,5.42) {3\ \ Sequencing (S): position};
+\node[txt] at (9.9,5.0) {$r$ may pass at most one request};
+\begin{scope}[shift={(10.9,0)}, x=0.17cm]
+  \node[lbl] at (-0.3,4.3) {append};
+  \bx[run]{0}{4.3}{4}{} \bx{4}{4.3}{5.5}{} \bx[new]{9.5}{4.3}{2.5}{$r$}
+  \node[lbl] at (-0.3,3.9) {insert};
+  \bx[run]{0}{3.9}{4}{} \bx[new]{4}{3.9}{2.5}{$r$} \bx{6.5}{3.9}{5.5}{}
+\end{scope}
+\node[font=\scriptsize, anchor=west] at (13.05,4.3) {2.07};
+\node[font=\scriptsize, anchor=west] at (13.05,3.9) {\textbf{1.62}};
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (13.05,4.48) {cost};
+\node[txt, text width=3.85cm] at (9.9,3.55)
+  {cost $I(j)$: latency of $r$ to the 4th power, plus the delay added to the
+   request it passes, weighted by how long that request has already waited};
+
+% ---------------- bottom row: decision, queues, devices ----------------
+\draw[line width=0.6pt] (7.2,2.0) -- (7.2,1.7);
+\draw[line width=0.6pt] (11.9,2.0) -- (11.9,1.7) -- (2.0,1.7);
+\draw[flow] (2.0,1.7) -- (2.0,1.22);
+\node[draw=black, line width=0.5pt, font=\scriptsize, align=center, inner sep=3pt] (dec) at (2.0,0.75)
+  {device $d^\star$ and position $j^\star$\\$=\arg\min_d\; J(d)+\Delta_d$};
+\draw[flow] (dec.east) -- (4.6,0.75);
+
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (4.65,1.28) {queues held at the router};
+\begin{scope}[shift={(5.3,0)}, x=0.17cm]
+  \node[lbl] at (-0.3,1.1) {T4}; \node[lbl] at (-0.3,0.75) {L4A}; \node[lbl] at (-0.3,0.4) {L4B};
+  \bx[run]{0}{1.1}{2}{} \bx{2}{1.1}{3}{} \bx{5}{1.1}{4}{}
+  \bx[run]{0}{0.75}{4}{} \bx[new]{4}{0.75}{2.5}{$r$} \bx{6.5}{0.75}{5.5}{}
+  \bx[run]{0}{0.4}{6}{} \bx{6}{0.4}{6}{} \bx{12}{0.4}{3}{}
+\end{scope}
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (9.4,1.28) {devices, same model \ (prefill / decode tok/s)};
+\foreach \n/\y/\s in {T4/1.1/{3{,}308 / 118}, L4A/0.75/{875 / 15}, L4B/0.4/{879 / 16}} {
+  \draw[flow] (8.05,\y) -- (9.45,\y);
+  \node[dev, anchor=west] at (9.45,\y) {\n};
+  \node[font=\scriptsize, anchor=west] at (10.45,\y) {\s};
+}
+\node[font=\tiny, anchor=north west, inner sep=1pt] at (4.65,0.2)
+  {hatched: running \quad gray: waiting \quad blue: the new request $r$};
+\end{tikzpicture}
+\caption{RO-S on one arriving request $r$. \textbf{1.} Estimate how long $r$ would run on each
+device. \textbf{2.} Rollout: place $r$ on each candidate device, play sampled future arrivals
+forward with ECT, and score the outcome. Putting $r$ on the slower L4A keeps the T4 free for two
+long-answer arrivals and gives the lower cost $J$, although $r$ alone would finish first on the T4.
+\textbf{3.} Sequencing: compare appending $r$ with placing it ahead of the last waiting request.
+Device and position are chosen together. Queue contents and costs are illustrative.}
+\label{fig:method}
+\end{figure*}
+
+\section{Problem Setup}
+\label{sec:setup}
+
+\textbf{Fleet and requests.} A fleet is a set $\mathcal{D}$ of devices. Every device holds the same
+weights and serves one request at a time, without preemption or migration. Device $d$ has a
+prefill rate $\pi_d$, a decode rate $\delta_d$ (tokens/s) and a network round trip $\rho_d$; a
+device may join, or leave after draining its queue. Request $r$ arrives at $t_r$ with a prompt of
+$p_r$ tokens and an output cap; its output length $L_r$ is unknown until it finishes. Its service
+time on $d$ is
+\begin{equation}
+s_{r,d} \;=\; p_r/\pi_d \;+\; L_r/\delta_d \;+\; \rho_d .
+\label{eq:service}
+\end{equation}
+Because $\pi_d$ and $\delta_d$ vary independently, the order of devices by $s_{r,d}$ depends on the
+request.
+
+\textbf{Router.} A single router keeps an ordered queue $Q_d$ per device. The head of $Q_d$ runs on
+$d$; the rest wait at the router, which forwards the next request only when $d$ is free. On each
+arrival the router chooses the device, which is final, and a position among the waiting requests
+of $Q_d$, which a later arrival may change. It knows the past and the current queues, but not
+future arrivals and not $L_r$.
+
+\textbf{Objective.} The latency $T_r$ runs from arrival to the last token and includes waiting. We
+minimize the p95 of $T_r$ over a trace, and require that p99, the mean and the share of requests
+with $T_r \le 25$\,s (the SLO) do not get worse.
+
+\textbf{ECT.} With an estimate $\shat_{r,d}$ of $s_{r,d}$ and the estimated remaining work $W_d$ on
+$d$, ECT appends $r$ to the queue of $\arg\min_d C_d$, where
+\begin{equation}
+C_d \;=\; W_d + \shat_{r,d}.
+\label{eq:ect}
+\end{equation}
+It is optimal for $r$ alone, but ignores the effect of $r$ on later arrivals and never reorders a
+queue.
+
+\section{RO-S: Rollout with Sequencing}
+\label{sec:method}
+
+\subsection{Estimating service time}
+\label{sec:predict}
+
+\textbf{Device rates.} Each device is profiled once by an \emph{anchor}: probes on a $2{\times}2$
+grid of prompt (128 or 1{,}024 tokens) and output (32 or 128 tokens) lengths give $\pi_d$,
+$\delta_d$ and $\rho_d$. A new device can join after a probe of seconds, and nothing in RO-S is
+fitted to a particular fleet.
+
+\textbf{Output length.} $L_r$ dominates service time and spans three orders of magnitude in our
+workload. RO-S asks the serving model itself: a second \texttt{llama-server} with the same weights
+returns the last-token hidden state of the chat-templated prompt, and a ridge regression maps it,
+with the class, the log output cap and the log prompt length, to $\log(1+L_r)$, clipped to
+$[1,\text{cap}]$. On held-out requests this lowers the error of $\log \shat_{r,d}$ by 31\% against
+class and length features (MAE 0.262 vs.\ 0.380). Then $\shat_{r,d} = p_r/\pi_d + \hat L_r/\delta_d
++ \rho_d$.
+
+\subsection{Rollout: choosing a device}
+\label{sec:rollout}
+
+The externality falls on requests that have not arrived, so no rule that scores only the current
+request can see it. In our simulator, the one-step scoring rules we tried stayed within 1--2\% of
+ECT on p95, while the best assignment found in hindsight under the same guards was 21\% better.
+RO-S closes part of this gap with a \emph{rollout}~\cite{rollout}: to judge an action, take it,
+then simulate a base policy (ECT) forward and measure the outcome.
+
+\textbf{Sampled futures.} A future is $H{=}20$ requests with exponential gaps at the current arrival
+rate and sizes drawn from a pool of 1{,}000 past requests, each stored with its prompt length and
+predicted output length. RO-S draws $K{=}16$ futures per decision and uses the same futures for
+every candidate, so candidates differ only in where $r$ goes.
+
+\textbf{Cost.} For candidate $d$, RO-S appends $r$ to $Q_d$, routes each future by ECT on the
+estimated backlogs, and scores
+\begin{equation}
+J(d) \;=\; \frac{1}{K}\sum_{k=1}^{K}\Big[\, C_d^{\,2} + \sum_{h=1}^{H} c_{k,h}^{\,2} \Big],
+\label{eq:rollout}
+\end{equation}
+where $c_{k,h}$ is the latency of the $h$-th request of future $k$. Squaring weights the tail; a
+CVaR cost over 16 samples was too noisy and did worse.
+
+\textbf{Guard.} The cost sums 20 future requests against one present one, so an unguarded rollout
+sacrifices $r$: in development it lowered p95 on the CPU fleet by 11\% but raised p99 by 12\%.
+RO-S therefore considers only devices nearly as good for $r$ itself,
+\begin{equation}
+\mathcal{D}_r = \{\, d : C_d \le (1+\beta)\min\nolimits_e C_e \,\}, \quad \beta = 0.25,
+\label{eq:guard}
+\end{equation}
+so no request loses more than $1{+}\beta$ times its ECT estimate. With one candidate, RO-S is ECT.
+
+\subsection{Sequencing: choosing a queue position}
+\label{sec:insert}
+
+Head-of-line blocking is a property of the order within one queue, so no device choice removes it.
+Because waiting requests are held at the router, reordering them costs the serving engine nothing.
+On arrival, $r$ may be placed ahead of waiting requests, never ahead of the running one. If waiting
+request $i$ has waited $a_i$ and has estimated remaining time $R_i$, inserting $r$ at position $j$
+gives $r$ the latency $c_r(j)$ and delays every request at $j$ or later by $\shat_{r,d}$, at cost
+\begin{equation}
+I_q(j) = c_r(j)^{q} + \sum_{i \ge j}\Big[(a_i{+}R_i{+}\shat_{r,d})^{q} - (a_i{+}R_i)^{q}\Big].
+\label{eq:insert}
+\end{equation}
+Since $x^q$ is convex, the same delay costs more for a request that is already late, so aging is
+part of the cost and no separate starvation rule is needed. RO-S uses $q{=}4$ and lets $r$
+overtake at most $m{=}1$ request. With $q{=}2$, long requests starved under overload (p99 up to
+$1.10\times$ ECT's); with unlimited overtaking, a long request can be passed by every arrival.
+
+\subsection{Joint decision}
+\label{sec:joint}
+
+For each candidate $d$, RO-S finds its best position $j_d$ and adds to $J(d)$ the change in squared
+latency that the insertion causes, $\Delta_d = I_2(j_d) - I_2(\text{append})$, in the units of $J$;
+it picks $d^\star = \arg\min_{d \in \mathcal{D}_r} J(d) + \Delta_d$ and inserts $r$ at
+$j_{d^\star}$. Under churn, $\mathcal{D}$ is the set of devices currently accepting requests. A
+rollout is at most $|\mathcal{D}_r| K H = 960$ ECT steps for three devices, vectorized over the
+futures: planning takes 2.0\,ms at the median and 3.0\,ms at p95. On hardware a decision is
+dominated by the embedding call (median 78\,ms), 0.66\% of the median request's latency.
+
+\section{Implementation and Setup}
+\label{sec:setup-exp}
+
+\textbf{Implementation.} The router is a Python HTTP proxy that holds one queue per device and
+forwards a request only when its device is free. Each run replays a frozen plan of 1{,}000
+requests; before it starts, the dispatcher checks the SHA-256 of the plan and router inputs and
+each worker's model file, llama.cpp build and prompt template, so every policy sees the same
+requests and deployment.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Devices (AWS us-west-2), all serving Qwen3.5-2B (Q4\_K\_M) with llama.cpp. Rates are the
+anchor medians the router uses. C, G, M: CPU, GPU and mixed fleet; the six-device fleet uses all.}
+\label{tab:devices}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+Device & Instance (processor) & Prefill (tok/s) & Decode (tok/s) & Fleets\\
+\midrule
+C1 & c7g.xlarge (Graviton3) & 90 & 22.0 & C\\
+C2 & c7i.xlarge (Xeon) & 143 & 10.3 & C, M\\
+C3 & c8g.xlarge (Graviton4) & 100 & 28.9 & C, M\\
+T4 & g4dn.xlarge (T4) & 3{,}308 & 118.1 & G, M\\
+L4A & g6f.large (L4 slice) & 875 & 15.3 & G\\
+L4B & g6f.xlarge (L4 slice) & 879 & 15.6 & G\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Devices and fleets.} Every device serves Qwen3.5-2B~\cite{qwen35} (Q4\_K\_M) with
+llama.cpp~\cite{llamacpp} (build b1-44c20b1, 16{,}384-token context), greedy decoding, thinking
+disabled and the prompt cache off (Table~\ref{tab:devices}). We use four fleets: CPU (C1--C3), GPU
+(T4, L4A, L4B), mixed (T4, C2, C3) and all six devices. The embedding server runs on a separate T4G
+instance (g5g.xlarge). Round trips are 1.3--2.2\,ms.
+
+\textbf{Workload.} A trace has 1{,}000 held-out requests from ten classes drawn from public
+datasets: knowledge QA (MMLU-Redux), short, multi-hop and long-context RAG (SQuAD~v2, HotpotQA,
+MuSiQue), tool calls (BFCL~v3), summarization (CNN/DailyMail), code (OpenCoder SFT), instruction
+following (IFBench), math (MATH-500, GSM8K) and chat (WildChat-1M). Median outputs range from
+2 tokens (QA) to 831 (chat); long-context RAG pairs a 2{,}499-token prompt with a 6-token answer.
+Arrivals are bursty, at a rate set from training data so that the fleet is near capacity. The CPU
+fleet uses a separate held-out pool of the same classes at 0.18 requests/s; the GPU, mixed and
+six-device fleets (about 0.55--0.74 requests/s) have a second trace with the same prompts and new
+arrivals.
+
+\textbf{Baselines.} ECT with a class-and-length service estimate; GoodServe~\cite{goodserve},
+adapted: among devices predicted to meet the SLO it picks the slowest decoder, otherwise ECT (we
+omit its migration and rejection); and RO-S without sequencing (\emph{w/o ins.}). On GPU trace 1 we
+also ran FIFO (one central queue) and round robin.
+
+\textbf{Protocol.} RO-S was developed in a simulator that replays each request's measured service
+time on each of the six devices (1{,}000 training requests per device). Each candidate design was
+frozen and judged on fresh seeds by a gate fixed in advance, and was not tuned on those seeds; two
+candidates failed before RO-S passed (Section~\ref{sec:lessons}). Only RO-S ran on hardware.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{All hardware runs. A trace has 1{,}000 requests; the fixed GPU, mixed and six-device rows
+pool two traces. $\Delta$: RO-S's p95 change against ECT in the same row, per trace in parentheses;
+\sep: the paired 50-request block-bootstrap 95\% interval of the p95 difference excludes zero
+(it resamples requests within a run, not runs; see Section~\ref{sec:repeat}). The last four
+columns give ECT\,/\,RO-S. Bold: lowest p95 in the row. ``Repeat'' rows replay a recorded plan a
+day later; $\dagger$: embedding server on the serving T4 (Section~\ref{sec:repeat}).}
+\label{tab:main}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}ll rrrr l cccc@{}}
+\toprule
+& & \multicolumn{4}{c}{p95 latency (s)} & & \multicolumn{4}{c}{ECT / RO-S} \\
+\cmidrule(lr){3-6}\cmidrule(l){8-11}
+& Setting & GoodServe & ECT & w/o ins. & RO-S & $\Delta$ p95 (\%) & p50 (s) & p99 (s) & Mean (s) & SLO (\%)\\
+\midrule
+\multirow{4}{*}{Fixed}
+& CPU & 88.0 & 77.8 & 74.7 & \textbf{70.6} & $-9.3$ & 14.6 / 13.1 & 114.1 / 108.7 & 24.7 / 21.3 & 64.4 / 68.8\\
+& GPU & 90.7 & 88.1 & 82.9 & \textbf{72.4} & $-17.8$\sep{} ($-14.8$\sep, $-22.3$) & 23.3 / 16.2 & 152.5 / 91.0 & 30.6 / 23.2 & 52.9 / 65.5\\
+& Mixed & 87.3 & 76.0 & 70.5 & \textbf{68.1} & $-10.4$ ($+1.1$, $-9.3$) & 19.8 / 16.1 & 117.3 / 122.5 & 27.2 / 23.7 & 56.1 / 65.5\\
+& Six devices & -- & \textbf{68.3} & -- & 70.4 & $+2.9$ ($+7.9$, $-3.9$) & 16.4 / 13.8 & 105.3 / 102.9 & 23.2 / 21.3 & 63.4 / 69.2\\
+\midrule
+\multirow{6}{*}{Churn}
+& GPU, L4B joins & 88.9 & 80.2 & 85.0 & \textbf{79.5} & $-0.8$ & 27.3 / 24.7 & 106.0 / 91.1 & 31.1 / 29.2 & 46.3 / 50.2\\
+& GPU, L4B leaves & 123.7 & 105.5 & 123.7 & \textbf{96.3} & $-8.8$\sep & 38.3 / 32.4 & 133.6 / 128.8 & 45.6 / 39.4 & 39.0 / 43.6\\
+& Mixed, C3 joins & -- & 82.3 & -- & \textbf{57.4} & $-30.2$ & 27.6 / 18.5 & 112.5 / 114.9 & 31.5 / 24.0 & 44.9 / 62.1\\
+& Mixed, C3 leaves & -- & \textbf{104.9} & -- & 109.4 & $+4.2$ & 26.3 / 23.0 & 119.2 / 141.6 & 32.6 / 32.9 & 48.0 / 52.4\\
+& Six, C3 then L4B join & -- & 83.2 & -- & \textbf{71.1} & $-14.6$ & 33.9 / 20.4 & 118.0 / 105.3 & 37.3 / 27.2 & 34.1 / 58.9\\
+& Six, L4B then C3 leave & -- & 136.2 & -- & \textbf{133.1} & $-2.3$ & 29.6 / 21.6 & 162.8 / 155.0 & 47.7 / 42.1 & 45.0 / 52.5\\
+\midrule
+Load & Mixed, $1.5\times$ rate & -- & 426.5 & -- & \textbf{378.1} & $-11.3$\sep & 215.4 / 164.3 & 534.3 / 413.9 & 211.5 / 175.7 & 1.8 / 3.5\\
+\midrule
+\multirow{2}{*}{Repeat}
+& CPU & -- & 72.4 & -- & \textbf{70.6} & $-2.5$ & 14.7 / 13.6 & 117.4 / 108.4 & 23.9 / 21.5 & 64.8 / 69.3\\
+& Mixed, trace 2$^\dagger$ & -- & \textbf{83.7} & -- & 105.6 & $+26.2$\sep & 32.8 / 43.2 & 103.6 / 131.0 & 35.6 / 45.0 & 39.8 / 33.2\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Fixed fleets}
+\label{sec:fixed}
+
+\textbf{GPU fleet.} Pooled over two traces, RO-S lowers p95 by 17.8\% against ECT and 20.2\%
+against GoodServe, and p99 from 152.5\,s to 91.0\,s (Table~\ref{tab:main}). The median, mean and
+SLO share improve as well, so the tail is not bought with the typical request, and the gain holds
+on both traces. FIFO's p95 on trace 1 (77.6\,s) is below ECT's (84.5\,s), since no request waits
+behind a slow queue, but only 50.1\% of its requests meet the SLO (RO-S: 67.5\%); round robin
+overloads the slow L4s (p95 3{,}442\,s).
+
+\textbf{CPU fleet.} RO-S is best on every metric: p95 9.3\% below ECT and 19.7\% below GoodServe.
+Run again on the same day as RO-S, ECT had a p95 of 79.4\,s; RO-S is 11.1\% below it (separable).
+
+\textbf{Mixed and six-device fleets.} On the mixed fleet the gain is smaller and less certain:
+$-10.4\%$ pooled, a tie on trace 1, and a 4\% higher p99. One T4 dominates this fleet, so most good
+decisions are ``use the T4'' and look-ahead has less to change. On six devices RO-S has a lower
+median and mean and an SLO share 5.8 points higher, but the same p95 as ECT ($+2.9\%$ pooled);
+simulation had predicted an 8\% gain. With more devices, a short request more often finds a device
+that frees soon, so there is less to reorder.
+
+\subsection{Devices joining and leaving}
+\label{sec:churn}
+
+When L4B leaves the GPU fleet at request 500, the two remaining devices are over capacity until
+the burst ends and every policy builds a backlog. RO-S lowers p95 by 8.8\% against ECT and 22.2\%
+against GoodServe. Sequencing is what helps: without it, RO-S reaches 123.7\,s, no better than
+GoodServe. A better device choice cannot repair a backlog that already exists; reordering the
+waiting requests can. When L4B joins, new capacity drains every queue and RO-S ties ECT
+($-0.8\%$). On six devices with two devices changing in turn, RO-S is 14.6\% lower when they join
+and 2.3\% lower when they leave, with a far larger SLO share when they join (58.9\% vs.\ 34.1\%).
+
+RO-S's one churn loss is the mixed fleet losing C3 ($+4.2\%$ p95, $+19\%$ p99). Two devices remain,
+the T4 and the slow-decoding C2, and RO-S's tail is on the C2: 35 of its 50 slowest requests ran
+there (15 under ECT), where its completion estimates were 23\,s too optimistic on average (10\,s
+under ECT). A length misprediction costs ten times more on a device that decodes ten tokens per
+second, and the estimate made at arrival does not foresee later insertions.
+
+\subsection{Repeat runs}
+\label{sec:repeat}
+
+Hardware runs are single shots, so we replayed two recorded plans a day later on the same
+instances, with the same frozen inputs (Table~\ref{tab:main}, Repeat). Greedy decoding made the work
+identical: every request served by the same device in both runs produced the same number of
+tokens. Each worker's token counters matched the replay's own totals, so no other client used the
+fleet.
+
+On the CPU fleet, RO-S reproduced exactly (p95 70.6\,s in both runs, p99 108.7 and 108.4\,s,
+almost the same routing), while ECT's p95 was 72.4\,s, against 77.8 and 79.4\,s before. Single-run
+p95 differences under about 10\% are therefore within run-to-run variation: here RO-S's p95 gain
+over ECT is 2.5--11\% depending on the ECT run, and only its median, p99, mean and SLO share are
+better in every pairing. On mixed trace 2, ECT reproduced (83.7 vs.\ 82.4\,s) but RO-S did not
+(105.6 vs.\ 74.8\,s). The original embedding instance could not be restarted for lack of AWS
+capacity, so this repeat ran the embedding server on the T4, which also serves requests. RO-S's T4
+requests decoded 4\% slower and its total work rose 5\% on a fleet whose T4 runs above 90\%
+utilization; ECT, which makes no embedding calls, was unaffected. One run cannot separate this
+deviation from RO-S's sensitivity near saturation on this fleet (Section~\ref{sec:churn}).
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, width=0.98\linewidth, height=3.6cm, xmode=log, ymode=log,
+  xmin=5, xmax=180, ymin=0.0008, ymax=1,
+  xtick={5,10,25,50,100}, xticklabels={5,10,25,50,100},
+  ytick={1,0.1,0.01,0.001}, yticklabels={1,0.1,0.01,0.001},
+  xlabel={Latency $t$ (s)}, ylabel={Fraction of requests $> t$},
+  legend pos=south west]
+\addplot[black, densely dashed, line width=0.7pt] coordinates {(5.0,0.8030) (5.6,0.7850) (6.3,0.7750) (7.1,0.7580) (7.9,0.7415) (8.9,0.7255) (10.0,0.6945) (11.2,0.6785) (12.6,0.6555) (14.1,0.6300) (15.8,0.6070) (17.8,0.5820) (20.0,0.5480) (22.4,0.5145) (25.1,0.4700) (28.2,0.4205) (31.6,0.3700) (35.5,0.3185) (39.8,0.2600) (44.7,0.2270) (50.1,0.1920) (56.2,0.1655) (63.1,0.1315) (70.8,0.0920) (79.4,0.0670) (89.1,0.0495) (100.0,0.0345) (112.2,0.0280) (125.9,0.0255) (141.3,0.0200) (158.5,0.0070)};
+\addplot[black!55, densely dotted, line width=0.9pt] coordinates {(5.0,0.9445) (5.6,0.9405) (6.3,0.9320) (7.1,0.9245) (7.9,0.9155) (8.9,0.9045) (10.0,0.8800) (11.2,0.8680) (12.6,0.8460) (14.1,0.8115) (15.8,0.7785) (17.8,0.7365) (20.0,0.6855) (22.4,0.6340) (25.1,0.5810) (28.2,0.5135) (31.6,0.4385) (35.5,0.3660) (39.8,0.3010) (44.7,0.2570) (50.1,0.2150) (56.2,0.1835) (63.1,0.1555) (70.8,0.1225) (79.4,0.0890) (89.1,0.0520) (100.0,0.0375) (112.2,0.0230) (125.9,0.0120) (141.3,0.0015)};
+\addplot[ours, dashdotted, line width=0.7pt] coordinates {(5.0,0.8095) (5.6,0.7930) (6.3,0.7760) (7.1,0.7600) (7.9,0.7410) (8.9,0.7145) (10.0,0.6865) (11.2,0.6515) (12.6,0.6245) (14.1,0.5895) (15.8,0.5580) (17.8,0.5250) (20.0,0.4945) (22.4,0.4615) (25.1,0.4170) (28.2,0.3755) (31.6,0.3250) (35.5,0.2710) (39.8,0.2280) (44.7,0.1905) (50.1,0.1615) (56.2,0.1410) (63.1,0.1095) (70.8,0.0810) (79.4,0.0580) (89.1,0.0455) (100.0,0.0225) (112.2,0.0130) (125.9,0.0105) (141.3,0.0075) (158.5,0.0020)};
+\addplot[ours, line width=1.1pt] coordinates {(5.0,0.7770) (5.6,0.7575) (6.3,0.7400) (7.1,0.7130) (7.9,0.6900) (8.9,0.6705) (10.0,0.6350) (11.2,0.6050) (12.6,0.5745) (14.1,0.5435) (15.8,0.5065) (17.8,0.4740) (20.0,0.4290) (22.4,0.3845) (25.1,0.3425) (28.2,0.2965) (31.6,0.2600) (35.5,0.2250) (39.8,0.1945) (44.7,0.1570) (50.1,0.1285) (56.2,0.1035) (63.1,0.0880) (70.8,0.0540) (79.4,0.0285) (89.1,0.0125) (100.0,0.0060) (112.2,0.0025) (125.9,0.0010) (141.3,0.0005)};
+\legend{ECT, GoodServe, RO-S w/o insertion, RO-S}
+\end{axis}
+\end{tikzpicture}
+\caption{Latency tail}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, width=0.98\linewidth, height=3.6cm, ybar, bar width=5.5pt, enlarge x limits=0.25,
+  ymin=0, ymax=45, ylabel={Mean latency (s)},
+  symbolic x coords={S,M,L}, xtick=data, xmajorgrids=false,
+  xticklabels={{$\le 64$},{65--256},{$> 256$}},
+  xlabel={Output tokens},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none,
+                /tikz/every even column/.append style={column sep=4pt}},
+  legend image code/.code={\draw[#1] (0cm,-0.07cm) rectangle (0.22cm,0.1cm);}]
+\addplot[draw=black, fill=white, pattern=north east lines, pattern color=black!60] coordinates {(S,29.3) (M,26.7) (L,35.2)};
+\addplot[draw=black, fill=black!25] coordinates {(S,36.9) (M,32.4) (L,35.3)};
+\addplot[draw=ours, fill=ours!25] coordinates {(S,23.6) (M,27.3) (L,35.1)};
+\addplot[draw=ours, fill=ours] coordinates {(S,17.1) (M,23.7) (L,34.9)};
+\legend{ECT, GoodServe, w/o ins., RO-S}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean latency by output length}
+\end{subfigure}
+\caption{GPU fleet, two traces pooled (2{,}000 requests per method). \textbf{(a)} RO-S is below
+both baselines over the whole tail; rollout alone (``w/o insertion'') helps beyond about 10\,s,
+and insertion adds the rest. \textbf{(b)} Requests with at most 64 output tokens (57\% of the
+trace) gain the most; requests above 256 tokens (29\%) are not slower on average.}
+\label{fig:tail}
+\end{figure*}
+
+\subsection{Where the gain comes from}
+\label{sec:why}
+
+On the pooled GPU runs (Figure~\ref{fig:tail}), the gain is waiting time: mean service time is
+4.4\,s under both ECT and RO-S, while mean queueing falls from 26.2 to 18.7\,s.
+\textbf{Rollout keeps the fast device for requests that need it.} ECT sends 907 of 2{,}000 requests
+to the T4 (421 output tokens on average), RO-S 794 (479 tokens): short-answer requests move to the
+L4s, where prefill is fast and a short decode is cheap. On L4A, p95 falls from 147.5 to 81.0\,s
+from the rollout alone. \textbf{Insertion clears what remains.} It leaves the split unchanged and
+only reorders, lowering L4A's p95 further to 54.4\,s; about one request in three starts ahead of
+an earlier arrival. Requests with at most 64 output tokens drop from a mean of 29.3 to 17.1\,s.
+\textbf{Long requests do not change.} Above 256 tokens the mean is 34.9--35.3\,s under every policy:
+84--89\% of them run on the T4 under every policy (118 tokens/s against 15 on an L4), and their
+wait is set by the total long work there. Their p95 rises 6\%, the price that $q{=}4$ and $m{=}1$
+bound.
+
+\subsection{Ablation and larger fleets (simulation)}
+\label{sec:ablation}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Ablation in simulation: median change (\%) against ECT over 624 cells (13 fleet and churn
+settings, unused seeds). Lower is better. The last row uses true service times.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & p95 & Mean & p99 \\
+\midrule
+ECT with embedding length prediction & $-0.9$ & $-0.7$ & $-1.5$ \\
+ECT with insertion (no rollout) & $-6.4$ & $-8.0$ & $-4.0$ \\
+RO-S without insertion & $-7.4$ & $-8.1$ & $-5.3$ \\
+RO-S without insertion and guard & $-9.1$ & $-19.0$ & $+0.2$ \\
+RO-S without overtake limit ($m{=}\infty$) & $-13.6$ & $-27.0$ & $-4.2$ \\
+\textbf{RO-S} & $\mathbf{-11.2}$ & $\mathbf{-15.0}$ & $\mathbf{-7.0}$ \\
+\midrule
+RO-S with true service times & $-16.4$ & $-19.0$ & $-9.7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ablation} removes one part of RO-S at a time. Prediction alone does little: ECT with
+the embedding predictor gains 0.9\%. The two decisions add: insertion alone gives $-6.4\%$,
+rollout alone $-7.4\%$, together $-11.2\%$. The safeguards trade p95 for p99 as designed: without
+the guard or the overtake limit, p95 and the mean look better but p99 is worse than full RO-S's.
+True service times would add about five points, which bounds what a better predictor can give.
+In the gate (13 settings, 48 cells each), RO-S is 6--23\% below ECT on median p95 with p99 at most
+1.003 times ECT's. On simulated fleets of 6, 8 and 10 devices built from the measured ones, RO-S
+stays 7--17\% below ECT, but the gain on a fixed fleet is smallest with ten devices and insertion
+adds little beyond the rollout, consistent with the six-device hardware result. At 1.3--2.2 times
+the target load it stays 5--19\% below ECT.
+
+\section{Lessons: What Did Not Work, and What Did}
+\label{sec:lessons}
+
+\textbf{Learned one-step scores plateaued.} Our first design was a learned, device-neutral linear
+score of service, queue and tail terms (14 weights) fitted offline on CPU measurements, with
+variants that used embedding-predicted lengths and streamed progress. In simulation they stayed
+within 1--2\% of ECT. On hardware, the score fitted on the CPU fleet matched RO-S there (p95 69.5
+vs.\ 70.6\,s) but was 4.9\% worse than ECT on the GPU fleet (88.6 vs.\ 84.5\,s), and an online
+variant that refit device timings during the run did worse than the frozen one. The 21\% gap to
+the best hindsight assignment, which no one-step rule closed, is what moved us to look-ahead.
+
+\textbf{Our own gate rejected candidates.} The unguarded rollout gave up p99 for p95; a rollout
+that sampled uncertain output lengths failed when a slow device left; $q{=}2$ starved long
+requests; unlimited overtaking failed the tail criterion in 5 of 13 settings. Fixing the gate and
+using fresh seeds for every candidate kept us from tuning on results.
+
+\textbf{Output lengths are not portable.} Greedy decoding is deterministic on one device type but
+not across types, so a request's length depends on where it runs. No predictor of $L_r$ removes
+this error, and it costs most on slow decoders (Section~\ref{sec:churn}).
+
+\textbf{Systems details decided the measurements.} The fractional L4s need NVIDIA's GRID driver.
+An early router called the embedding server while holding its lock, which stalled every other
+decision (510\,ms decision p95); we moved the call outside the lock. Repeats taught the most: one
+repeat collided with another of our sessions replaying on the same workers, and another ran while
+a worker's host degraded (decode 29 to 21 tokens/s with no CPU steal). We caught both only by
+comparing each server's token counters and decode rates with the replay's own, and we exclude
+both runs. Stopped GPU instances could not be restarted for lack of capacity, so the GPU fleet was
+not repeated.
+
+\textbf{What worked.} A simulator that replays measured per-device service times let us screen
+designs in minutes; its two engines agree to $10^{-11}$\,s. Frozen, hashed plans made every
+hardware comparison paired. Holding queues at the router made reordering free, and asking the
+serving model for its own embedding was the cheapest large gain in prediction accuracy.
+
+\section{Related Work}
+\label{sec:related}
+
+Routing jobs to parallel queues is classical: power-of-two-choices balances load without job
+sizes~\cite{mitzenmacher}, SRPT minimizes mean response time on one
+server~\cite{schrage,harchol}, and Hyyti\"a et al.\ study dispatching when a job has a different
+size on each server~\cite{hyytia}, our setting; RO-S applies a rollout~\cite{rollout} to it. In LLM
+serving, FastServe~\cite{fastserve} and learning-to-rank scheduling~\cite{ltr} reorder requests
+inside one engine, S$^3$~\cite{s3} predicts output length for batching,
+M\'elange~\cite{melange}, Preble~\cite{preble} and DistServe~\cite{distserve} allocate or route
+across GPU pools, Calibrate, Then Route~\cite{calibrate} and Lodestar~\cite{lodestar} learn routing
+scores, and GoodServe~\cite{goodserve} routes across heterogeneous instances under SLOs. RO-S pairs
+look-ahead device choice with queue insertion at the router, for whole requests, on fleets that
+include CPUs. Model routing~\cite{routellm,frugalgpt,hybridllm} chooses which model answers; we fix
+the model.
+
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+
+RO-S adds two decisions that ECT does not make, a look-ahead choice of device and a bounded choice
+of queue position, each with a safeguard. On real fleets it lowers p95 by up to 17.8\% against ECT
+and in all 11 settings of the original runs it has a lower median and a higher SLO share. Its limits:
+\begin{itemize}
+  \item The gain shrinks when one device dominates the fleet or the fleet is large, and RO-S loses
+  when a fleet is left with one fast and one very slow device.
+  \item Each setting has one or two runs of 1{,}000 requests. ECT's p95 varied by about 10\% across
+  three runs of one plan, so most single p95 differences are not separable; the GPU fleet, our
+  largest gain, was not repeated.
+  \item On the CPU fleet the first ECT and GoodServe runs were made on earlier days than RO-S.
+  \item Each device serves one request at a time; continuous batching changes Eq.~(\ref{eq:service}).
+  \item The predictor needs an embedding server and the rollout an arrival-rate estimate (we use
+  the trace's offered rate). Fleets of 8 and 10 devices exist only in simulation, and GoodServe is
+  our adaptation, not the full system.
+\end{itemize}
+
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}}
+
+\end{document}

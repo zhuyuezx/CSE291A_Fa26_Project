@@ -1,0 +1,6 @@
+C1 llamacpp:prompt_tokens_total 355890 llamacpp:tokens_predicted_total 397878 
+C2 llamacpp:prompt_tokens_total 990775 llamacpp:tokens_predicted_total 153411 
+C3 llamacpp:prompt_tokens_total 67242 llamacpp:tokens_predicted_total 94465 
+C1 llamacpp:prompt_tokens_total 297452 llamacpp:tokens_predicted_total 338011 
+C2 llamacpp:prompt_tokens_total 843772 llamacpp:tokens_predicted_total 137739 
+C3 llamacpp:prompt_tokens_total 56 llamacpp:tokens_predicted_total 512 

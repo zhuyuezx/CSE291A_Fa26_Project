@@ -37,6 +37,11 @@ mean, SLO fraction and decision time for all nine methods, is printed by
 are in `results/simulation/gate/`; the component ablation is in `results/simulation/ablation/` and
 `docs/ablation.md`.
 
+A second hardware run of the CPU fleet (trace 1) and the mixed fleet (trace 2), made on 2026-12-09,
+is in `results/replication/` (`python -m ros.analysis.replication`). RO-S reproduces on the CPU
+fleet; ECT's p95 varies by about 10% between runs there; on the mixed fleet RO-S did not reproduce
+in a run with one setup deviation. Details in `results/replication/README.md`.
+
 ## Layout
 
 ```
@@ -55,6 +60,7 @@ data/                 frozen inputs; see data/README.md
 results/
   physical/<fleet>/<scenario>/<method>/   experiment.json, result.json, attempt-NN/ (raw request log)
   simulation/{gate,ablation,stress,load-stress}/   one JSON per fleet setting (stress: 6-10 devices; load-stress: heavier load)
+  replication/          second hardware run of two settings (2026-12-09), with its checks
   main-table.json
 docs/ablation.md      what each RO-S component contributes (simulation)
 tests/
