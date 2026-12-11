@@ -1,0 +1,1334 @@
+{
+  "cpu_fixed": {
+    "label": "CPU fleet (C1, C2, C3), fixed",
+    "requests": 1000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 17.88418681023859,
+        "p95_s": 87.95804361218813,
+        "p99_s": 118.13630968085818,
+        "mean_s": 27.280870938863316,
+        "slo": 0.597,
+        "decision_p50_ms": 0.03806350287050009,
+        "decision_p95_ms": 0.04865323717240243,
+        "throughput_rps": 0.17919570756683548,
+        "goodput_rps": 0.10697983741740079,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95264.479,
+        "ros_vs": {
+          "p95_change_pct": -19.744157657601292,
+          "interval_s": [
+            -27.85392719880252,
+            -1.6070044626719886
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 14.581827908421133,
+        "p95_s": 77.78812466838144,
+        "p99_s": 114.08637633910166,
+        "mean_s": 24.707912387819903,
+        "slo": 0.644,
+        "decision_p50_ms": 0.03346102312207222,
+        "decision_p95_ms": 0.04207537276670336,
+        "throughput_rps": 0.17957259996751856,
+        "goodput_rps": 0.11564475437908196,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95278.117,
+        "ros_vs": {
+          "p95_change_pct": -9.251612492530832,
+          "interval_s": [
+            -23.152016606615234,
+            2.9806103203407392
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "tail-capability-prior": {
+        "name": "Frozen prior",
+        "p50_s": 12.997876163668707,
+        "p95_s": 69.49589020561069,
+        "p99_s": 103.28299710980855,
+        "mean_s": 22.020493611074635,
+        "slo": 0.667,
+        "decision_p50_ms": 0.05675549618899822,
+        "decision_p95_ms": 0.07108461286406963,
+        "throughput_rps": 0.1795791511218584,
+        "goodput_rps": 0.11977929379827956,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95160.097,
+        "ros_vs": {
+          "p95_change_pct": 1.5764653132781428,
+          "interval_s": [
+            -8.525443342347444,
+            11.548750075023742
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ep-capability": {
+        "name": "EP",
+        "p50_s": 14.169196912665484,
+        "p95_s": 74.4905149666547,
+        "p99_s": 101.39699678982834,
+        "mean_s": 22.971522189102252,
+        "slo": 0.665,
+        "decision_p50_ms": 45.43163446942344,
+        "decision_p95_ms": 510.16947132302437,
+        "throughput_rps": 0.17973131047292482,
+        "goodput_rps": 0.11952132146449501,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 94579.429,
+        "ros_vs": {
+          "p95_change_pct": -5.234285411430008,
+          "interval_s": [
+            -8.96260078689495,
+            1.4015985874093986
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ep-ect": {
+        "name": "EPI",
+        "p50_s": 17.621865313593844,
+        "p95_s": 84.54040723666657,
+        "p99_s": 109.14729470328655,
+        "mean_s": 26.471260211281596,
+        "slo": 0.583,
+        "decision_p50_ms": 45.05554598290473,
+        "decision_p95_ms": 516.6501450905344,
+        "throughput_rps": 0.17967139470113566,
+        "goodput_rps": 0.10474842311076209,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95413.981,
+        "ros_vs": {
+          "p95_change_pct": -16.499729400121314,
+          "interval_s": [
+            -22.386453120454814,
+            -0.5357331929966449
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 14.127761911816378,
+        "p95_s": 74.67217704851737,
+        "p99_s": 127.95021151780156,
+        "mean_s": 22.752478412187134,
+        "slo": 0.662,
+        "decision_p50_ms": 50.738049496430904,
+        "decision_p95_ms": 576.0973015450868,
+        "throughput_rps": 0.17972586322108172,
+        "goodput_rps": 0.11897852145235611,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95478.132,
+        "ros_vs": {
+          "p95_change_pct": -5.464830946350968,
+          "interval_s": [
+            -11.292365303977476,
+            1.3517745478238794
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 13.124698329182138,
+        "p95_s": 70.591468808856,
+        "p99_s": 108.70283894010117,
+        "mean_s": 21.325729400976112,
+        "slo": 0.688,
+        "decision_p50_ms": 49.92074999609031,
+        "decision_p95_ms": 555.0186014050265,
+        "throughput_rps": 0.1796541649099083,
+        "goodput_rps": 0.12360206545801691,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95013.694
+      }
+    }
+  },
+  "gpu_fixed_t1": {
+    "label": "GPU fleet (T4, L4A, L4B), fixed, trace 1",
+    "requests": 1000,
+    "methods": {
+      "fifo": {
+        "name": "FIFO",
+        "p50_s": 24.904044134887727,
+        "p95_s": 77.56652328659356,
+        "p99_s": 94.12836036903172,
+        "mean_s": 29.626974330831864,
+        "slo": 0.501,
+        "decision_p50_ms": 0.04743254976347089,
+        "decision_p95_ms": 0.09748533484525979,
+        "throughput_rps": 0.5303263480646943,
+        "goodput_rps": 0.2656935003804118,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126472.317,
+        "ros_vs": {
+          "p95_change_pct": -7.187403974156411,
+          "interval_s": [
+            -14.815824492491531,
+            6.612841917526752
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "round-robin": {
+        "name": "Round robin",
+        "p50_s": 913.213531642336,
+        "p95_s": 3442.0069829963977,
+        "p99_s": 3905.6117615017283,
+        "mean_s": 1214.9063885785486,
+        "slo": 0.207,
+        "decision_p50_ms": 0.10911052231676877,
+        "decision_p95_ms": 0.13676821254193783,
+        "throughput_rps": 0.17189172869295308,
+        "goodput_rps": 0.035581587839441285,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 125018.375,
+        "ros_vs": {
+          "p95_change_pct": -97.90844399023831,
+          "interval_s": [
+            -3602.465293201604,
+            -2693.027006871407
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 29.200346425878934,
+        "p95_s": 84.52878517766567,
+        "p99_s": 114.71829696345549,
+        "mean_s": 34.13827396461765,
+        "slo": 0.411,
+        "decision_p50_ms": 0.0431280059274286,
+        "decision_p95_ms": 0.053038302576169365,
+        "throughput_rps": 0.5234313703121372,
+        "goodput_rps": 0.21513029319828836,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126866.886,
+        "ros_vs": {
+          "p95_change_pct": -14.831966698724434,
+          "interval_s": [
+            -30.731023616845064,
+            -4.865320192676139
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 22.940960841292508,
+        "p95_s": 84.45732310472386,
+        "p99_s": 145.50302980835818,
+        "mean_s": 30.061263413742612,
+        "slo": 0.538,
+        "decision_p50_ms": 0.034810014767572284,
+        "decision_p95_ms": 0.05004014237783849,
+        "throughput_rps": 0.5343693566581702,
+        "goodput_rps": 0.28749071388209557,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127833.268,
+        "ros_vs": {
+          "p95_change_pct": -14.759903270896633,
+          "interval_s": [
+            -57.559568929568286,
+            -1.6704584603111419
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "tail-capability-prior": {
+        "name": "Frozen prior",
+        "p50_s": 17.309053768560716,
+        "p95_s": 88.55856569073717,
+        "p99_s": 146.12352860558508,
+        "mean_s": 28.2583613195026,
+        "slo": 0.582,
+        "decision_p50_ms": 0.0593160220887512,
+        "decision_p95_ms": 0.07496815815102308,
+        "throughput_rps": 0.5299522303907256,
+        "goodput_rps": 0.3084321980874023,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127336.99,
+        "ros_vs": {
+          "p95_change_pct": -18.707463984132737,
+          "interval_s": [
+            -25.98506867933861,
+            -2.8303614750085435
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ep-ect": {
+        "name": "EPI",
+        "p50_s": 19.859408429759696,
+        "p95_s": 73.5007631157655,
+        "p99_s": 151.01832295219197,
+        "mean_s": 27.14856018622571,
+        "slo": 0.582,
+        "decision_p50_ms": 75.71170898154378,
+        "decision_p95_ms": 729.6927919029258,
+        "throughput_rps": 0.5173040932528105,
+        "goodput_rps": 0.3010709822731357,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127528.143,
+        "ros_vs": {
+          "p95_change_pct": -2.0533925669729354,
+          "interval_s": [
+            -21.187779270490182,
+            5.20095428224827
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 18.485188031981806,
+        "p95_s": 74.91241937534255,
+        "p99_s": 96.55641929651483,
+        "mean_s": 25.402264943225525,
+        "slo": 0.597,
+        "decision_p50_ms": 77.82345149996672,
+        "decision_p95_ms": 743.845547099897,
+        "throughput_rps": 0.5362870063244525,
+        "goodput_rps": 0.32016334277569813,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127397.498,
+        "ros_vs": {
+          "p95_change_pct": -3.8991071045637478,
+          "interval_s": [
+            -14.61089663927612,
+            7.1642016600908285
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 15.306369957881088,
+        "p95_s": 71.99150390927798,
+        "p99_s": 88.03933796230422,
+        "mean_s": 22.53072846858802,
+        "slo": 0.675,
+        "decision_p50_ms": 77.81386950045999,
+        "decision_p95_ms": 768.0178653998153,
+        "throughput_rps": 0.5283420661814829,
+        "goodput_rps": 0.3566308946725009,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126712.312
+      }
+    }
+  },
+  "gpu_fixed_pooled": {
+    "label": "GPU fleet, fixed, traces 1+2 pooled",
+    "requests": 2000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 28.912369011129613,
+        "p95_s": 90.72266129163518,
+        "p99_s": 128.1694776742163,
+        "mean_s": 35.75673429817848,
+        "slo": 0.4155,
+        "decision_p50_ms": 0.04343950240581762,
+        "decision_p95_ms": 0.0567792187212035,
+        "throughput_rps": 0.5336019268516341,
+        "goodput_rps": 0.22175736811128172,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126545.3495,
+        "ros_vs": {
+          "p95_change_pct": -20.192741866705084,
+          "interval_s": [
+            -35.566178432937924,
+            -9.89950182848761
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 23.32945847412941,
+        "p95_s": 88.13200252257741,
+        "p99_s": 152.46860685765682,
+        "mean_s": 30.6465467408168,
+        "slo": 0.529,
+        "decision_p50_ms": 0.035824981750920415,
+        "decision_p95_ms": 0.05252714036032556,
+        "throughput_rps": 0.543431623544861,
+        "goodput_rps": 0.28739376845325126,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127091.7895,
+        "ros_vs": {
+          "p95_change_pct": -17.846790711623683,
+          "interval_s": [
+            -49.41878206962669,
+            -2.6684022472880935
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 19.522891971734794,
+        "p95_s": 82.89530472207912,
+        "p99_s": 131.9859232796166,
+        "mean_s": 27.458870370598547,
+        "slo": 0.5805,
+        "decision_p50_ms": 78.34245300125531,
+        "decision_p95_ms": 743.845547099897,
+        "throughput_rps": 0.5331649406725194,
+        "goodput_rps": 0.3095537621436544,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127500.634,
+        "ros_vs": {
+          "p95_change_pct": -12.656972882656474,
+          "interval_s": [
+            -22.704824974706128,
+            0.4096961336307129
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 16.20212157854303,
+        "p95_s": 72.40326848241011,
+        "p99_s": 91.02816272509995,
+        "mean_s": 23.15120774832682,
+        "slo": 0.655,
+        "decision_p50_ms": 78.59402450048947,
+        "decision_p95_ms": 764.4119258002319,
+        "throughput_rps": 0.5368576991861158,
+        "goodput_rps": 0.3514714803068132,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126841.423
+      }
+    }
+  },
+  "gpu_join": {
+    "label": "GPU fleet, L4B joins at request 500",
+    "requests": 1000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 33.55795640053907,
+        "p95_s": 88.89132400613175,
+        "p99_s": 104.3961560227915,
+        "mean_s": 37.932716040989696,
+        "slo": 0.323,
+        "decision_p50_ms": 0.043147500036866404,
+        "decision_p95_ms": 0.05532470063371875,
+        "throughput_rps": 0.5321143607762117,
+        "goodput_rps": 0.17187293853071636,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126359.109,
+        "before_p95_s": 78.4573625860088,
+        "after_p95_s": 94.51868452780877,
+        "ros_vs": {
+          "p95_change_pct": -10.520920864048138,
+          "interval_s": [
+            -19.34257541968091,
+            -0.7917905465544043
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 27.258416450330856,
+        "p95_s": 80.19571488404148,
+        "p99_s": 106.01512234163692,
+        "mean_s": 31.095368744679593,
+        "slo": 0.463,
+        "decision_p50_ms": 0.03532699975039577,
+        "decision_p95_ms": 0.048688699871490826,
+        "throughput_rps": 0.5349155098767262,
+        "goodput_rps": 0.24766588107292425,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127050.098,
+        "before_p95_s": 72.03378518694802,
+        "after_p95_s": 88.70256358584265,
+        "ros_vs": {
+          "p95_change_pct": -0.8187179733341677,
+          "interval_s": [
+            -15.406615490628967,
+            12.070719996481676
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 26.924396109859572,
+        "p95_s": 84.95486294638727,
+        "p99_s": 91.1838352867976,
+        "mean_s": 31.289422345180675,
+        "slo": 0.474,
+        "decision_p50_ms": 76.87766649996775,
+        "decision_p95_ms": 751.5902996008205,
+        "throughput_rps": 0.5287315112318278,
+        "goodput_rps": 0.25061873632388637,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126568.286,
+        "before_p95_s": 82.31252167822288,
+        "after_p95_s": 86.21631744579167,
+        "ros_vs": {
+          "p95_change_pct": -6.374826120740113,
+          "interval_s": [
+            -14.403983029397626,
+            -0.360987923649547
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 24.742299397505548,
+        "p95_s": 79.539138152442,
+        "p99_s": 91.14241877806148,
+        "mean_s": 29.204144833854077,
+        "slo": 0.502,
+        "decision_p50_ms": 77.46168749872595,
+        "decision_p95_ms": 758.1281463473715,
+        "throughput_rps": 0.536029450984825,
+        "goodput_rps": 0.26908678439438216,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127143.365,
+        "before_p95_s": 76.61381714914555,
+        "after_p95_s": 83.13610671530023
+      }
+    }
+  },
+  "gpu_leave": {
+    "label": "GPU fleet, L4B leaves at request 500",
+    "requests": 1000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 44.30625879843819,
+        "p95_s": 123.72509457355682,
+        "p99_s": 134.97184334085796,
+        "mean_s": 54.3978158862867,
+        "slo": 0.298,
+        "decision_p50_ms": 0.04565549988910789,
+        "decision_p95_ms": 0.06234250149645959,
+        "throughput_rps": 0.5208105766643765,
+        "goodput_rps": 0.1552015518459842,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127597.086,
+        "before_p95_s": 80.02258350323757,
+        "after_p95_s": 128.9127071159321,
+        "ros_vs": {
+          "p95_change_pct": -22.19895120783806,
+          "interval_s": [
+            -37.055189491754405,
+            -4.797205217669084
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 38.29480504590492,
+        "p95_s": 105.53142785188447,
+        "p99_s": 133.62589827129364,
+        "mean_s": 45.58610815423335,
+        "slo": 0.39,
+        "decision_p50_ms": 0.03775049844989553,
+        "decision_p95_ms": 0.05558819966609008,
+        "throughput_rps": 0.5233789004977009,
+        "goodput_rps": 0.20411777119410332,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127143.301,
+        "before_p95_s": 71.63528293832451,
+        "after_p95_s": 126.01983941703634,
+        "ros_vs": {
+          "p95_change_pct": -8.786014596122476,
+          "interval_s": [
+            -25.642447186595955,
+            -0.7026910340162341
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 39.16373384250494,
+        "p95_s": 123.6815202862947,
+        "p99_s": 144.19605425964642,
+        "mean_s": 45.92911230402366,
+        "slo": 0.408,
+        "decision_p50_ms": 77.40374349941703,
+        "decision_p95_ms": 747.4741271006678,
+        "throughput_rps": 0.5217746809293515,
+        "goodput_rps": 0.2128840698191754,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128266.771,
+        "before_p95_s": 59.144020878489926,
+        "after_p95_s": 135.36929130795397,
+        "ros_vs": {
+          "p95_change_pct": -22.1715410883512,
+          "interval_s": [
+            -36.47471590872894,
+            -3.0629496863526176
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 32.403296262378376,
+        "p95_s": 96.25942119732144,
+        "p99_s": 128.7765183257552,
+        "mean_s": 39.423764658212626,
+        "slo": 0.436,
+        "decision_p50_ms": 75.9426530021301,
+        "decision_p95_ms": 755.8126354491832,
+        "throughput_rps": 0.5156904062915225,
+        "goodput_rps": 0.22484101714310384,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127224.282,
+        "before_p95_s": 62.032631973588366,
+        "after_p95_s": 113.90751243584964
+      }
+    }
+  },
+  "mixed_fixed": {
+    "label": "Mixed fleet (T4, C2, C3), fixed",
+    "requests": 1000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 25.58062793678687,
+        "p95_s": 60.66175296930555,
+        "p99_s": 88.12062404217772,
+        "mean_s": 27.992590662431365,
+        "slo": 0.486,
+        "decision_p50_ms": 0.04292300218367018,
+        "decision_p95_ms": 0.051747202815022306,
+        "throughput_rps": 0.5267999802345552,
+        "goodput_rps": 0.25602479039399384,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127571.463,
+        "ros_vs": {
+          "p95_change_pct": -7.663333114035375,
+          "interval_s": [
+            -18.79360834446899,
+            36.701838103992394
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 15.063201336060331,
+        "p95_s": 55.40096379401575,
+        "p99_s": 117.27898360110999,
+        "mean_s": 20.541692442333435,
+        "slo": 0.701,
+        "decision_p50_ms": 0.03428399941185489,
+        "decision_p95_ms": 0.046086702786851674,
+        "throughput_rps": 0.5271369409331385,
+        "goodput_rps": 0.36952299559413004,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126677.465,
+        "ros_vs": {
+          "p95_change_pct": 1.1048128597805849,
+          "interval_s": [
+            -10.910127468294137,
+            17.49912905415341
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 13.175216291939726,
+        "p95_s": 60.90765217601211,
+        "p99_s": 129.95587043910155,
+        "mean_s": 20.085925282847857,
+        "slo": 0.749,
+        "decision_p50_ms": 80.15951749985106,
+        "decision_p95_ms": 730.4334372496667,
+        "throughput_rps": 0.5271193915456835,
+        "goodput_rps": 0.39481242426771695,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126041.601,
+        "ros_vs": {
+          "p95_change_pct": -8.036119000964183,
+          "interval_s": [
+            -8.289363972406255,
+            3.398284853984933
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 12.867285218196344,
+        "p95_s": 56.013040766454424,
+        "p99_s": 123.29923621922126,
+        "mean_s": 19.1762516840894,
+        "slo": 0.766,
+        "decision_p50_ms": 81.1745589999191,
+        "decision_p95_ms": 754.320808695047,
+        "throughput_rps": 0.5299533843721129,
+        "goodput_rps": 0.4059442924290385,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127647.905
+      }
+    }
+  },
+  "mixed_fixed_t2": {
+    "label": "Mixed fleet, fixed, trace 2",
+    "requests": 1000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 41.66170117989287,
+        "p95_s": 99.2764011085078,
+        "p99_s": 113.7218363802642,
+        "mean_s": 44.46861863723322,
+        "slo": 0.261,
+        "decision_p50_ms": 0.04514349711826071,
+        "decision_p95_ms": 0.056164752459153505,
+        "throughput_rps": 0.5335365703652593,
+        "goodput_rps": 0.1392530448653327,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127847.598,
+        "ros_vs": {
+          "p95_change_pct": -24.660615697088463,
+          "interval_s": [
+            -33.38234236355677,
+            1.5324551871935586
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 30.26105688921598,
+        "p95_s": 82.42314239763687,
+        "p99_s": 107.62156499885407,
+        "mean_s": 33.920746494107796,
+        "slo": 0.421,
+        "decision_p50_ms": 0.03731699689524248,
+        "decision_p95_ms": 0.05046680671512149,
+        "throughput_rps": 0.5378341276046826,
+        "goodput_rps": 0.22642816772157137,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127459.871,
+        "ros_vs": {
+          "p95_change_pct": -9.255790088169427,
+          "interval_s": [
+            -16.936498891838482,
+            15.26210648900529
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 29.141456056867014,
+        "p95_s": 78.41632745427205,
+        "p99_s": 100.4304519380803,
+        "mean_s": 31.696545405987628,
+        "slo": 0.455,
+        "decision_p50_ms": 79.54266251181252,
+        "decision_p95_ms": 730.8592169822075,
+        "throughput_rps": 0.531835734710439,
+        "goodput_rps": 0.24198525929324974,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127630.465,
+        "ros_vs": {
+          "p95_change_pct": -4.619061130025035,
+          "interval_s": [
+            -10.626197379622454,
+            18.997000445002246
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 22.777095617289888,
+        "p95_s": 74.79422935323862,
+        "p99_s": 120.07269010106018,
+        "mean_s": 28.22293567942785,
+        "slo": 0.544,
+        "decision_p50_ms": 83.07215450622607,
+        "decision_p95_ms": 758.0671885494666,
+        "throughput_rps": 0.5371832837128346,
+        "goodput_rps": 0.29222770633978207,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126544.348
+      }
+    }
+  },
+  "mixed_fixed_pooled": {
+    "label": "Mixed fleet, fixed, traces 1+2 pooled",
+    "requests": 2000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 31.350257362233037,
+        "p95_s": 87.26835162796328,
+        "p99_s": 109.98459993881625,
+        "mean_s": 36.230604649832294,
+        "slo": 0.3735,
+        "decision_p50_ms": 0.043836000259034336,
+        "decision_p95_ms": 0.05455129212350584,
+        "throughput_rps": 0.5301682752999073,
+        "goodput_rps": 0.19763891762966326,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127709.5305,
+        "ros_vs": {
+          "p95_change_pct": -21.924013999070976,
+          "interval_s": [
+            -31.07452834722656,
+            -2.5957731527448495
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 19.790524440802074,
+        "p95_s": 76.00776155336098,
+        "p99_s": 117.27898360110999,
+        "mean_s": 27.231219468220615,
+        "slo": 0.561,
+        "decision_p50_ms": 0.03507149813231081,
+        "decision_p95_ms": 0.048526347745792,
+        "throughput_rps": 0.5324855342689105,
+        "goodput_rps": 0.2979755816578507,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127068.668,
+        "ros_vs": {
+          "p95_change_pct": -10.357015378678456,
+          "interval_s": [
+            -14.706986203650237,
+            2.408886702829515
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "p50_s": 18.8767207247447,
+        "p95_s": 70.45127240583088,
+        "p99_s": 121.12578711086803,
+        "mean_s": 25.89123534441774,
+        "slo": 0.602,
+        "decision_p50_ms": 79.94470999983605,
+        "decision_p95_ms": 730.7540764832082,
+        "throughput_rps": 0.5294775631280613,
+        "goodput_rps": 0.31839884178048333,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126836.033,
+        "ros_vs": {
+          "p95_change_pct": -3.2868766261616775,
+          "interval_s": [
+            -9.063086479829318,
+            4.962031296605093
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 16.113589292751612,
+        "p95_s": 68.13562600029013,
+        "p99_s": 122.51727350997226,
+        "mean_s": 23.699593681758625,
+        "slo": 0.655,
+        "decision_p50_ms": 81.87806049681967,
+        "decision_p95_ms": 757.3432961438812,
+        "throughput_rps": 0.5335683340424737,
+        "goodput_rps": 0.3490859993844103,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 127096.1265
+      }
+    }
+  },
+  "mixed_join": {
+    "label": "Mixed fleet, C3 joins at request 500",
+    "requests": 1000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 27.63994160524635,
+        "p95_s": 82.29172062045518,
+        "p99_s": 112.53991648187832,
+        "mean_s": 31.52092662310234,
+        "slo": 0.449,
+        "decision_p50_ms": 0.035896497138310224,
+        "decision_p95_ms": 0.04905160603811963,
+        "throughput_rps": 0.5243978431768153,
+        "goodput_rps": 0.23545463158639007,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126929.964,
+        "before_p95_s": 60.69468902658548,
+        "after_p95_s": 90.26732136880128,
+        "ros_vs": {
+          "p95_change_pct": -30.239473664000045,
+          "interval_s": [
+            -40.5493230520037,
+            6.1896159762423135
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 18.49145667841094,
+        "p95_s": 57.40713743578014,
+        "p99_s": 114.87664610129627,
+        "mean_s": 23.957123566261863,
+        "slo": 0.621,
+        "decision_p50_ms": 83.23603800090495,
+        "decision_p95_ms": 791.1377788608655,
+        "throughput_rps": 0.5153792858672209,
+        "goodput_rps": 0.32005053652354415,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 125784.923,
+        "before_p95_s": 51.67549078727882,
+        "after_p95_s": 74.98862424419349
+      }
+    }
+  },
+  "mixed_leave": {
+    "label": "Mixed fleet, C3 leaves at request 500",
+    "requests": 1000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 26.326894815932746,
+        "p95_s": 104.94851170331344,
+        "p99_s": 119.22266570665238,
+        "mean_s": 32.62741125570015,
+        "slo": 0.48,
+        "decision_p50_ms": 0.03624950477387756,
+        "decision_p95_ms": 0.04969395013176836,
+        "throughput_rps": 0.5122551898048482,
+        "goodput_rps": 0.24588249110632715,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128030.423,
+        "before_p95_s": 37.59755988669332,
+        "after_p95_s": 111.41206505781702,
+        "ros_vs": {
+          "p95_change_pct": 4.229823209355377,
+          "interval_s": [
+            -5.448001901640134,
+            32.96293583414413
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 22.994341426661776,
+        "p95_s": 109.38764820921324,
+        "p99_s": 141.63623368210347,
+        "mean_s": 32.94025928439874,
+        "slo": 0.524,
+        "decision_p50_ms": 84.8525659966981,
+        "decision_p95_ms": 791.377285507042,
+        "throughput_rps": 0.5150543256144955,
+        "goodput_rps": 0.26988846662199567,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128570.665,
+        "before_p95_s": 39.074760853470764,
+        "after_p95_s": 130.4694918641676
+      }
+    }
+  },
+  "mixed_heavy": {
+    "label": "Mixed fleet, fixed, 1.5x load",
+    "requests": 1000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 215.39526167303916,
+        "p95_s": 426.4998270169433,
+        "p99_s": 534.3048092787919,
+        "mean_s": 211.4731286537331,
+        "slo": 0.018,
+        "decision_p50_ms": 0.06688899884466082,
+        "decision_p95_ms": 0.13032040442340073,
+        "throughput_rps": 0.5696814867526709,
+        "goodput_rps": 0.010254266761548078,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128210.449,
+        "ros_vs": {
+          "p95_change_pct": -11.340557602874604,
+          "interval_s": [
+            -110.87516088263385,
+            -8.796977719273732
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 164.28638621095956,
+        "p95_s": 378.1323684579263,
+        "p99_s": 413.88217789761825,
+        "mean_s": 175.67609674368046,
+        "slo": 0.035,
+        "decision_p50_ms": 95.29974399629282,
+        "decision_p95_ms": 856.4267510038917,
+        "throughput_rps": 0.6071402528325215,
+        "goodput_rps": 0.021249908849138254,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128460.515
+      }
+    }
+  },
+  "six_fixed": {
+    "label": "Six-device fleet (C1, C2, C3, T4, L4A, L4B), fixed, trace 1",
+    "requests": 1000,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "p50_s": 28.79804073466636,
+        "p95_s": 79.08914841780583,
+        "p99_s": 113.85332906161511,
+        "mean_s": 34.70327535376764,
+        "slo": 0.399,
+        "decision_p50_ms": 0.05686099757440388,
+        "decision_p95_ms": 0.0703462013916578,
+        "throughput_rps": 0.7293176792648857,
+        "goodput_rps": 0.29099775402668937,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126883.428,
+        "ros_vs": {
+          "p95_change_pct": -8.267104005621364,
+          "interval_s": [
+            -30.455491832191473,
+            5.4673020364169815
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "p50_s": 18.286322646072904,
+        "p95_s": 67.24378571459715,
+        "p99_s": 103.41870256084735,
+        "mean_s": 24.611318153088657,
+        "slo": 0.602,
+        "decision_p50_ms": 0.0450804946012795,
+        "decision_p95_ms": 0.06286810530582443,
+        "throughput_rps": 0.7208956482319279,
+        "goodput_rps": 0.4339791802356206,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126353.13,
+        "ros_vs": {
+          "p95_change_pct": 7.892150166667963,
+          "interval_s": [
+            -20.06216922137192,
+            19.548215698094793
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 16.153933043908523,
+        "p95_s": 72.55076626094558,
+        "p99_s": 101.4477798456603,
+        "mean_s": 23.055312459264567,
+        "slo": 0.651,
+        "decision_p50_ms": 88.89910249126842,
+        "decision_p95_ms": 799.8239173510226,
+        "throughput_rps": 0.7310597897492723,
+        "goodput_rps": 0.47591992312677633,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 129069.19
+      }
+    }
+  },
+  "six_fixed_t2": {
+    "label": "Six-device fleet, fixed, trace 2",
+    "requests": 1000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 13.5990696115648,
+        "p95_s": 68.94956921545975,
+        "p99_s": 108.49131055151008,
+        "mean_s": 21.823855194057007,
+        "slo": 0.667,
+        "decision_p50_ms": 0.046756002120673656,
+        "decision_p95_ms": 0.06596164312213659,
+        "throughput_rps": 0.7115504636000609,
+        "goodput_rps": 0.4746041592212406,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126294.643,
+        "ros_vs": {
+          "p95_change_pct": -3.9342762083831997,
+          "interval_s": [
+            -10.011155711382349,
+            8.192541277006967
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 11.449382832882293,
+        "p95_s": 66.2369027180332,
+        "p99_s": 109.18177470191722,
+        "mean_s": 19.611150437601687,
+        "slo": 0.732,
+        "decision_p50_ms": 85.44325549155474,
+        "decision_p95_ms": 770.0526151325903,
+        "throughput_rps": 0.7220513823617163,
+        "goodput_rps": 0.5285416118887764,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126949.877
+      }
+    }
+  },
+  "six_fixed_pooled": {
+    "label": "Six-device fleet, fixed, traces 1+2 pooled",
+    "requests": 2000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 16.356867998268115,
+        "p95_s": 68.3440369853439,
+        "p99_s": 105.27284703997464,
+        "mean_s": 23.217586673572832,
+        "slo": 0.6345,
+        "decision_p50_ms": 0.04603750130627304,
+        "decision_p95_ms": 0.06468098872574045,
+        "throughput_rps": 0.7162230559159943,
+        "goodput_rps": 0.4542916697284306,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126323.8865,
+        "ros_vs": {
+          "p95_change_pct": 2.945008579387179,
+          "interval_s": [
+            -10.129611106252474,
+            11.009458567933216
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 13.803271227439154,
+        "p95_s": 70.35677473806183,
+        "p99_s": 102.87706545707478,
+        "mean_s": 21.33323144843313,
+        "slo": 0.6915,
+        "decision_p50_ms": 87.55067049787613,
+        "decision_p95_ms": 792.9545392522413,
+        "throughput_rps": 0.7265555860554943,
+        "goodput_rps": 0.5022307675077764,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 128009.5335
+      }
+    }
+  },
+  "cpu_fixed_sameday": {
+    "label": "CPU fleet, fixed, RO-S and ECT on the same day",
+    "requests": 1000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 14.08106578214938,
+        "p95_s": 79.37410019903837,
+        "p99_s": 115.34941410817282,
+        "mean_s": 24.02719132131977,
+        "slo": 0.663,
+        "decision_p50_ms": 0.033155498385895044,
+        "decision_p95_ms": 0.04304100220906548,
+        "throughput_rps": 0.17957424330052096,
+        "goodput_rps": 0.1190577233082454,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 94977.39,
+        "ros_vs": {
+          "p95_change_pct": -11.06485789213238,
+          "interval_s": [
+            -22.57121941615287,
+            -0.9397233812719198
+          ],
+          "verdict": "RO-S better"
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 13.124698329182138,
+        "p95_s": 70.591468808856,
+        "p99_s": 108.70283894010117,
+        "mean_s": 21.325729400976112,
+        "slo": 0.688,
+        "decision_p50_ms": 49.92074999609031,
+        "decision_p95_ms": 555.0186014050265,
+        "throughput_rps": 0.1796541649099083,
+        "goodput_rps": 0.12360206545801691,
+        "client_request_body_bytes_per_request": 1451.127,
+        "upstream_request_body_bytes_per_request": 1399.901,
+        "sse_line_bytes_per_request": 95013.694
+      }
+    }
+  },
+  "six_leave": {
+    "label": "Six-device fleet, L4B leaves at 300, C3 at 600",
+    "requests": 1000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 29.584528152387975,
+        "p95_s": 136.19113971644902,
+        "p99_s": 162.8135512242593,
+        "mean_s": 47.68905080748219,
+        "slo": 0.45,
+        "decision_p50_ms": 0.04845600051339716,
+        "decision_p95_ms": 0.07690634374739601,
+        "throughput_rps": 0.6424563524857269,
+        "goodput_rps": 0.2891053586185771,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126163.974,
+        "from_300_p95_s": 141.549714548084,
+        "from_600_p95_s": 149.5448429868286,
+        "ros_vs": {
+          "p95_change_pct": -2.261505699242929,
+          "interval_s": [
+            -20.849157028014815,
+            8.94720302216274
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 21.571874159103572,
+        "p95_s": 133.11116932989762,
+        "p99_s": 154.99388129387876,
+        "mean_s": 42.06130105638634,
+        "slo": 0.525,
+        "decision_p50_ms": 86.77356849511852,
+        "decision_p95_ms": 786.5930630119691,
+        "throughput_rps": 0.6740270515282031,
+        "goodput_rps": 0.3538642020523066,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126109.799,
+        "from_300_p95_s": 142.34800068434947,
+        "from_600_p95_s": 147.7993388019704
+      }
+    }
+  },
+  "six_join": {
+    "label": "Six-device fleet, C3 joins at 300, L4B at 600",
+    "requests": 1000,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "p50_s": 33.8642348129232,
+        "p95_s": 83.227506869819,
+        "p99_s": 117.98950431178696,
+        "mean_s": 37.273215264245906,
+        "slo": 0.341,
+        "decision_p50_ms": 0.05139200948178768,
+        "decision_p95_ms": 0.06929446826688945,
+        "throughput_rps": 0.7184904387321815,
+        "goodput_rps": 0.24500523960767392,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 126959.572,
+        "from_300_p95_s": 85.07301789607857,
+        "from_600_p95_s": 102.77193909652715,
+        "ros_vs": {
+          "p95_change_pct": -14.611347003875192,
+          "interval_s": [
+            -31.302881946592432,
+            8.67503397890603
+          ],
+          "verdict": "n.s."
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "p50_s": 20.4460405272917,
+        "p95_s": 71.06684703839568,
+        "p99_s": 105.29454700268741,
+        "mean_s": 27.227810877408082,
+        "slo": 0.589,
+        "decision_p50_ms": 88.20904350432102,
+        "decision_p95_ms": 788.9703297812954,
+        "throughput_rps": 0.7322773503548995,
+        "goodput_rps": 0.4313113593590358,
+        "client_request_body_bytes_per_request": 1570.251,
+        "upstream_request_body_bytes_per_request": 1509.709,
+        "sse_line_bytes_per_request": 125833.163,
+        "from_300_p95_s": 63.76367863624591,
+        "from_600_p95_s": 71.98563403279081
+      }
+    }
+  }
+}

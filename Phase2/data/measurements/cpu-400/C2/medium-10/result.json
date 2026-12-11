@@ -1,0 +1,270 @@
+{
+  "ids": [
+    "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+    "google/IFEval:3624",
+    "allenai/WildChat-1M:79e998f4e068181bc7bd1f40c2d3459d",
+    "mbpp-sanitized:106",
+    "mmlu-redux-2.0:virology:ffefeded7f",
+    "google/IFEval:3311",
+    "dgslibisey/MuSiQue:3hop2__27069_92991_76291",
+    "google/IFEval:30"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    8.805562717694961,
+    17.611125435389923,
+    26.416688153084884
+  ],
+  "observations": [
+    {
+      "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+      "worker": "C2",
+      "latency_s": 103.73994115801179,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.3779352027664256,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "google/IFEval:3624",
+      "worker": "C2",
+      "latency_s": 142.64382753198151,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+          "elapsed": 0.002634402015246451,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.35693880261273525,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.37530080075117916,
+        99.79761716783483,
+        0.0,
+        0.002634402015246451,
+        1.0
+      ],
+      "output_tokens": 384
+    },
+    {
+      "workload": "allenai/WildChat-1M:79e998f4e068181bc7bd1f40c2d3459d",
+      "worker": "C2",
+      "latency_s": 227.51170282697421,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+          "elapsed": 0.0030728010169696063,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3624"
+        ]
+      },
+      "features": [
+        1.0,
+        0.05599040040984083,
+        99.79761716783483,
+        0.35693880261273525,
+        99.79761716783483,
+        0.374862401749456,
+        99.79761716783483,
+        1.0,
+        0.0030728010169696063,
+        1.0
+      ],
+      "output_tokens": 843
+    },
+    {
+      "workload": "mbpp-sanitized:106",
+      "worker": "C2",
+      "latency_s": 242.05571992401383,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+          "elapsed": 0.004845157993258908,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3624",
+          "allenai/WildChat-1M:79e998f4e068181bc7bd1f40c2d3459d"
+        ]
+      },
+      "features": [
+        1.0,
+        1.0358224075820552,
+        49.898808583917415,
+        0.41292920302257613,
+        199.59523433566966,
+        0.3730900447731667,
+        99.79761716783483,
+        2.0,
+        0.004845157993258908,
+        1.0
+      ],
+      "output_tokens": 134
+    },
+    {
+      "workload": "mmlu-redux-2.0:virology:ffefeded7f",
+      "worker": "C2",
+      "latency_s": 242.74307607099763,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+          "elapsed": 0.008909371012123302,
+          "processed": 0,
+          "total": 66,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3624",
+          "allenai/WildChat-1M:79e998f4e068181bc7bd1f40c2d3459d",
+          "mbpp-sanitized:106"
+        ]
+      },
+      "features": [
+        1.0,
+        0.34994000256150515,
+        0.7796688841237096,
+        1.4487516106046314,
+        249.49404291958706,
+        0.3779352027664256,
+        99.79761716783483,
+        3.0,
+        0.008909371012123302,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "google/IFEval:3311",
+      "worker": "C2",
+      "latency_s": 239.57276090499363,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+          "elapsed": 8.804761206003604,
+          "processed": 66,
+          "total": 66,
+          "decoded": 83
+        },
+        "waiting": [
+          "google/IFEval:3624",
+          "allenai/WildChat-1M:79e998f4e068181bc7bd1f40c2d3459d",
+          "mbpp-sanitized:106",
+          "mmlu-redux-2.0:virology:ffefeded7f"
+        ]
+      },
+      "features": [
+        1.0,
+        0.2939496021516643,
+        99.79761716783483,
+        1.7986916131661366,
+        250.27371180371077,
+        0.0,
+        91.70855249505134,
+        4.0,
+        8.804761206003604,
+        1.0
+      ],
+      "output_tokens": 52
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:3hop2__27069_92991_76291",
+      "worker": "C2",
+      "latency_s": 250.8626568839827,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+          "elapsed": 17.61050363301183,
+          "processed": 66,
+          "total": 66,
+          "decoded": 171
+        },
+        "waiting": [
+          "google/IFEval:3624",
+          "allenai/WildChat-1M:79e998f4e068181bc7bd1f40c2d3459d",
+          "mbpp-sanitized:106",
+          "mmlu-redux-2.0:virology:ffefeded7f",
+          "google/IFEval:3311"
+        ]
+      },
+      "features": [
+        1.0,
+        20.023566946569325,
+        6.237351072989677,
+        2.092641215317801,
+        350.0713289715456,
+        0.0,
+        83.13219476969053,
+        5.0,
+        17.61050363301183,
+        1.0
+      ],
+      "output_tokens": 5
+    },
+    {
+      "workload": "google/IFEval:30",
+      "worker": "C2",
+      "latency_s": 290.35127023700625,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:25ddf2106f23e87aa7ff0d77f69b15c8",
+          "elapsed": 26.415921968000475,
+          "processed": 66,
+          "total": 66,
+          "decoded": 259
+        },
+        "waiting": [
+          "google/IFEval:3624",
+          "allenai/WildChat-1M:79e998f4e068181bc7bd1f40c2d3459d",
+          "mbpp-sanitized:106",
+          "mmlu-redux-2.0:virology:ffefeded7f",
+          "google/IFEval:3311",
+          "dgslibisey/MuSiQue:3hop2__27069_92991_76291"
+        ]
+      },
+      "features": [
+        1.0,
+        0.2939496021516643,
+        99.79761716783483,
+        22.116208161887126,
+        356.30868004453527,
+        0.0,
+        74.55583704432972,
+        6.0,
+        26.415921968000475,
+        1.0
+      ],
+      "output_tokens": 478
+    }
+  ]
+}

@@ -1,0 +1,993 @@
+{
+  "ids": [
+    "openai/openai_humaneval:HumanEval/55",
+    "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+    "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+    "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+    "openai/openai_humaneval:HumanEval/63",
+    "HuggingFaceH4/MATH-500:test/algebra/276.json",
+    "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+    "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+    "HuggingFaceH4/MATH-500:test/algebra/769.json",
+    "mbpp-sanitized:57",
+    "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+    "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+    "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+    "google/IFEval:2034",
+    "google/IFEval:1237",
+    "mbpp-sanitized:266",
+    "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+    "platinum-bench/squad:57107d73b654c5140001f920",
+    "google/IFEval:3089",
+    "allenai/WildChat-1M:0f32067ad53062e102d7575bf62d5d05",
+    "gorilla-llm/BFCL_v3_simple:simple_158",
+    "allenai/WildChat-1M:794753443fefb566adaca6dbb95fcba8",
+    "gorilla-llm/BFCL_v3_simple:simple_312",
+    "abisee/cnn_dailymail:e1d16a9f58a63a0e282e5bbad4b0f49334bea667"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    0.01,
+    0.012,
+    0.014,
+    0.016,
+    0.018000000000000002,
+    0.02,
+    0.022,
+    0.024,
+    0.026000000000000002,
+    0.028,
+    0.03,
+    0.032,
+    0.034,
+    5.118474404005139,
+    10.236948808010277,
+    15.355423212015417,
+    20.473897616020555,
+    25.592372020025692,
+    30.710846424030834
+  ],
+  "observations": [
+    {
+      "workload": "openai/openai_humaneval:HumanEval/55",
+      "worker": "C1",
+      "latency_s": 6.526440899004228,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7996454887136625,
+        23.2408123928325,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 126
+    },
+    {
+      "workload": "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+      "worker": "C1",
+      "latency_s": 52.614018096006475,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.002087875996949151,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        3.1208386434519326,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.7975576127167133,
+        23.2408123928325,
+        0.0,
+        0.002087875996949151,
+        1.0
+      ],
+      "output_tokens": 918
+    },
+    {
+      "workload": "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+      "worker": "C1",
+      "latency_s": 82.02818525899784,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.003162726992741227,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0"
+        ]
+      },
+      "features": [
+        1.0,
+        0.09995568608920781,
+        46.481624785665,
+        3.1208386434519326,
+        46.481624785665,
+        0.7964827617209213,
+        23.2408123928325,
+        1.0,
+        0.003162726992741227,
+        1.0
+      ],
+      "output_tokens": 640
+    },
+    {
+      "workload": "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+      "worker": "C1",
+      "latency_s": 117.9224128589849,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.004141384008107707,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b"
+        ]
+      },
+      "features": [
+        1.0,
+        0.14438043546218907,
+        46.481624785665,
+        3.2207943295411403,
+        92.96324957133,
+        0.7955041047055548,
+        23.2408123928325,
+        2.0,
+        0.004141384008107707,
+        1.0
+      ],
+      "output_tokens": 777
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/63",
+      "worker": "C1",
+      "latency_s": 133.45701437199023,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.004610049014445394,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f"
+        ]
+      },
+      "features": [
+        1.0,
+        1.8769456610084576,
+        23.2408123928325,
+        3.3651747650033292,
+        139.444874356995,
+        0.7950354396992171,
+        23.2408123928325,
+        3.0,
+        0.004610049014445394,
+        1.0
+      ],
+      "output_tokens": 301
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/algebra/276.json",
+      "worker": "C1",
+      "latency_s": 181.69592678299523,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.009571339993271977,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6996898026244547,
+        46.481624785665,
+        5.2421204260117875,
+        162.68568674982748,
+        0.7996454887136625,
+        23.2408123928325,
+        4.0,
+        0.009571339993271977,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+      "worker": "C1",
+      "latency_s": 232.96845983198727,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.01134612801251933,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json"
+        ]
+      },
+      "features": [
+        1.0,
+        3.2652190789141216,
+        46.481624785665,
+        5.941810228636242,
+        209.1673115354925,
+        0.7996454887136625,
+        23.2408123928325,
+        5.0,
+        0.01134612801251933,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+      "worker": "C1",
+      "latency_s": 284.6415621249762,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.012511005013948306,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37"
+        ]
+      },
+      "features": [
+        1.0,
+        3.6095108865547263,
+        46.481624785665,
+        9.207029307550364,
+        255.6489363211575,
+        0.7996454887136625,
+        23.2408123928325,
+        6.0,
+        0.012511005013948306,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/algebra/769.json",
+      "worker": "C1",
+      "latency_s": 300.4938325510011,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.012967054994078353,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json"
+        ]
+      },
+      "features": [
+        1.0,
+        0.4775660557595484,
+        46.481624785665,
+        12.81654019410509,
+        302.1305611068225,
+        0.7996454887136625,
+        23.2408123928325,
+        7.0,
+        0.012967054994078353,
+        1.0
+      ],
+      "output_tokens": 339
+    },
+    {
+      "workload": "mbpp-sanitized:57",
+      "worker": "C1",
+      "latency_s": 305.9758514330024,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.013884065992897376,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json"
+        ]
+      },
+      "features": [
+        1.0,
+        1.0773001722947952,
+        23.2408123928325,
+        13.294106249864639,
+        348.6121858924875,
+        0.7996454887136625,
+        23.2408123928325,
+        8.0,
+        0.013884065992897376,
+        1.0
+      ],
+      "output_tokens": 98
+    },
+    {
+      "workload": "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+      "worker": "C1",
+      "latency_s": 318.9543635819864,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.014236435003113002,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57"
+        ]
+      },
+      "features": [
+        1.0,
+        11.150612092618292,
+        46.481624785665,
+        14.371406422159433,
+        371.85299828532,
+        0.7996454887136625,
+        23.2408123928325,
+        9.0,
+        0.014236435003113002,
+        1.0
+      ],
+      "output_tokens": 25
+    },
+    {
+      "workload": "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+      "worker": "C1",
+      "latency_s": 366.5189431059989,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.015347298991400748,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb"
+        ]
+      },
+      "features": [
+        1.0,
+        0.22212374686490624,
+        46.481624785665,
+        25.522018514777727,
+        418.334623070985,
+        0.7996454887136625,
+        23.2408123928325,
+        10.0,
+        0.015347298991400748,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+      "worker": "C1",
+      "latency_s": 415.4867568349873,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.017343560000881553,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309"
+        ]
+      },
+      "features": [
+        1.0,
+        1.3549548558759281,
+        46.481624785665,
+        25.744142261642633,
+        464.81624785664997,
+        0.7996454887136625,
+        23.2408123928325,
+        11.0,
+        0.017343560000881553,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "google/IFEval:2034",
+      "worker": "C1",
+      "latency_s": 420.877497923997,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.019478689995594323,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597"
+        ]
+      },
+      "features": [
+        1.0,
+        1.0995125469812859,
+        46.481624785665,
+        27.09909711751856,
+        511.297872642315,
+        0.7996454887136625,
+        23.2408123928325,
+        12.0,
+        0.019478689995594323,
+        1.0
+      ],
+      "output_tokens": 95
+    },
+    {
+      "workload": "google/IFEval:1237",
+      "worker": "C1",
+      "latency_s": 436.50393655800144,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.021516358014196157,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034"
+        ]
+      },
+      "features": [
+        1.0,
+        0.5553093671622655,
+        46.481624785665,
+        28.198609664499845,
+        557.77949742798,
+        0.7996454887136625,
+        23.2408123928325,
+        13.0,
+        0.021516358014196157,
+        1.0
+      ],
+      "output_tokens": 332
+    },
+    {
+      "workload": "mbpp-sanitized:266",
+      "worker": "C1",
+      "latency_s": 445.3012282529962,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.02338438999140635,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237"
+        ]
+      },
+      "features": [
+        1.0,
+        0.8218578634001531,
+        23.2408123928325,
+        28.75391903166211,
+        604.261122213645,
+        0.7996454887136625,
+        23.2408123928325,
+        14.0,
+        0.02338438999140635,
+        1.0
+      ],
+      "output_tokens": 176
+    },
+    {
+      "workload": "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+      "worker": "C1",
+      "latency_s": 450.26661843797774,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.025377417012350634,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266"
+        ]
+      },
+      "features": [
+        1.0,
+        2.287874592708534,
+        2.9051015491040624,
+        29.575776895062265,
+        627.5019346064774,
+        0.7996454887136625,
+        23.2408123928325,
+        15.0,
+        0.025377417012350634,
+        1.0
+      ],
+      "output_tokens": 61
+    },
+    {
+      "workload": "platinum-bench/squad:57107d73b654c5140001f920",
+      "worker": "C1",
+      "latency_s": 453.00586701001157,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 0.027430402988102287,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266",
+          "platinum-bench/squad:5ad4fd0f5b96ef001a10a897"
+        ]
+      },
+      "features": [
+        1.0,
+        2.3211931547382703,
+        2.9051015491040624,
+        31.8636514877708,
+        630.4070361555815,
+        0.7996454887136625,
+        23.2408123928325,
+        16.0,
+        0.027430402988102287,
+        1.0
+      ],
+      "output_tokens": 11
+    },
+    {
+      "workload": "google/IFEval:3089",
+      "worker": "C1",
+      "latency_s": 496.02342039500945,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/55",
+          "elapsed": 5.1121862629952375,
+          "processed": 83,
+          "total": 83,
+          "decoded": 94
+        },
+        "waiting": [
+          "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266",
+          "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+          "platinum-bench/squad:57107d73b654c5140001f920"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6108403038784922,
+        46.481624785665,
+        34.18484464250907,
+        633.3121377046856,
+        0.0,
+        18.973944492585908,
+        17.0,
+        5.1121862629952375,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:0f32067ad53062e102d7575bf62d5d05",
+      "worker": "C1",
+      "latency_s": 538.2758059350017,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "elapsed": 3.701100726000732,
+          "processed": 293,
+          "total": 293,
+          "decoded": 13
+        },
+        "waiting": [
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266",
+          "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+          "platinum-bench/squad:57107d73b654c5140001f920",
+          "google/IFEval:3089"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6885836152812094,
+        46.481624785665,
+        31.674846302935627,
+        633.3121377046856,
+        0.0,
+        45.89152603350323,
+        17.0,
+        3.701100726000732,
+        1.0
+      ],
+      "output_tokens": 1008
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_158",
+      "worker": "C1",
+      "latency_s": 538.730851868022,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "elapsed": 8.819639761000872,
+          "processed": 293,
+          "total": 293,
+          "decoded": 124
+        },
+        "waiting": [
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266",
+          "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+          "platinum-bench/squad:57107d73b654c5140001f920",
+          "google/IFEval:3089",
+          "allenai/WildChat-1M:0f32067ad53062e102d7575bf62d5d05"
+        ]
+      },
+      "features": [
+        1.0,
+        3.320750015630348,
+        11.62040619641625,
+        32.36342991821684,
+        679.7937624903506,
+        0.0,
+        40.852990534275875,
+        18.0,
+        8.819639761000872,
+        1.0
+      ],
+      "output_tokens": 50
+    },
+    {
+      "workload": "allenai/WildChat-1M:794753443fefb566adaca6dbb95fcba8",
+      "worker": "C1",
+      "latency_s": 533.9701050430012,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "elapsed": 13.938051528006326,
+          "processed": 293,
+          "total": 293,
+          "decoded": 236
+        },
+        "waiting": [
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266",
+          "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+          "platinum-bench/squad:57107d73b654c5140001f920",
+          "google/IFEval:3089",
+          "allenai/WildChat-1M:0f32067ad53062e102d7575bf62d5d05",
+          "gorilla-llm/BFCL_v3_simple:simple_158"
+        ]
+      },
+      "features": [
+        1.0,
+        0.0888494987459625,
+        46.481624785665,
+        35.68417993384718,
+        691.4141686867669,
+        0.0,
+        35.769062823343766,
+        19.0,
+        13.938051528006326,
+        1.0
+      ],
+      "output_tokens": 4
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_312",
+      "worker": "C1",
+      "latency_s": 532.6941780429916,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "elapsed": 19.05682982201688,
+          "processed": 293,
+          "total": 293,
+          "decoded": 346
+        },
+        "waiting": [
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266",
+          "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+          "platinum-bench/squad:57107d73b654c5140001f920",
+          "google/IFEval:3089",
+          "allenai/WildChat-1M:0f32067ad53062e102d7575bf62d5d05",
+          "gorilla-llm/BFCL_v3_simple:simple_158",
+          "allenai/WildChat-1M:794753443fefb566adaca6dbb95fcba8"
+        ]
+      },
+      "features": [
+        1.0,
+        2.6876973370653654,
+        11.62040619641625,
+        35.77302943259315,
+        737.8957934724318,
+        0.0,
+        30.77591953582116,
+        20.0,
+        19.05682982201688,
+        1.0
+      ],
+      "output_tokens": 29
+    },
+    {
+      "workload": "abisee/cnn_dailymail:e1d16a9f58a63a0e282e5bbad4b0f49334bea667",
+      "worker": "C1",
+      "latency_s": 550.2853027969832,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:9d800457015d4cecd38fe8634805e7b0",
+          "elapsed": 24.17501278902637,
+          "processed": 293,
+          "total": 293,
+          "decoded": 456
+        },
+        "waiting": [
+          "allenai/WildChat-1M:b82f3e2287ec4722ec7785b92fced86b",
+          "allenai/WildChat-1M:b97abb3788fdc5874d5b55fa148aa99f",
+          "openai/openai_humaneval:HumanEval/63",
+          "HuggingFaceH4/MATH-500:test/algebra/276.json",
+          "allenai/WildChat-1M:154162386cc755b9b28f701bdedf4e37",
+          "HuggingFaceH4/MATH-500:test/precalculus/902.json",
+          "HuggingFaceH4/MATH-500:test/algebra/769.json",
+          "mbpp-sanitized:57",
+          "allenai/WildChat-1M:6f6079df14d10ce5317287a1627fbbbb",
+          "allenai/WildChat-1M:de8caa6550279d26c5d48ed8c765a309",
+          "allenai/WildChat-1M:3ced1af158bc17743fe8822255f5a597",
+          "google/IFEval:2034",
+          "google/IFEval:1237",
+          "mbpp-sanitized:266",
+          "platinum-bench/squad:5ad4fd0f5b96ef001a10a897",
+          "platinum-bench/squad:57107d73b654c5140001f920",
+          "google/IFEval:3089",
+          "allenai/WildChat-1M:0f32067ad53062e102d7575bf62d5d05",
+          "gorilla-llm/BFCL_v3_simple:simple_158",
+          "allenai/WildChat-1M:794753443fefb566adaca6dbb95fcba8",
+          "gorilla-llm/BFCL_v3_simple:simple_312"
+        ]
+      },
+      "features": [
+        1.0,
+        12.927602067537542,
+        11.62040619641625,
+        38.460726769658514,
+        749.5161996688481,
+        0.0,
+        25.782776248298553,
+        21.0,
+        24.17501278902637,
+        1.0
+      ],
+      "output_tokens": 172
+    }
+  ]
+}

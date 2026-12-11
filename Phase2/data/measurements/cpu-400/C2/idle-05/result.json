@@ -1,0 +1,201 @@
+{
+  "ids": [
+    "google/IFEval:1268",
+    "madrylab/gsm8k-platinum:e8c29e990b27",
+    "platinum-bench/squad:5ad02fdf77cf76001a686d9a",
+    "abisee/cnn_dailymail:1d9eeb265378b71b0057991af312fff1d529a004",
+    "gorilla-llm/BFCL_v3_simple:simple_197",
+    "google/IFEval:2637",
+    "allenai/WildChat-1M:c6fe59b33f9657e39e36b536042b8fa1",
+    "platinum-bench/hotpotqa:5ae6914755429908198fa627"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "workload": "google/IFEval:1268",
+      "worker": "C2",
+      "latency_s": 10.638071229011985,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.24495800179305363,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 102
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:e8c29e990b27",
+      "worker": "C2",
+      "latency_s": 40.08216880800319,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.5878992043033286,
+        49.898808583917415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 393
+    },
+    {
+      "workload": "platinum-bench/squad:5ad02fdf77cf76001a686d9a",
+      "worker": "C2",
+      "latency_s": 8.30432753401692,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.8056904132173668,
+        6.237351072989677,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "abisee/cnn_dailymail:1d9eeb265378b71b0057991af312fff1d529a004",
+      "worker": "C2",
+      "latency_s": 14.284217628999613,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.652545219416209,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 116
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_197",
+      "worker": "C2",
+      "latency_s": 4.321740043989848,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.4767468108095518,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 28
+    },
+    {
+      "workload": "google/IFEval:2637",
+      "worker": "C2",
+      "latency_s": 60.407349294022424,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.22396160163936332,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 598
+    },
+    {
+      "workload": "allenai/WildChat-1M:c6fe59b33f9657e39e36b536042b8fa1",
+      "worker": "C2",
+      "latency_s": 23.5123348920024,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.18196880133198268,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 231
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5ae6914755429908198fa627",
+      "worker": "C2",
+      "latency_s": 8.26973859599093,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.756698812858756,
+        6.237351072989677,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 64
+    }
+  ]
+}

@@ -1,0 +1,989 @@
+{
+  "ids": [
+    "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+    "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+    "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+    "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+    "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+    "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+    "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+    "madrylab/gsm8k-platinum:7ee94a4c56c4",
+    "openai/openai_humaneval:HumanEval/159",
+    "platinum-bench/squad:5733314e4776f4190066076b",
+    "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+    "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+    "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+    "google/IFEval:1217",
+    "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+    "dgslibisey/MuSiQue:2hop__88953_64006",
+    "google/IFEval:2246",
+    "platinum-bench/squad:5a0c93b9f5590b0018dab475",
+    "madrylab/gsm8k-platinum:063dc2a1af48",
+    "platinum-bench/squad:5ad40346604f3c001a3ffd76",
+    "platinum-bench/squad:570d391fb3d812140066d576",
+    "platinum-bench/squad:572951f16aef051400154ccf",
+    "allenai/WildChat-1M:0695bb4c72e99d0b27f209fce4994f22",
+    "allenai/WildChat-1M:480d6ba77b42b4429c921d67ae44a92b"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    0.01,
+    0.012,
+    0.014,
+    0.016,
+    0.018000000000000002,
+    0.02,
+    0.022,
+    0.024,
+    0.026000000000000002,
+    0.028,
+    0.03,
+    0.032,
+    0.034,
+    4.138793900597294,
+    8.277587801194588,
+    12.416381701791883,
+    16.555175602389177,
+    20.69396950298647,
+    24.832763403583765
+  ],
+  "observations": [
+    {
+      "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+      "worker": "C3",
+      "latency_s": 2.502023246983299,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.3229564513854575,
+        2.2157990178873206,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 8
+    },
+    {
+      "workload": "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+      "worker": "C3",
+      "latency_s": 20.285867494007107,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.0033296410110779107,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        4.267061636021355,
+        35.45278428619713,
+        0.0,
+        0.0,
+        2.3196268103743796,
+        2.2157990178873206,
+        0.0,
+        0.0033296410110779107,
+        1.0
+      ],
+      "output_tokens": 378
+    },
+    {
+      "workload": "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+      "worker": "C3",
+      "latency_s": 24.078846260003047,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.007829224021406844,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758"
+        ]
+      },
+      "features": [
+        1.0,
+        2.7715961093783568,
+        2.2157990178873206,
+        4.267061636021355,
+        35.45278428619713,
+        2.3151272273640506,
+        2.2157990178873206,
+        1.0,
+        0.007829224021406844,
+        1.0
+      ],
+      "output_tokens": 30
+    },
+    {
+      "workload": "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+      "worker": "C3",
+      "latency_s": 36.85242620500503,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.00933645199984312,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022"
+        ]
+      },
+      "features": [
+        1.0,
+        0.37885126674955955,
+        35.45278428619713,
+        7.0386577453997115,
+        37.66858330408445,
+        2.3136199993856144,
+        2.2157990178873206,
+        2.0,
+        0.00933645199984312,
+        1.0
+      ],
+      "output_tokens": 353
+    },
+    {
+      "workload": "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+      "worker": "C3",
+      "latency_s": 41.69224852399202,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.010094187018694356,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93"
+        ]
+      },
+      "features": [
+        1.0,
+        0.07975816142095991,
+        35.45278428619713,
+        7.417509012149272,
+        73.12136759028158,
+        2.312862264366763,
+        2.2157990178873206,
+        3.0,
+        0.010094187018694356,
+        1.0
+      ],
+      "output_tokens": 135
+    },
+    {
+      "workload": "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+      "worker": "C3",
+      "latency_s": 78.48567641500267,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.014770466019399464,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c"
+        ]
+      },
+      "features": [
+        1.0,
+        3.1205380655950563,
+        35.45278428619713,
+        7.497267173570231,
+        108.57415187647871,
+        2.3229564513854575,
+        2.2157990178873206,
+        4.0,
+        0.014770466019399464,
+        1.0
+      ],
+      "output_tokens": 925
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:7ee94a4c56c4",
+      "worker": "C3",
+      "latency_s": 87.58040478400653,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.016871707019163296,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0"
+        ]
+      },
+      "features": [
+        1.0,
+        1.0567956388277189,
+        17.726392143098565,
+        10.617805239165287,
+        144.02693616267584,
+        2.3229564513854575,
+        2.2157990178873206,
+        5.0,
+        0.016871707019163296,
+        1.0
+      ],
+      "output_tokens": 230
+    },
+    {
+      "workload": "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+      "worker": "C3",
+      "latency_s": 114.27557679000893,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.016968328010989353,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4"
+        ]
+      },
+      "features": [
+        1.0,
+        0.11963724213143986,
+        35.45278428619713,
+        11.674600877993006,
+        161.7533283057744,
+        2.3229564513854575,
+        2.2157990178873206,
+        6.0,
+        0.016968328010989353,
+        1.0
+      ],
+      "output_tokens": 750
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/159",
+      "worker": "C3",
+      "latency_s": 129.82373395800823,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.017791584017686546,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069"
+        ]
+      },
+      "features": [
+        1.0,
+        3.1803566866607764,
+        17.726392143098565,
+        11.794238120124446,
+        197.20611259197153,
+        2.3229564513854575,
+        2.2157990178873206,
+        7.0,
+        0.017791584017686546,
+        1.0
+      ],
+      "output_tokens": 351
+    },
+    {
+      "workload": "platinum-bench/squad:5733314e4776f4190066076b",
+      "worker": "C3",
+      "latency_s": 134.5070665210078,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.018203909014118835,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159"
+        ]
+      },
+      "features": [
+        1.0,
+        3.619026574476056,
+        2.2157990178873206,
+        14.974594806785223,
+        214.9325047350701,
+        2.3229564513854575,
+        2.2157990178873206,
+        8.0,
+        0.018203909014118835,
+        1.0
+      ],
+      "output_tokens": 33
+    },
+    {
+      "workload": "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+      "worker": "C3",
+      "latency_s": 146.82976004297961,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.01917460502590984,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b"
+        ]
+      },
+      "features": [
+        1.0,
+        0.24924425444049972,
+        35.45278428619713,
+        18.59362138126128,
+        217.14830375295742,
+        2.3229564513854575,
+        2.2157990178873206,
+        9.0,
+        0.01917460502590984,
+        1.0
+      ],
+      "output_tokens": 344
+    },
+    {
+      "workload": "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+      "worker": "C3",
+      "latency_s": 184.07205860200338,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.023964811000041664,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6380652913676793,
+        35.45278428619713,
+        18.842865635701777,
+        252.60108803915455,
+        2.3229564513854575,
+        2.2157990178873206,
+        10.0,
+        0.023964811000041664,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+      "worker": "C3",
+      "latency_s": 208.79793750101817,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.02409489400452003,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622"
+        ]
+      },
+      "features": [
+        1.0,
+        0.2791535649733597,
+        35.45278428619713,
+        19.48093092706946,
+        288.0538723253517,
+        2.3229564513854575,
+        2.2157990178873206,
+        11.0,
+        0.02409489400452003,
+        1.0
+      ],
+      "output_tokens": 692
+    },
+    {
+      "workload": "google/IFEval:1217",
+      "worker": "C3",
+      "latency_s": 215.62954979599454,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.025053523015230894,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e"
+        ]
+      },
+      "features": [
+        1.0,
+        0.3489419562166996,
+        35.45278428619713,
+        19.760084492042818,
+        323.5066566115488,
+        2.3229564513854575,
+        2.2157990178873206,
+        12.0,
+        0.025053523015230894,
+        1.0
+      ],
+      "output_tokens": 185
+    },
+    {
+      "workload": "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+      "worker": "C3",
+      "latency_s": 257.28386335799587,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.027168529020855203,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217"
+        ]
+      },
+      "features": [
+        1.0,
+        4.566154741349955,
+        35.45278428619713,
+        20.109026448259517,
+        358.95944089774594,
+        2.3229564513854575,
+        2.2157990178873206,
+        13.0,
+        0.027168529020855203,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__88953_64006",
+      "worker": "C3",
+      "latency_s": 310.0862375110155,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.029154902003938332,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269"
+        ]
+      },
+      "features": [
+        1.0,
+        33.89721860390796,
+        2.2157990178873206,
+        24.67518118960947,
+        394.41222518394306,
+        2.3229564513854575,
+        2.2157990178873206,
+        14.0,
+        0.029154902003938332,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "google/IFEval:2246",
+      "worker": "C3",
+      "latency_s": 347.18055817999993,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.031094721023691818,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006"
+        ]
+      },
+      "features": [
+        1.0,
+        0.7178234527886391,
+        35.45278428619713,
+        58.572399793517434,
+        396.6280242018304,
+        2.3229564513854575,
+        2.2157990178873206,
+        15.0,
+        0.031094721023691818,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "platinum-bench/squad:5a0c93b9f5590b0018dab475",
+      "worker": "C3",
+      "latency_s": 350.6103248500149,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a7f57a45542992097ad2f29",
+          "elapsed": 0.033080354012781754,
+          "processed": 0,
+          "total": 245,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006",
+          "google/IFEval:2246"
+        ]
+      },
+      "features": [
+        1.0,
+        1.8144981723268379,
+        2.2157990178873206,
+        59.29022324630607,
+        432.0808084880275,
+        2.3229564513854575,
+        2.2157990178873206,
+        16.0,
+        0.033080354012781754,
+        1.0
+      ],
+      "output_tokens": 48
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:063dc2a1af48",
+      "worker": "C3",
+      "latency_s": 359.4640571959899,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "elapsed": 1.6347180719894823,
+          "processed": 0,
+          "total": 440,
+          "decoded": 0
+        },
+        "waiting": [
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006",
+          "google/IFEval:2246",
+          "platinum-bench/squad:5a0c93b9f5590b0018dab475"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6879141422557792,
+        17.726392143098565,
+        56.83765978261155,
+        398.8438232197177,
+        4.267061636021355,
+        35.45278428619713,
+        16.0,
+        1.6347180719894823,
+        1.0
+      ],
+      "output_tokens": 350
+    },
+    {
+      "workload": "platinum-bench/squad:5ad40346604f3c001a3ffd76",
+      "worker": "C3",
+      "latency_s": 360.36297401099,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "elapsed": 5.770983978989534,
+          "processed": 440,
+          "total": 440,
+          "decoded": 44
+        },
+        "waiting": [
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006",
+          "google/IFEval:2246",
+          "platinum-bench/squad:5a0c93b9f5590b0018dab475",
+          "madrylab/gsm8k-platinum:063dc2a1af48"
+        ]
+      },
+      "features": [
+        1.0,
+        3.150447376127916,
+        2.2157990178873206,
+        57.52557392486733,
+        416.57021536281627,
+        0.0,
+        33.9294224613996,
+        17.0,
+        5.770983978989534,
+        1.0
+      ],
+      "output_tokens": 56
+    },
+    {
+      "workload": "platinum-bench/squad:570d391fb3d812140066d576",
+      "worker": "C3",
+      "latency_s": 359.67308506698464,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "elapsed": 9.909811418998288,
+          "processed": 440,
+          "total": 440,
+          "decoded": 159
+        },
+        "waiting": [
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006",
+          "google/IFEval:2246",
+          "platinum-bench/squad:5a0c93b9f5590b0018dab475",
+          "madrylab/gsm8k-platinum:063dc2a1af48",
+          "platinum-bench/squad:5ad40346604f3c001a3ffd76"
+        ]
+      },
+      "features": [
+        1.0,
+        2.1235610478330575,
+        2.2157990178873206,
+        60.67602130099525,
+        418.7860143807036,
+        0.0,
+        29.947908601133317,
+        18.0,
+        9.909811418998288,
+        1.0
+      ],
+      "output_tokens": 40
+    },
+    {
+      "workload": "platinum-bench/squad:572951f16aef051400154ccf",
+      "worker": "C3",
+      "latency_s": 357.5990611620073,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:c308a3d1784625bf114ffb7abe6b3758",
+          "elapsed": 14.048963154986268,
+          "processed": 440,
+          "total": 440,
+          "decoded": 274
+        },
+        "waiting": [
+          "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006",
+          "google/IFEval:2246",
+          "platinum-bench/squad:5a0c93b9f5590b0018dab475",
+          "madrylab/gsm8k-platinum:063dc2a1af48",
+          "platinum-bench/squad:5ad40346604f3c001a3ffd76",
+          "platinum-bench/squad:570d391fb3d812140066d576"
+        ]
+      },
+      "features": [
+        1.0,
+        1.9441051846358977,
+        2.2157990178873206,
+        62.79958234882831,
+        421.0018133985909,
+        0.0,
+        25.966394740867038,
+        19.0,
+        14.048963154986268,
+        1.0
+      ],
+      "output_tokens": 4
+    },
+    {
+      "workload": "allenai/WildChat-1M:0695bb4c72e99d0b27f209fce4994f22",
+      "worker": "C3",
+      "latency_s": 390.5532772089937,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/squad:5ad2b72fd7d075001a42a022",
+          "elapsed": 0.40117274899967015,
+          "processed": 0,
+          "total": 290,
+          "decoded": 0
+        },
+        "waiting": [
+          "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006",
+          "google/IFEval:2246",
+          "platinum-bench/squad:5a0c93b9f5590b0018dab475",
+          "madrylab/gsm8k-platinum:063dc2a1af48",
+          "platinum-bench/squad:5ad40346604f3c001a3ffd76",
+          "platinum-bench/squad:570d391fb3d812140066d576",
+          "platinum-bench/squad:572951f16aef051400154ccf"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6480350615452992,
+        35.45278428619713,
+        61.972091424085846,
+        421.0018133985909,
+        2.7715961093783568,
+        2.2157990178873206,
+        19.0,
+        0.40117274899967015,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:480d6ba77b42b4429c921d67ae44a92b",
+      "worker": "C3",
+      "latency_s": 422.9830812010041,
+      "state": {
+        "active": {
+          "workload": "allenai/WildChat-1M:5d9441d8317cb24b7ee5864a0b553a93",
+          "elapsed": 0.7411254039907362,
+          "processed": 50,
+          "total": 50,
+          "decoded": 8
+        },
+        "waiting": [
+          "allenai/WildChat-1M:2a1d37ebfe9ea3a8ac2c7a2fefb50e0c",
+          "allenai/WildChat-1M:fb07a7df4c7fd12836ba4b3e75c731e0",
+          "madrylab/gsm8k-platinum:7ee94a4c56c4",
+          "allenai/WildChat-1M:8cd8121f2c0a0ed56b6c0a616b020069",
+          "openai/openai_humaneval:HumanEval/159",
+          "platinum-bench/squad:5733314e4776f4190066076b",
+          "allenai/WildChat-1M:e089dde9399d20ea89ffdb770306df26",
+          "allenai/WildChat-1M:eefd1844fc68ff6351d715764f7a9622",
+          "allenai/WildChat-1M:ac4a6f4fdf76d53b8db67a01fa08499e",
+          "google/IFEval:1217",
+          "allenai/WildChat-1M:42f8f1eb1b50acfea2adba4f32cbc269",
+          "dgslibisey/MuSiQue:2hop__88953_64006",
+          "google/IFEval:2246",
+          "platinum-bench/squad:5a0c93b9f5590b0018dab475",
+          "madrylab/gsm8k-platinum:063dc2a1af48",
+          "platinum-bench/squad:5ad40346604f3c001a3ffd76",
+          "platinum-bench/squad:570d391fb3d812140066d576",
+          "platinum-bench/squad:572951f16aef051400154ccf",
+          "allenai/WildChat-1M:0695bb4c72e99d0b27f209fce4994f22"
+        ]
+      },
+      "features": [
+        1.0,
+        0.1694860930195398,
+        35.45278428619713,
+        62.24127521888159,
+        421.0018133985909,
+        0.0,
+        35.175809408961214,
+        19.0,
+        0.7411254039907362,
+        1.0
+      ],
+      "output_tokens": 1024
+    }
+  ]
+}

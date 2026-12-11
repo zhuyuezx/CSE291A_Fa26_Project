@@ -1,0 +1,995 @@
+{
+  "ids": [
+    "google/IFEval:2749",
+    "mbpp-sanitized:311",
+    "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+    "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+    "openai/openai_humaneval:HumanEval/2",
+    "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+    "madrylab/gsm8k-platinum:5d2af626134c",
+    "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+    "google/IFEval:1980",
+    "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+    "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+    "gorilla-llm/BFCL_v3_simple:simple_44",
+    "gorilla-llm/BFCL_v3_simple:simple_232",
+    "gorilla-llm/BFCL_v3_simple:simple_376",
+    "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+    "google/IFEval:32",
+    "gorilla-llm/BFCL_v3_simple:simple_346",
+    "mmlu-redux-2.0:philosophy:f604307002",
+    "gorilla-llm/BFCL_v3_simple:simple_144",
+    "google/IFEval:2035",
+    "google/IFEval:2909",
+    "openai/openai_humaneval:HumanEval/64",
+    "platinum-bench/hotpotqa:5a7bea3d5542996dd594b847",
+    "allenai/WildChat-1M:1b26131c196a5c68509581cc886e0685"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    0.01,
+    0.012,
+    0.014,
+    0.016,
+    0.018000000000000002,
+    0.02,
+    0.022,
+    0.024,
+    0.026000000000000002,
+    0.028,
+    0.03,
+    0.032,
+    0.034,
+    4.138793900597294,
+    8.277587801194588,
+    12.416381701791883,
+    16.555175602389177,
+    20.69396950298647,
+    24.832763403583765
+  ],
+  "observations": [
+    {
+      "workload": "google/IFEval:2749",
+      "worker": "C3",
+      "latency_s": 15.049367146973964,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.24924425444049972,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 423
+    },
+    {
+      "workload": "mbpp-sanitized:311",
+      "worker": "C3",
+      "latency_s": 33.74076904600952,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.001161725987913087,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7676723036767391,
+        17.726392143098565,
+        0.0,
+        0.0,
+        0.24808252845258663,
+        35.45278428619713,
+        0.0,
+        0.001161725987913087,
+        1.0
+      ],
+      "output_tokens": 512
+    },
+    {
+      "workload": "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+      "worker": "C3",
+      "latency_s": 97.77318554199883,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.002816961001371965,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311"
+        ]
+      },
+      "features": [
+        1.0,
+        19.570658858668036,
+        35.45278428619713,
+        0.7676723036767391,
+        17.726392143098565,
+        0.24642729343912775,
+        35.45278428619713,
+        1.0,
+        0.002816961001371965,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+      "worker": "C3",
+      "latency_s": 136.10196123100468,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.009069899999303743,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e"
+        ]
+      },
+      "features": [
+        1.0,
+        1.7148004705506381,
+        35.45278428619713,
+        20.338331162344776,
+        53.179176429295694,
+        0.24924425444049972,
+        35.45278428619713,
+        2.0,
+        0.009069899999303743,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+      "worker": "C3",
+      "latency_s": 137.1064269670169,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.010055961989564821,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281"
+        ]
+      },
+      "features": [
+        1.0,
+        0.2691837947957397,
+        35.45278428619713,
+        22.053131632895415,
+        88.63196071549282,
+        0.24924425444049972,
+        35.45278428619713,
+        3.0,
+        0.010055961989564821,
+        1.0
+      ],
+      "output_tokens": 19
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/2",
+      "worker": "C3",
+      "latency_s": 144.26147380500333,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.010626061004586518,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12"
+        ]
+      },
+      "features": [
+        1.0,
+        1.0069467879396188,
+        17.726392143098565,
+        22.322315427691155,
+        124.08474500168995,
+        0.24924425444049972,
+        35.45278428619713,
+        4.0,
+        0.010626061004586518,
+        1.0
+      ],
+      "output_tokens": 179
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:5d2af626134c",
+      "worker": "C3",
+      "latency_s": 159.1322623360029,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.010974943987093866,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2"
+        ]
+      },
+      "features": [
+        1.0,
+        0.9870072475843789,
+        17.726392143098565,
+        23.329262215630774,
+        141.81113714478852,
+        0.24924425444049972,
+        35.45278428619713,
+        5.0,
+        0.010974943987093866,
+        1.0
+      ],
+      "output_tokens": 399
+    },
+    {
+      "workload": "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+      "worker": "C3",
+      "latency_s": 167.83197015098995,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.012133098993217573,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c"
+        ]
+      },
+      "features": [
+        1.0,
+        4.496366350106615,
+        8.863196071549282,
+        24.316269463215153,
+        159.53752928788708,
+        0.24924425444049972,
+        35.45278428619713,
+        6.0,
+        0.012133098993217573,
+        1.0
+      ],
+      "output_tokens": 119
+    },
+    {
+      "workload": "google/IFEval:1980",
+      "worker": "C3",
+      "latency_s": 188.1902146420034,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.014074220001930371,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36"
+        ]
+      },
+      "features": [
+        1.0,
+        0.49848850888099944,
+        35.45278428619713,
+        28.812635813321766,
+        168.40072535943636,
+        0.24924425444049972,
+        35.45278428619713,
+        7.0,
+        0.014074220001930371,
+        1.0
+      ],
+      "output_tokens": 567
+    },
+    {
+      "workload": "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+      "worker": "C3",
+      "latency_s": 209.53047524899011,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.016091739002149552,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980"
+        ]
+      },
+      "features": [
+        1.0,
+        0.7776420738543591,
+        35.45278428619713,
+        29.311124322202765,
+        203.8535096456335,
+        0.24924425444049972,
+        35.45278428619713,
+        8.0,
+        0.016091739002149552,
+        1.0
+      ],
+      "output_tokens": 587
+    },
+    {
+      "workload": "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+      "worker": "C3",
+      "latency_s": 245.89382753300015,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.01817960900370963,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347"
+        ]
+      },
+      "features": [
+        1.0,
+        0.05981862106571993,
+        35.45278428619713,
+        30.088766396057125,
+        239.30629393183062,
+        0.24924425444049972,
+        35.45278428619713,
+        9.0,
+        0.01817960900370963,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_44",
+      "worker": "C3",
+      "latency_s": 249.69395381197683,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.020063592004589736,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b"
+        ]
+      },
+      "features": [
+        1.0,
+        2.532321625115477,
+        8.863196071549282,
+        30.148585017122844,
+        274.75907821802775,
+        0.24924425444049972,
+        35.45278428619713,
+        10.0,
+        0.020063592004589736,
+        1.0
+      ],
+      "output_tokens": 36
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_232",
+      "worker": "C3",
+      "latency_s": 253.45960788198863,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.022088366997195408,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44"
+        ]
+      },
+      "features": [
+        1.0,
+        2.532321625115477,
+        8.863196071549282,
+        32.68090664223832,
+        283.62227428957704,
+        0.24924425444049972,
+        35.45278428619713,
+        11.0,
+        0.022088366997195408,
+        1.0
+      ],
+      "output_tokens": 35
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_376",
+      "worker": "C3",
+      "latency_s": 257.1296856080007,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.02409972998430021,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232"
+        ]
+      },
+      "features": [
+        1.0,
+        2.502412314582617,
+        8.863196071549282,
+        35.2132282673538,
+        292.4854703611263,
+        0.24924425444049972,
+        35.45278428619713,
+        12.0,
+        0.02409972998430021,
+        1.0
+      ],
+      "output_tokens": 34
+    },
+    {
+      "workload": "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+      "worker": "C3",
+      "latency_s": 262.6014827390027,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.029250841995235533,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376"
+        ]
+      },
+      "features": [
+        1.0,
+        5.513282908223854,
+        0.2769748772359151,
+        37.71564058193642,
+        301.3486664326756,
+        0.24924425444049972,
+        35.45278428619713,
+        13.0,
+        0.029250841995235533,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_346",
+      "worker": "C3",
+      "latency_s": 266.4491234449961,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.03025429998524487,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9"
+        ]
+      },
+      "features": [
+        1.0,
+        2.701807718135017,
+        8.863196071549282,
+        43.22892349016027,
+        301.62564130991154,
+        0.24924425444049972,
+        35.45278428619713,
+        14.0,
+        0.03025429998524487,
+        1.0
+      ],
+      "output_tokens": 32
+    },
+    {
+      "workload": "google/IFEval:32",
+      "worker": "C3",
+      "latency_s": 267.98486399799003,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.030498937994707376,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346"
+        ]
+      },
+      "features": [
+        1.0,
+        0.21933494390763975,
+        35.45278428619713,
+        45.930731208295285,
+        310.4888373814608,
+        0.24924425444049972,
+        35.45278428619713,
+        15.0,
+        0.030498937994707376,
+        1.0
+      ],
+      "output_tokens": 36
+    },
+    {
+      "workload": "mmlu-redux-2.0:philosophy:f604307002",
+      "worker": "C3",
+      "latency_s": 268.92986580199795,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 0.03209392598364502,
+          "processed": 0,
+          "total": 37,
+          "decoded": 0
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346",
+          "google/IFEval:32"
+        ]
+      },
+      "features": [
+        1.0,
+        0.847430465097699,
+        0.2769748772359151,
+        46.150066152202925,
+        345.94162166765796,
+        0.24924425444049972,
+        35.45278428619713,
+        16.0,
+        0.03209392598364502,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_144",
+      "worker": "C3",
+      "latency_s": 269.41361013602,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 4.137436564982636,
+          "processed": 37,
+          "total": 37,
+          "decoded": 111
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346",
+          "google/IFEval:32",
+          "mmlu-redux-2.0:philosophy:f604307002"
+        ]
+      },
+      "features": [
+        1.0,
+        3.2501450779041163,
+        8.863196071549282,
+        46.99749661730063,
+        346.21859654489384,
+        0.0,
+        31.609757864548808,
+        17.0,
+        4.137436564982636,
+        1.0
+      ],
+      "output_tokens": 41
+    },
+    {
+      "workload": "google/IFEval:2035",
+      "worker": "C3",
+      "latency_s": 267.18917117698584,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 8.276011156995082,
+          "processed": 37,
+          "total": 37,
+          "decoded": 231
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346",
+          "google/IFEval:32",
+          "mmlu-redux-2.0:philosophy:f604307002",
+          "gorilla-llm/BFCL_v3_simple:simple_144"
+        ]
+      },
+      "features": [
+        1.0,
+        0.37885126674955955,
+        35.45278428619713,
+        50.24764169520474,
+        355.0817926164431,
+        0.0,
+        27.45513470601008,
+        18.0,
+        8.276011156995082,
+        1.0
+      ],
+      "output_tokens": 43
+    },
+    {
+      "workload": "google/IFEval:2909",
+      "worker": "C3",
+      "latency_s": 282.1981549040065,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2749",
+          "elapsed": 12.414941113995155,
+          "processed": 37,
+          "total": 37,
+          "decoded": 348
+        },
+        "waiting": [
+          "mbpp-sanitized:311",
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346",
+          "google/IFEval:32",
+          "mmlu-redux-2.0:philosophy:f604307002",
+          "gorilla-llm/BFCL_v3_simple:simple_144",
+          "google/IFEval:2035"
+        ]
+      },
+      "features": [
+        1.0,
+        0.5084582790586194,
+        35.45278428619713,
+        50.6264929619543,
+        390.53457690264025,
+        0.0,
+        23.404377126434824,
+        19.0,
+        12.414941113995155,
+        1.0
+      ],
+      "output_tokens": 533
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/64",
+      "worker": "C3",
+      "latency_s": 285.85433993898914,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:311",
+          "elapsed": 1.5001423310022801,
+          "processed": 89,
+          "total": 89,
+          "decoded": 20
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346",
+          "google/IFEval:32",
+          "mmlu-redux-2.0:philosophy:f604307002",
+          "gorilla-llm/BFCL_v3_simple:simple_144",
+          "google/IFEval:2035",
+          "google/IFEval:2909"
+        ]
+      },
+      "features": [
+        1.0,
+        1.4655562161101383,
+        17.726392143098565,
+        50.36727893733618,
+        408.2609690457388,
+        0.0,
+        17.033954950008777,
+        19.0,
+        1.5001423310022801,
+        1.0
+      ],
+      "output_tokens": 181
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5a7bea3d5542996dd594b847",
+      "worker": "C3",
+      "latency_s": 286.85707801399985,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:311",
+          "elapsed": 5.638917971984483,
+          "processed": 89,
+          "total": 89,
+          "decoded": 140
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346",
+          "google/IFEval:32",
+          "mmlu-redux-2.0:philosophy:f604307002",
+          "gorilla-llm/BFCL_v3_simple:simple_144",
+          "google/IFEval:2035",
+          "google/IFEval:2909",
+          "openai/openai_humaneval:HumanEval/64"
+        ]
+      },
+      "features": [
+        1.0,
+        2.901203121687417,
+        2.2157990178873206,
+        51.83283515344632,
+        425.9873611888374,
+        0.0,
+        12.879331791470051,
+        20.0,
+        5.638917971984483,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "allenai/WildChat-1M:1b26131c196a5c68509581cc886e0685",
+      "worker": "C3",
+      "latency_s": 319.1325816239987,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:311",
+          "elapsed": 9.777714656986063,
+          "processed": 89,
+          "total": 89,
+          "decoded": 258
+        },
+        "waiting": [
+          "allenai/WildChat-1M:d2c0f010a0b5ac007d6b5d0d0883cd0e",
+          "allenai/WildChat-1M:ca1614d0f89dd16915f1b70b44ac0281",
+          "allenai/WildChat-1M:6001005b1599a5e8729d4dd35315dd12",
+          "openai/openai_humaneval:HumanEval/2",
+          "madrylab/gsm8k-platinum:5d2af626134c",
+          "abisee/cnn_dailymail:a1f0384585771d44c3abd50e9d1b19895f224f36",
+          "google/IFEval:1980",
+          "allenai/WildChat-1M:cc992a120118b2bfe3683d6e93b1e347",
+          "allenai/WildChat-1M:aeac86fdc06b4d23bcd9f6ef7009c88b",
+          "gorilla-llm/BFCL_v3_simple:simple_44",
+          "gorilla-llm/BFCL_v3_simple:simple_232",
+          "gorilla-llm/BFCL_v3_simple:simple_376",
+          "mmlu-redux-2.0:high_school_european_history:1d5528acf9",
+          "gorilla-llm/BFCL_v3_simple:simple_346",
+          "google/IFEval:32",
+          "mmlu-redux-2.0:philosophy:f604307002",
+          "gorilla-llm/BFCL_v3_simple:simple_144",
+          "google/IFEval:2035",
+          "google/IFEval:2909",
+          "openai/openai_humaneval:HumanEval/64",
+          "platinum-bench/hotpotqa:5a7bea3d5542996dd594b847"
+        ]
+      },
+      "features": [
+        1.0,
+        0.1694860930195398,
+        35.45278428619713,
+        54.734038275133734,
+        428.2031602067247,
+        0.0,
+        8.793952352240304,
+        21.0,
+        9.777714656986063,
+        1.0
+      ],
+      "output_tokens": 1024
+    }
+  ]
+}

@@ -1,11 +1,28 @@
 # CSE 291A Fall 2026 Project: Adaptive Routing Across Heterogeneous Machines
 
-Option 3. We route text and image requests for [Qwen3.5](https://huggingface.co/collections/Qwen/qwen35) models across AWS CPU instances and Apple-Silicon laptops, served with [llama.cpp](https://github.com/ggml-org/llama.cpp).
+Option 3. We route LLM requests across a fleet of unequal AWS machines (CPUs, fractional GPUs and
+full GPUs) that all serve the same model, Qwen3.5-2B (Q4_K_M) on [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
-- **Phase 2 status, AWS fleet, and how to connect:** [`Phase2/README.md`](Phase2/README.md)
-- **Phase 1 report:** [`Phase1/report/phase1_report.pdf`](Phase1/report/phase1_report.pdf)
-- **Phase 1 results:** [`Phase1/results/findings.md`](Phase1/results/findings.md) (key findings), [`Phase1/results/results.md`](Phase1/results/results.md) (all tables and figures)
-- **Related work and benchmarks:** [`reference/README.md`](reference/README.md)
+**Phase 2 (final): RO-S, Rollout with Sequencing.** A router that picks the device by simulating
+sampled future arrivals and picks the queue position with a cost that protects requests that have
+already waited. On real AWS fleets it lowers p95 latency by 9–18% against earliest-completion-time
+routing and by 20–22% against a GoodServe adaptation.
+
+- **Final report:** [`Phase2/report/final_report.pdf`](Phase2/report/final_report.pdf)
+- **Code, data, raw logs and how to reproduce every table:** [`Phase2/README.md`](Phase2/README.md)
+- **Phase 1 report:** [`Phase1/report/phase1_report.pdf`](Phase1/report/phase1_report.pdf);
+  results in [`Phase1/results/findings.md`](Phase1/results/findings.md) and [`Phase1/results/results.md`](Phase1/results/results.md)
+- **Single-node measurements of the first fleet:** [`results/README.md`](results/README.md)
+- **Related work:** [`reference/README.md`](reference/README.md)
+
+## Repository
+
+```
+Phase1/      measurement study on one machine: report, harness, results (layout below)
+Phase2/      RO-S: router, simulator, frozen data, raw logs of every run, final report
+results/     per-node endpoint measurements and first router baselines (start of Phase 2)
+reference/   related work and usable benchmarks
+```
 
 ## Team
 
@@ -17,7 +34,7 @@ Option 3. We route text and image requests for [Qwen3.5](https://huggingface.co/
 | Mengyao Ma | mem032@ucsd.edu |
 | Zavier Zhao | zhz214@ucsd.edu |
 
-## Repository layout
+## Phase 1 layout
 
 ```
 reference/                 # related work and usable benchmarks
@@ -56,7 +73,7 @@ Phase1/run_all.sh
 | `compare_theory.py` | Compares those estimates with the measurements; writes `results/theory.md` |
 | `report_tables.py` | Writes the report's Appendix B tables (`report/tables/`) from `results/summary/` |
 
-## Building the report
+## Building the Phase 1 report
 
 ```bash
 cd Phase1/report

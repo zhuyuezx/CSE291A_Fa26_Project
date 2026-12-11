@@ -1,0 +1,104 @@
+{
+  "plan_sha256": "5a3352be30d13588a8f978a58030c2cf3182ee6176619eebd7a5bf166c4a773e",
+  "models_sha256": "9ace6d50be04774cba210b7f9717c1a0a8ca3a9752341f0ab8b297826478f2f6",
+  "capability_sha256": "8dad763b722e0bc71aaff79a2e67436f61e4148cb96e46dfe127637998e4570a",
+  "ep_bundle_sha256": "cd651a7a86bb81a2c1a0833401b4ac9605d70c765c48dc3fd93cb772115ff25e",
+  "anchors_sha256": [
+    "59aebd6e3a2b808ea7d38b488ec5431e56e5b74b8c7ae2b1c860d2773e03ba99",
+    "625cd56b7cd6a52d8dffef0b7ee8eef0d2ca15e9726687b5f14ec444e1750486",
+    "80c148ffa096ed54e366f042444beabddabe566a6beaaf134929312f851c1257",
+    "ad20a27c97a4e8c3d61b4816220f1960cb61091e7eb9e7d34313e4054f8a63a3",
+    "b3c41d04db46fd80f701c2bd29a59b620ad57ad3f2396051b50a4aca4ed3e56d"
+  ],
+  "endpoints": {
+    "C1": "http://172.31.61.18:8080",
+    "C2": "http://172.31.41.144:8080",
+    "C3": "http://172.31.55.63:8080",
+    "T4": "http://172.31.11.54:8080",
+    "L4A": "http://172.31.56.6:8080",
+    "L4B": "http://172.31.48.197:8080"
+  },
+  "deadline": 25.0,
+  "timeout": 5400.0,
+  "max_inflight": 256,
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "templates_sha256": {
+    "C1": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "C2": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "C3": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "T4": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "L4A": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "L4B": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025"
+  },
+  "deployment": {
+    "C1": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "C2": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "C3": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "T4": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "L4A": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "L4B": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    }
+  },
+  "hardware": {
+    "C1": {
+      "prefill_tps": 90.03990020105248,
+      "decode_tps": 22.03021096447995,
+      "health_rtt_s": 0.0012747859946102835
+    },
+    "C2": {
+      "prefill_tps": 142.88163580616092,
+      "decode_tps": 10.260766028891112,
+      "health_rtt_s": 0.002163787001336459
+    },
+    "C3": {
+      "prefill_tps": 100.30321483686626,
+      "decode_tps": 28.883486039731864,
+      "health_rtt_s": 0.0013403620032477193
+    },
+    "T4": {
+      "prefill_tps": 3308.416403506015,
+      "decode_tps": 118.06377710326164,
+      "health_rtt_s": 0.002146201964933425
+    },
+    "L4A": {
+      "prefill_tps": 875.0973702590835,
+      "decode_tps": 15.251312507060268,
+      "health_rtt_s": 0.0014087290037423372
+    },
+    "L4B": {
+      "prefill_tps": 879.4167812815306,
+      "decode_tps": 15.591066732606933,
+      "health_rtt_s": 0.001535571995191276
+    }
+  },
+  "churn": []
+}

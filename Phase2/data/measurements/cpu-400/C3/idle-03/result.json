@@ -1,0 +1,201 @@
+{
+  "ids": [
+    "dgslibisey/MuSiQue:2hop__589264_150107",
+    "google/IFEval:2398",
+    "madrylab/gsm8k-platinum:154c93588406",
+    "abisee/cnn_dailymail:1775f8821d8b1fb7b1781e754e8666facf808981",
+    "dgslibisey/MuSiQue:2hop__587048_621800",
+    "mmlu-redux-2.0:sociology:406aa4e02e",
+    "allenai/WildChat-1M:e2c64c3964d7ea1f54951ae87641b484",
+    "dgslibisey/MuSiQue:2hop__72118_83769"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__589264_150107",
+      "worker": "C3",
+      "latency_s": 21.31916844600346,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        17.656462984565,
+        2.2157990178873206,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 4
+    },
+    {
+      "workload": "google/IFEval:2398",
+      "worker": "C3",
+      "latency_s": 4.627634723990923,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.24924425444049972,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 127
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:154c93588406",
+      "worker": "C3",
+      "latency_s": 14.628735685982974,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.9570979370515189,
+        17.726392143098565,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 398
+    },
+    {
+      "workload": "abisee/cnn_dailymail:1775f8821d8b1fb7b1781e754e8666facf808981",
+      "worker": "C3",
+      "latency_s": 14.036236438027117,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        7.806330049076451,
+        8.863196071549282,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 166
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__587048_621800",
+      "worker": "C3",
+      "latency_s": 34.52940780197969,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        26.01113039341055,
+        2.2157990178873206,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 5
+    },
+    {
+      "workload": "mmlu-redux-2.0:sociology:406aa4e02e",
+      "worker": "C3",
+      "latency_s": 0.8356385870138183,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7277932229662591,
+        0.2769748772359151,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "allenai/WildChat-1M:e2c64c3964d7ea1f54951ae87641b484",
+      "worker": "C3",
+      "latency_s": 35.967992198013235,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.1694860930195398,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:2hop__72118_83769",
+      "worker": "C3",
+      "latency_s": 49.96526519898907,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        33.63800457928984,
+        2.2157990178873206,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 3
+    }
+  ]
+}

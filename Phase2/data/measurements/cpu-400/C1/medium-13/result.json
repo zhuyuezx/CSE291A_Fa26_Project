@@ -1,0 +1,265 @@
+{
+  "ids": [
+    "google/IFEval:2143",
+    "platinum-bench/squad:572f5875947a6a140053c89a",
+    "gorilla-llm/BFCL_v3_simple:simple_1",
+    "openai/openai_humaneval:HumanEval/162",
+    "mmlu-redux-2.0:jurisprudence:e9d4b6561a",
+    "openai/openai_humaneval:HumanEval/22",
+    "abisee/cnn_dailymail:0c33a643e2720c77749972bdb13fac4fe6997bcd",
+    "HuggingFaceH4/MATH-500:test/prealgebra/1297.json"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    5.118474404005139,
+    10.236948808010277,
+    15.355423212015417
+  ],
+  "observations": [
+    {
+      "workload": "google/IFEval:2143",
+      "worker": "C1",
+      "latency_s": 5.89814452099381,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.5108846177892843,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 119
+    },
+    {
+      "workload": "platinum-bench/squad:572f5875947a6a140053c89a",
+      "worker": "C1",
+      "latency_s": 9.463596657005837,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2143",
+          "elapsed": 0.0018538889999035746,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.276768405365289,
+        2.9051015491040624,
+        0.0,
+        0.0,
+        0.5090307287893807,
+        46.481624785665,
+        0.0,
+        0.0018538889999035746,
+        1.0
+      ],
+      "output_tokens": 30
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_1",
+      "worker": "C1",
+      "latency_s": 12.06803558699903,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2143",
+          "elapsed": 0.0028371670050546527,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "platinum-bench/squad:572f5875947a6a140053c89a"
+        ]
+      },
+      "features": [
+        1.0,
+        1.7658837875760045,
+        11.62040619641625,
+        2.276768405365289,
+        2.9051015491040624,
+        0.5080474507842296,
+        46.481624785665,
+        1.0,
+        0.0028371670050546527,
+        1.0
+      ],
+      "output_tokens": 18
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/162",
+      "worker": "C1",
+      "latency_s": 18.41079857799923,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2143",
+          "elapsed": 0.007361119001870975,
+          "processed": 0,
+          "total": 58,
+          "decoded": 0
+        },
+        "waiting": [
+          "platinum-bench/squad:572f5875947a6a140053c89a",
+          "gorilla-llm/BFCL_v3_simple:simple_1"
+        ]
+      },
+      "features": [
+        1.0,
+        1.143937296354267,
+        23.2408123928325,
+        4.0426521929412935,
+        14.525507745520311,
+        0.5108846177892843,
+        46.481624785665,
+        2.0,
+        0.007361119001870975,
+        1.0
+      ],
+      "output_tokens": 116
+    },
+    {
+      "workload": "mmlu-redux-2.0:jurisprudence:e9d4b6561a",
+      "worker": "C1",
+      "latency_s": 19.682977488992037,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2143",
+          "elapsed": 0.00770145800197497,
+          "processed": 0,
+          "total": 58,
+          "decoded": 0
+        },
+        "waiting": [
+          "platinum-bench/squad:572f5875947a6a140053c89a",
+          "gorilla-llm/BFCL_v3_simple:simple_1",
+          "openai/openai_humaneval:HumanEval/162"
+        ]
+      },
+      "features": [
+        1.0,
+        1.243892982443475,
+        0.3631376936380078,
+        5.18658948929556,
+        37.76632013835281,
+        0.5108846177892843,
+        46.481624785665,
+        3.0,
+        0.00770145800197497,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/22",
+      "worker": "C1",
+      "latency_s": 20.780076905997703,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:2143",
+          "elapsed": 5.117961279989686,
+          "processed": 58,
+          "total": 58,
+          "decoded": 101
+        },
+        "waiting": [
+          "platinum-bench/squad:572f5875947a6a140053c89a",
+          "gorilla-llm/BFCL_v3_simple:simple_1",
+          "openai/openai_humaneval:HumanEval/162",
+          "mmlu-redux-2.0:jurisprudence:e9d4b6561a"
+        ]
+      },
+      "features": [
+        1.0,
+        1.210574420413739,
+        23.2408123928325,
+        6.430482471739036,
+        38.12945783199082,
+        0.0,
+        41.89701140348515,
+        4.0,
+        5.117961279989686,
+        1.0
+      ],
+      "output_tokens": 112
+    },
+    {
+      "workload": "abisee/cnn_dailymail:0c33a643e2720c77749972bdb13fac4fe6997bcd",
+      "worker": "C1",
+      "latency_s": 33.79099701199448,
+      "state": {
+        "active": {
+          "workload": "gorilla-llm/BFCL_v3_simple:simple_1",
+          "elapsed": 0.770633281004848,
+          "processed": 0,
+          "total": 171,
+          "decoded": 0
+        },
+        "waiting": [
+          "openai/openai_humaneval:HumanEval/162",
+          "mmlu-redux-2.0:jurisprudence:e9d4b6561a",
+          "openai/openai_humaneval:HumanEval/22"
+        ]
+      },
+      "features": [
+        1.0,
+        11.717027647123803,
+        11.62040619641625,
+        3.598404699211481,
+        46.84476247930301,
+        1.7658837875760045,
+        11.62040619641625,
+        3.0,
+        0.770633281004848,
+        1.0
+      ],
+      "output_tokens": 117
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/prealgebra/1297.json",
+      "worker": "C1",
+      "latency_s": 63.49275628000032,
+      "state": {
+        "active": {
+          "workload": "openai/openai_humaneval:HumanEval/162",
+          "elapsed": 3.2795937009796035,
+          "processed": 114,
+          "total": 114,
+          "decoded": 48
+        },
+        "waiting": [
+          "mmlu-redux-2.0:jurisprudence:e9d4b6561a",
+          "openai/openai_humaneval:HumanEval/22",
+          "abisee/cnn_dailymail:0c33a643e2720c77749972bdb13fac4fe6997bcd"
+        ]
+      },
+      "features": [
+        1.0,
+        0.9662382988623421,
+        46.481624785665,
+        14.171495049981019,
+        35.22435628288676,
+        0.0,
+        21.061986231004454,
+        3.0,
+        3.2795937009796035,
+        1.0
+      ],
+      "output_tokens": 736
+    }
+  ]
+}

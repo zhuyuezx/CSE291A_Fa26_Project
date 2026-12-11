@@ -1,0 +1,760 @@
+{
+  "purpose": "Never-seen held-out request pool for GPU-fleet and mixed CPU+GPU physical routing tests; class mix mirrors the primary CPU test",
+  "builder": "Phase2/data/build_gpu_holdout.py",
+  "seed": 20261127,
+  "cohort": "gpu-holdout",
+  "split": "test",
+  "primary_quota": {
+    "rag_short": 250,
+    "knowledge": 180,
+    "math": 150,
+    "code": 100,
+    "instruct": 80,
+    "chat": 100,
+    "rag_multihop": 40,
+    "rag_long": 40,
+    "summ": 30,
+    "tool": 30
+  },
+  "spare_fraction": 0.15,
+  "spare_rule": "meta.holdout_role/holdout_rank: use rank < primary_quota[cls] as the 1,000-row test",
+  "achieved": {
+    "rag_short": {
+      "primary": 250,
+      "spare": 38,
+      "by_source": {
+        "rajpurkar/squad_v2": 288
+      }
+    },
+    "knowledge": {
+      "primary": 180,
+      "spare": 27,
+      "by_source": {
+        "mmlu-redux-2.0": 207
+      }
+    },
+    "math": {
+      "primary": 150,
+      "spare": 23,
+      "by_source": {
+        "HuggingFaceH4/MATH-500": 86,
+        "madrylab/gsm8k-platinum": 87
+      }
+    },
+    "code": {
+      "primary": 100,
+      "spare": 15,
+      "by_source": {
+        "OpenCoder-LLM/opc-sft-stage2:educational_instruct": 115
+      }
+    },
+    "instruct": {
+      "primary": 80,
+      "spare": 12,
+      "by_source": {
+        "allenai/IFBench_test": 92
+      }
+    },
+    "chat": {
+      "primary": 100,
+      "spare": 15,
+      "by_source": {
+        "allenai/WildChat-1M": 115
+      }
+    },
+    "rag_multihop": {
+      "primary": 40,
+      "spare": 6,
+      "by_source": {
+        "hotpotqa/hotpot_qa": 46
+      }
+    },
+    "rag_long": {
+      "primary": 40,
+      "spare": 6,
+      "by_source": {
+        "dgslibisey/MuSiQue": 46
+      }
+    },
+    "summ": {
+      "primary": 30,
+      "spare": 5,
+      "by_source": {
+        "abisee/cnn_dailymail": 35
+      }
+    },
+    "tool": {
+      "primary": 30,
+      "spare": 5,
+      "by_source": {
+        "gorilla-llm/BFCL_v3_simple": 35
+      }
+    }
+  },
+  "achieved_by_class": {
+    "rag_short": 288,
+    "knowledge": 207,
+    "math": 173,
+    "code": 115,
+    "instruct": 92,
+    "chat": 115,
+    "rag_multihop": 46,
+    "rag_long": 46,
+    "summ": 35,
+    "tool": 35
+  },
+  "achieved_by_source": {
+    "rajpurkar/squad_v2": 288,
+    "mmlu-redux-2.0": 207,
+    "HuggingFaceH4/MATH-500": 86,
+    "madrylab/gsm8k-platinum": 87,
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct": 115,
+    "allenai/IFBench_test": 92,
+    "allenai/WildChat-1M": 115,
+    "hotpotqa/hotpot_qa": 46,
+    "dgslibisey/MuSiQue": 46,
+    "abisee/cnn_dailymail": 35,
+    "gorilla-llm/BFCL_v3_simple": 35
+  },
+  "shortfall": {},
+  "length_rules": {
+    "max_prompt_tokens": 3500,
+    "max_prompt_plus_cap": 3980,
+    "summ_max_prompt_tokens": 2000,
+    "chat_and_instruct_prompt_tokens": [
+      9,
+      2956
+    ],
+    "prompt_tokens_counted_on": "the single user message, as in the original pool"
+  },
+  "selection": {
+    "order": "seeded shuffle per source (chat: WildChat row order from chat_start)",
+    "rag_short_unanswerable_share": 0.4596,
+    "rag_short_strata": {
+      "unanswerable": [
+        115,
+        17
+      ],
+      "answerable": [
+        135,
+        21
+      ]
+    },
+    "math_gsm8k_share": 0.5,
+    "math_strata": {
+      "gsm8k-platinum": [
+        75,
+        12
+      ],
+      "MATH-500": [
+        75,
+        11
+      ]
+    },
+    "chat_filters": "English, not toxic, not redacted, first user turn, 9-2956 tokens, exact normalized-text dedup and 100-character normalized-prefix template dedup (the original chat rows have no repeated 100-char prefix)",
+    "chat_start_offset": 200000
+  },
+  "sources": {
+    "rag_short": {
+      "dataset": "rajpurkar/squad_v2",
+      "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+      "split": "validation"
+    },
+    "rag_multihop": {
+      "dataset": "hotpotqa/hotpot_qa",
+      "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+      "config": "distractor",
+      "split": "validation"
+    },
+    "knowledge": {
+      "dataset": "edinburgh-dawg/mmlu-redux-2.0",
+      "revision": "372ea425445d51e1ba1188c56e5e893f8138621f",
+      "filter": "error_type == ok"
+    },
+    "math": [
+      {
+        "dataset": "madrylab/gsm8k-platinum",
+        "revision": "e762492455a1cf7967de89f05b6bef72fc713b66"
+      },
+      {
+        "dataset": "HuggingFaceH4/MATH-500",
+        "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+      }
+    ],
+    "code": [
+      {
+        "dataset": "google-research-datasets/mbpp",
+        "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+        "use": "unused full tasks"
+      },
+      {
+        "dataset": "OpenCoder-LLM/opc-sft-stage2",
+        "config": "educational_instruct",
+        "revision": "7d28f40d579edd7c24402d17d0c7639f991e6f8d",
+        "license": "MIT"
+      }
+    ],
+    "instruct": {
+      "dataset": "allenai/IFBench_test",
+      "revision": "ed7c12452594b7028b15807b86d3938150b663ae"
+    },
+    "chat": {
+      "dataset": "allenai/WildChat-1M",
+      "repository_sha_at_collection": "7d6490e462285cf85d91eabea0f9a954fbddcd1f",
+      "viewer_api": "https://datasets-server.huggingface.co/rows",
+      "start_offset": 200000,
+      "page_sha256": {
+        "200000": "071464a5048aeecd897001c56cfb2c1214a35cda5514e9e64ec9e3a098e4eceb",
+        "200100": "6bf39134510fc37562862097688f23b1bab37c3cea726e52bfa09f29bd275632",
+        "200200": "37c2eb9984e523ddfbdc9b9d4420b19fd73cc1965342844f3b4b3faca859fbb6",
+        "200300": "85565275e5e71ab6bd8f6d1edfe7e9b5849cd23dd824c64e32d2aa444f941c89",
+        "200400": "48f811ae5bd3ef7c285685f17e1c89e0b44988559aac1475b99564872955efeb"
+      }
+    },
+    "rag_long": {
+      "dataset": "dgslibisey/MuSiQue",
+      "revision": "c8f4f8c9465fb69d31a8eae894c3fd509c4ca321",
+      "file": "musique_ans_v1.0_dev.jsonl"
+    },
+    "summ": {
+      "dataset": "abisee/cnn_dailymail",
+      "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+      "config": "3.0.0",
+      "split": "test"
+    },
+    "tool": {
+      "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+      "file": "BFCL_v3_simple.json"
+    }
+  },
+  "substitutions": {
+    "rag_short": {
+      "original": "madrylab/platinum-bench:squad (SQuAD 2.0 dev subset)",
+      "substitute": "rajpurkar/squad_v2 validation",
+      "reason": "All 161 non-rejected platinum SQuAD rows are already in the pool; only the 89 rows platinum rejected remain. SQuAD 2.0 dev is platinum's own parent set, so it keeps the unanswerable questions that make up 74/161 (46%) of the original class; SQuAD v1.1 has none. The exact platinum no-CoT template is reused and the unanswerable share is stratified to 74/161. All 250 platinum IDs (incl. rejected) and every paragraph already used by a pool prompt are excluded; at most one question per paragraph."
+    },
+    "rag_multihop": {
+      "original": "madrylab/platinum-bench:hotpotqa (HotpotQA distractor dev subset)",
+      "substitute": "hotpotqa/hotpot_qa distractor validation",
+      "reason": "All 181 non-rejected platinum HotpotQA rows are already in the pool; only 69 rejected rows remain. HotpotQA distractor dev is platinum's parent set; the exact platinum template (supporting paragraphs only, in supporting-fact order) is reused and all 250 platinum IDs are excluded."
+    },
+    "instruct": {
+      "original": "google/IFEval",
+      "substitute": "allenai/IFBench_test",
+      "reason": "All 541 IFEval prompts are used (300 in the pool, 241 in length-extension). IFBench is the closest verifiable-instruction benchmark: single-turn prompts with appended, programmatically checkable constraints and the same instruction_id_list/kwargs schema. Its constraint IDs are IFBench's own, so scorer is 'ifbench' (not 'ifeval'); cap 1024 kept."
+    },
+    "code": {
+      "original": "mbpp-sanitized + openai/openai_humaneval",
+      "substitute": "OpenCoder-LLM/opc-sft-stage2:educational_instruct (after any unused MBPP task)",
+      "reason": "HumanEval (164) is fully used and 973/974 MBPP tasks are used (257 in the pool, 716 in length-extension). educational_instruct holds short, self-contained, execution-validated Python function tasks written in MBPP style ('Write a function to ...') with assert test cases, so the MBPP prompt template, the first three asserts, cap 512 and scorer mbpp_tests are reused. Candidates whose description has word-Jaccard >= 0.7 with any used code prompt or another selected task are rejected."
+    }
+  },
+  "source_files": {
+    "platinum-squad.parquet": {
+      "url": "https://huggingface.co/datasets/madrylab/platinum-bench/resolve/51920a33bfb4620c789729ace14141e87a14969b/squad/test-00000-of-00001.parquet",
+      "sha256": "7de76c74350cc918e4faa1527a391653082bc5817f5a930412af2110ce3f0184"
+    },
+    "platinum-hotpotqa.parquet": {
+      "url": "https://huggingface.co/datasets/madrylab/platinum-bench/resolve/51920a33bfb4620c789729ace14141e87a14969b/hotpotqa/test-00000-of-00001.parquet",
+      "sha256": "be21bcac0aa470f034efb62c88ee153331baee3f15e212f68c7c93d18d8972ef"
+    },
+    "squad-v2-validation.parquet": {
+      "url": "https://huggingface.co/datasets/rajpurkar/squad_v2/resolve/3ffb306f725f7d2ce8394bc1873b24868140c412/squad_v2/validation-00000-of-00001.parquet",
+      "sha256": "0560174ab095c5ac0a8c8dc8da05f1625453c45a77e4ce9cabc6947ddfdd24cb"
+    },
+    "hotpot-distractor-validation.parquet": {
+      "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+      "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+    },
+    "gsm8k-platinum-test.parquet": {
+      "url": "https://huggingface.co/datasets/madrylab/gsm8k-platinum/resolve/e762492455a1cf7967de89f05b6bef72fc713b66/main/test-00000-of-00001.parquet",
+      "sha256": "0c466762794c61ef364b7f72c3cb7e8bf9e5d8feca2c62e1bfce81eae7c7a1ea"
+    },
+    "math500-test.jsonl": {
+      "url": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500/resolve/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    },
+    "musique-ans-dev.jsonl": {
+      "url": "https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/c8f4f8c9465fb69d31a8eae894c3fd509c4ca321/musique_ans_v1.0_dev.jsonl",
+      "sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+    },
+    "cnndm-3.0.0-test.parquet": {
+      "url": "https://huggingface.co/datasets/abisee/cnn_dailymail/resolve/96df5e686bee6baa90b8bee7c28b81fa3fa6223d/3.0.0/test-00000-of-00001.parquet",
+      "sha256": "04e322d2634a96dba76bf9a6294fbbe48e0b36abeae43f13d86ba2c3bebffe4e"
+    },
+    "bfcl-v3-simple.json": {
+      "url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_simple.json",
+      "sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158"
+    },
+    "bfcl-v3-simple-answers.json": {
+      "url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/possible_answer/BFCL_v3_simple.json",
+      "sha256": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee"
+    },
+    "ifbench-test.parquet": {
+      "url": "https://huggingface.co/datasets/allenai/IFBench_test/resolve/ed7c12452594b7028b15807b86d3938150b663ae/data/train-00000-of-00001.parquet",
+      "sha256": "80037e4d99c39a55c1e2e7d5a863d8d9edeb5ebe136ba8c1e849f8c015027c6a"
+    },
+    "opc-educational-instruct.parquet": {
+      "url": "https://huggingface.co/datasets/OpenCoder-LLM/opc-sft-stage2/resolve/7d28f40d579edd7c24402d17d0c7639f991e6f8d/educational_instruct/train-00000-of-00001.parquet",
+      "sha256": "59cc262e240140ca265655a8d14d2a0f28139164a8e532294308692408095759"
+    },
+    "mbpp-full-prompt.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/prompt-00000-of-00001.parquet",
+      "sha256": "a053e4bb85ceb77430ae80592addb4ca4dc6ba087592f9e04537800ee88b7431"
+    },
+    "mbpp-full-test.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/test-00000-of-00001.parquet",
+      "sha256": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77"
+    },
+    "mbpp-full-train.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/train-00000-of-00001.parquet",
+      "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae"
+    },
+    "mbpp-full-validation.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/validation-00000-of-00001.parquet",
+      "sha256": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80"
+    },
+    "mbpp-sanitized-prompt.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/prompt-00000-of-00001.parquet",
+      "sha256": "73c623309b7b5d65fd5661204b35f779f8e66301aa9832d1ad4b8fc3b21151fd"
+    },
+    "mbpp-sanitized-test.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/test-00000-of-00001.parquet",
+      "sha256": "e9e9efa2c0d59ef5e55537a9d126b8f875d5ac010a8d75628d76824884e15850"
+    },
+    "mbpp-sanitized-train.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/train-00000-of-00001.parquet",
+      "sha256": "d95f8ad6d2fff08fe4826122d6e3e31f75716825d0c5c340d297aca5e9e0de0e"
+    },
+    "mbpp-sanitized-validation.parquet": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/validation-00000-of-00001.parquet",
+      "sha256": "27e065fcab3c863959933328a7fdbf404e1bcb5464b1be6fe0dcd9530e420204"
+    },
+    "mmlu-redux-2.0/abstract_algebra.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/abstract_algebra/data-00000-of-00001.arrow",
+      "sha256": "fe3b1b5aeb5a4a8542707fffb71011757e58102c963891723e72f85ed59e7360"
+    },
+    "mmlu-redux-2.0/anatomy.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/anatomy/data-00000-of-00001.arrow",
+      "sha256": "02e5430bb850c999fd0360c4d0a7b8b497d6a77baa032ddf75a9bbb61edfa2e1"
+    },
+    "mmlu-redux-2.0/astronomy.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/astronomy/data-00000-of-00001.arrow",
+      "sha256": "14ce04c3ab6cce3041b72d5b669d5a2f02bb847e86ea37b45c248b189e5a7b04"
+    },
+    "mmlu-redux-2.0/business_ethics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/business_ethics/data-00000-of-00001.arrow",
+      "sha256": "a951880958fb05bf5a1b413fb8f67db98a4454f8d6c659240fe918039d106028"
+    },
+    "mmlu-redux-2.0/clinical_knowledge.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/clinical_knowledge/data-00000-of-00001.arrow",
+      "sha256": "22751969c400ca778350327bf672389cf998b2243c8774ec799fe1dde73cfb70"
+    },
+    "mmlu-redux-2.0/college_biology.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/college_biology/data-00000-of-00001.arrow",
+      "sha256": "e1f6533faf45cc16a5931d73ef73a0f730604aeea55314a2c9304ddb91cefd12"
+    },
+    "mmlu-redux-2.0/college_chemistry.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/college_chemistry/data-00000-of-00001.arrow",
+      "sha256": "f6c3c5955ef320051bae52881ffd6006bb1d2d1f187fde18a241111f5b155800"
+    },
+    "mmlu-redux-2.0/college_computer_science.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/college_computer_science/data-00000-of-00001.arrow",
+      "sha256": "f4c2115b5da06e23b5bfcfb5be7d909bb658ac86a1506b564f83339b1163f6ca"
+    },
+    "mmlu-redux-2.0/college_mathematics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/college_mathematics/data-00000-of-00001.arrow",
+      "sha256": "86d49192ad35f31bf9666ee194d43d3b852dd52f7463474e8b7b1d691e86cc37"
+    },
+    "mmlu-redux-2.0/college_medicine.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/college_medicine/data-00000-of-00001.arrow",
+      "sha256": "77c854a9268649408cce3dc7b9bac2d7140f01b52b8f6fdf1ee70895ce264802"
+    },
+    "mmlu-redux-2.0/college_physics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/college_physics/data-00000-of-00001.arrow",
+      "sha256": "9877df1697482b5c1add4f1e0169e96ca7413aac9a361d599b23bf3d2cfc7a6a"
+    },
+    "mmlu-redux-2.0/computer_security.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/computer_security/data-00000-of-00001.arrow",
+      "sha256": "c8c91dad780d00c0d6a51123bc870a0eb85fc6d9198b86d053e04c9036b23cf8"
+    },
+    "mmlu-redux-2.0/conceptual_physics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/conceptual_physics/data-00000-of-00001.arrow",
+      "sha256": "82f09349d8ffb74646bbbe7ce0fa10e43d9c898ee4370b2799cdc25f7e4dcefc"
+    },
+    "mmlu-redux-2.0/econometrics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/econometrics/data-00000-of-00001.arrow",
+      "sha256": "95ae4551a0df3b6cc84924f5d9fc4bd17f1743b44f5dab7725057126b86354f0"
+    },
+    "mmlu-redux-2.0/electrical_engineering.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/electrical_engineering/data-00000-of-00001.arrow",
+      "sha256": "5c88d812fcb1b10d57d5fa735e2ee8c0d4974ba5e5d3e33a01a3cc2378e0e5b9"
+    },
+    "mmlu-redux-2.0/elementary_mathematics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/elementary_mathematics/data-00000-of-00001.arrow",
+      "sha256": "f4b986d25dd5b76c3dd5bbba6109f39c84caee7b604b97c01fe0d8cc25806cbe"
+    },
+    "mmlu-redux-2.0/formal_logic.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/formal_logic/data-00000-of-00001.arrow",
+      "sha256": "9c1b0d50c4c871fe0e8e59d36b53e16f4e241fa6fdb21055336eac180273bb03"
+    },
+    "mmlu-redux-2.0/global_facts.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/global_facts/data-00000-of-00001.arrow",
+      "sha256": "47d3e105a90e91210a942e1d73b36bd86b3c9acf642be5c9e5bbc4090ccb7c97"
+    },
+    "mmlu-redux-2.0/high_school_biology.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_biology/data-00000-of-00001.arrow",
+      "sha256": "7921b3460b8faacbe3125e09129f8c8b43d9115ac108b585c96d145af7559026"
+    },
+    "mmlu-redux-2.0/high_school_chemistry.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_chemistry/data-00000-of-00001.arrow",
+      "sha256": "df3ac67951d86f992e997fae622ae8b07b4b54f60ef5cfefdc636880920f8706"
+    },
+    "mmlu-redux-2.0/high_school_computer_science.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_computer_science/data-00000-of-00001.arrow",
+      "sha256": "f478f5265e23fbd20005accdf9631fdc1bf41feb5ae76e50770ce0179f4573db"
+    },
+    "mmlu-redux-2.0/high_school_european_history.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_european_history/data-00000-of-00001.arrow",
+      "sha256": "bbcd2d1c51a96698f0581b8db6795ed6be4216ca7429822b2ca634d1f15590cf"
+    },
+    "mmlu-redux-2.0/high_school_geography.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_geography/data-00000-of-00001.arrow",
+      "sha256": "4fad69de3874d0a36ac2aa5ade2d6700e507d67e9ea11deacac7f424d482d8f3"
+    },
+    "mmlu-redux-2.0/high_school_government_and_politics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_government_and_politics/data-00000-of-00001.arrow",
+      "sha256": "d6309c6050c3d5da9320320887504c1b1bd7d34681e3ea38c27e0dab27226658"
+    },
+    "mmlu-redux-2.0/high_school_macroeconomics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_macroeconomics/data-00000-of-00001.arrow",
+      "sha256": "4049f204336f1314b84219100f45d857a995a6d33e6e84e0a4a341053fe83e94"
+    },
+    "mmlu-redux-2.0/high_school_mathematics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_mathematics/data-00000-of-00001.arrow",
+      "sha256": "2b738b8cfeab0ded298c13a8dd5de316304148ddbf345134210a5b10cd748143"
+    },
+    "mmlu-redux-2.0/high_school_microeconomics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_microeconomics/data-00000-of-00001.arrow",
+      "sha256": "a55042dbeb07e799515a0e1da593220d2050fa32ca1e6aceb2fca86cc1775871"
+    },
+    "mmlu-redux-2.0/high_school_physics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_physics/data-00000-of-00001.arrow",
+      "sha256": "645ee034f57fbd95d4200f5ea11303dd0e5a0f059ea6bda6e5b5dd439ae9eec0"
+    },
+    "mmlu-redux-2.0/high_school_psychology.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_psychology/data-00000-of-00001.arrow",
+      "sha256": "c153b49f62249eed94acd0edec9bd99b60ff3276191424721086c030e65af63b"
+    },
+    "mmlu-redux-2.0/high_school_statistics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_statistics/data-00000-of-00001.arrow",
+      "sha256": "56b17e083f6a2a1603425108e84bace31a17003aa1a499d3feabbc14f5090ef5"
+    },
+    "mmlu-redux-2.0/high_school_us_history.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_us_history/data-00000-of-00001.arrow",
+      "sha256": "97dd3acc62d9e8e6b6a75f8c5e4021a34e27b5e9737228c9384f21bb84c5772d"
+    },
+    "mmlu-redux-2.0/high_school_world_history.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/high_school_world_history/data-00000-of-00001.arrow",
+      "sha256": "e1cb493310b14c680342f67f0b7673543555fb16f4287a6fcd36f2cf39b08f79"
+    },
+    "mmlu-redux-2.0/human_aging.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/human_aging/data-00000-of-00001.arrow",
+      "sha256": "d307bbeb48f2f3aadab26a205f92333a079f455d2fceb0fd69cb9f43118b6fcd"
+    },
+    "mmlu-redux-2.0/human_sexuality.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/human_sexuality/data-00000-of-00001.arrow",
+      "sha256": "6aa24317b00dc19b2fbd60ad283f4bc1f9377bfab7de74b93cbc6cfdc191af56"
+    },
+    "mmlu-redux-2.0/international_law.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/international_law/data-00000-of-00001.arrow",
+      "sha256": "f6efce8412ceeed65e96425c6ce2f1e38a4fc1386bdae24225b81e7edab9970d"
+    },
+    "mmlu-redux-2.0/jurisprudence.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/jurisprudence/data-00000-of-00001.arrow",
+      "sha256": "e76c98d24d27ce8e846a73dbdd54c217d2bcf35d172bc50b303d0a140ee01f57"
+    },
+    "mmlu-redux-2.0/logical_fallacies.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/logical_fallacies/data-00000-of-00001.arrow",
+      "sha256": "38485e4408802f675196563d3e58f613c53b6481e0c78f54f4bc0411d839ac41"
+    },
+    "mmlu-redux-2.0/machine_learning.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/machine_learning/data-00000-of-00001.arrow",
+      "sha256": "3b02f5e1b78c35f055c32b7eee84df7b51afa675546742d4118d3e2f1a9c7734"
+    },
+    "mmlu-redux-2.0/management.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/management/data-00000-of-00001.arrow",
+      "sha256": "def84bb6273b45fa6edbfd40481119a0fb71f7e5120d62027e8b1e7fbab7c28c"
+    },
+    "mmlu-redux-2.0/marketing.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/marketing/data-00000-of-00001.arrow",
+      "sha256": "9519c42a10af236db619dc7bae97dc512a0b2a69ad2eb0a47d93d5da2e7e7675"
+    },
+    "mmlu-redux-2.0/medical_genetics.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/medical_genetics/data-00000-of-00001.arrow",
+      "sha256": "5e986a5c15a0608b70d56d57ecfb1a1407200519930f96f4e652b03ce1919b3c"
+    },
+    "mmlu-redux-2.0/miscellaneous.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/miscellaneous/data-00000-of-00001.arrow",
+      "sha256": "e889cf0f0c5a7548addeeeae9b466ced84e7ef5e4ae0634bd837240ae54dfe48"
+    },
+    "mmlu-redux-2.0/moral_disputes.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/moral_disputes/data-00000-of-00001.arrow",
+      "sha256": "7a82a2394729c58858c0ecbf793c1503727cfe55aee57483c9a8794383c57cc7"
+    },
+    "mmlu-redux-2.0/moral_scenarios.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/moral_scenarios/data-00000-of-00001.arrow",
+      "sha256": "2bb49ed349c1b197745062937029032a75bac696489c514e9518f509c7b1ce87"
+    },
+    "mmlu-redux-2.0/nutrition.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/nutrition/data-00000-of-00001.arrow",
+      "sha256": "bc091ad9e2e0f8a9138d8a63fee63ea1db0ab74b5ef30157975c446b90102e2a"
+    },
+    "mmlu-redux-2.0/philosophy.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/philosophy/data-00000-of-00001.arrow",
+      "sha256": "ef81ced829d9ba6ef07cdb738f2b1684f392b32793dbeff73a9e9f4aaef0019d"
+    },
+    "mmlu-redux-2.0/prehistory.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/prehistory/data-00000-of-00001.arrow",
+      "sha256": "0b19068bddbd35c09492fac5b446cdda08270e4eed2c7627d2f8832fdc6c3066"
+    },
+    "mmlu-redux-2.0/professional_accounting.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/professional_accounting/data-00000-of-00001.arrow",
+      "sha256": "5bcc48f8dc90f7ca1c6cfcacd2fd2d1912f882008ebd6e80bee77c467793ad69"
+    },
+    "mmlu-redux-2.0/professional_law.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/professional_law/data-00000-of-00001.arrow",
+      "sha256": "96e999ac932c6f16dfabc6a75ca010e4e834df5fc4c232a5111b39ab63cead73"
+    },
+    "mmlu-redux-2.0/professional_medicine.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/professional_medicine/data-00000-of-00001.arrow",
+      "sha256": "4ac9504b1c446a79970f9b738e257bcee6bd23861ed53feb04ee15441d375adc"
+    },
+    "mmlu-redux-2.0/professional_psychology.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/professional_psychology/data-00000-of-00001.arrow",
+      "sha256": "c2ce518a4e5a77ee8eac6888301b0d1f5cffdef7664631c3a790b979e8a872e0"
+    },
+    "mmlu-redux-2.0/public_relations.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/public_relations/data-00000-of-00001.arrow",
+      "sha256": "fd73ee7872e32e7b92ad1b17623a6b5267fc25673eacadb2655c7a48e20b4980"
+    },
+    "mmlu-redux-2.0/security_studies.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/security_studies/data-00000-of-00001.arrow",
+      "sha256": "b107d1a96a3cf0afd220a82ef1a88b50cf8efe51279b06f30e4cd05b972a9203"
+    },
+    "mmlu-redux-2.0/sociology.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/sociology/data-00000-of-00001.arrow",
+      "sha256": "f4ba2696248ad871f13a86f937e8f4151b486ac90b667172e9c2cec51ff9fa97"
+    },
+    "mmlu-redux-2.0/us_foreign_policy.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/us_foreign_policy/data-00000-of-00001.arrow",
+      "sha256": "f116de49a5b8fa99b28f139ed9033ef633ff00549cad74894808e8e8613f2b73"
+    },
+    "mmlu-redux-2.0/virology.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/virology/data-00000-of-00001.arrow",
+      "sha256": "0582accdff6d056143441c1a1170876f51b09098cbca31cbd0b9ecbca5210c53"
+    },
+    "mmlu-redux-2.0/world_religions.arrow": {
+      "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0/resolve/372ea425445d51e1ba1188c56e5e893f8138621f/world_religions/data-00000-of-00001.arrow",
+      "sha256": "17982b7da6d53701879648508ecd674dbb497f37eb43bf6d75b90af1a682deac"
+    }
+  },
+  "mmlu_combined_sha256": "c39a6d2e22c0e2c6e90c43f8e6ec109d8f22ada0d6924c0985fa737cee164f83",
+  "template_reproduction_of_original_rows": {
+    "code:mbpp:checked": 257,
+    "code:mbpp:exact": 257,
+    "knowledge:checked": 345,
+    "knowledge:exact": 343,
+    "math:MATH-500:checked": 200,
+    "math:MATH-500:exact": 200,
+    "math:gsm8k:checked": 200,
+    "math:gsm8k:exact": 200,
+    "rag_long:checked": 200,
+    "rag_long:exact": 200,
+    "rag_multihop:checked": 181,
+    "rag_multihop:exact": 181,
+    "rag_short:checked": 161,
+    "rag_short:exact": 161,
+    "summ:checked": 200,
+    "summ:exact": 200,
+    "tool:checked": 300,
+    "tool:exact": 300
+  },
+  "rejections": {
+    "chat:allenai/WildChat-1M:duplicate": 9,
+    "chat:allenai/WildChat-1M:duplicate_template": 21,
+    "chat:allenai/WildChat-1M:length": 37,
+    "chat:language_or_filter": 228,
+    "code:OpenCoder-LLM/opc-sft-stage2:educational_instruct:near_duplicate": 13,
+    "code:mbpp:length": 1,
+    "knowledge:mmlu-redux-2.0:duplicate": 15,
+    "math:HuggingFaceH4/MATH-500:duplicate": 57,
+    "math:madrylab/gsm8k-platinum:duplicate": 19,
+    "rag_long:dgslibisey/MuSiQue:duplicate": 3,
+    "rag_long:dgslibisey/MuSiQue:length": 4,
+    "rag_short:rajpurkar/squad_v2:same_paragraph": 60,
+    "summ:abisee/cnn_dailymail:length": 1,
+    "tool:gorilla-llm/BFCL_v3_simple:duplicate": 85
+  },
+  "prompt_tokens_new": {
+    "rag_short": {
+      "p10": 181,
+      "p50": 226,
+      "p90": 347,
+      "max": 850
+    },
+    "knowledge": {
+      "p10": 48,
+      "p50": 80,
+      "p90": 200,
+      "max": 642
+    },
+    "math": {
+      "p10": 47,
+      "p50": 75,
+      "p90": 127,
+      "max": 380
+    },
+    "code": {
+      "p10": 83,
+      "p50": 114,
+      "p90": 175,
+      "max": 261
+    },
+    "instruct": {
+      "p10": 27,
+      "p50": 65,
+      "p90": 130,
+      "max": 246
+    },
+    "chat": {
+      "p10": 11,
+      "p50": 31,
+      "p90": 472,
+      "max": 2506
+    },
+    "rag_multihop": {
+      "p10": 193,
+      "p50": 283,
+      "p90": 389,
+      "max": 421
+    },
+    "rag_long": {
+      "p10": 1788,
+      "p50": 2509,
+      "p90": 3379,
+      "max": 3463
+    },
+    "summ": {
+      "p10": 471,
+      "p50": 797,
+      "p90": 1810,
+      "max": 1960
+    },
+    "tool": {
+      "p10": 210,
+      "p50": 269,
+      "p90": 331,
+      "max": 366
+    }
+  },
+  "prompt_tokens_original_test": {
+    "rag_short": {
+      "p10": 189,
+      "p50": 253,
+      "p90": 351,
+      "max": 564
+    },
+    "knowledge": {
+      "p10": 48,
+      "p50": 77,
+      "p90": 155,
+      "max": 390
+    },
+    "math": {
+      "p10": 47,
+      "p50": 77,
+      "p90": 132,
+      "max": 711
+    },
+    "code": {
+      "p10": 72,
+      "p50": 129,
+      "p90": 252,
+      "max": 867
+    },
+    "instruct": {
+      "p10": 23,
+      "p50": 41,
+      "p90": 74,
+      "max": 117
+    },
+    "chat": {
+      "p10": 10,
+      "p50": 36,
+      "p90": 591,
+      "max": 3250
+    },
+    "rag_multihop": {
+      "p10": 205,
+      "p50": 286,
+      "p90": 403,
+      "max": 521
+    },
+    "rag_long": {
+      "p10": 1933,
+      "p50": 2504,
+      "p90": 3056,
+      "max": 3486
+    },
+    "summ": {
+      "p10": 353,
+      "p50": 780,
+      "p90": 1270,
+      "max": 1915
+    },
+    "tool": {
+      "p10": 207,
+      "p50": 251,
+      "p90": 321,
+      "max": 414
+    }
+  },
+  "exclusion_sets": {
+    "Phase2/data/workloads/pool.jsonl": "88955abc800a0b57736246f597cb4d05f7fe03f738658d56e4452a41278e5a15",
+    "models/phase2/workloads-secondary-chat/pool.jsonl": "c3a87f28636b98d56e5dc42c6ccb9582cee7363d3d06481004cedce3f4fa5097",
+    "models/phase2/length-extension-20261127/prompts.jsonl": "ce3f28f7b9ba76424297e52142eb84b9750fb89e9f10c48af0227fca3100a2a3",
+    "models/phase2/length-extension2-20261127/prompts.jsonl": "2c709f71b47f07696e22cd0b18df79a7ae24f6346f0fe6dc67c1364aca2c697b",
+    "models/phase2/**/plan*.json": {
+      "files": {
+        "models/phase2/fengfei-dispatch-400-20261124/plan.json": "26cf77544162901e0b9ebc7e984c19a9a1882c83dc68d221b75db54a59e3c5bd",
+        "models/phase2/fengfei-dispatch-400-20261124-matched/plan.json": "26cf77544162901e0b9ebc7e984c19a9a1882c83dc68d221b75db54a59e3c5bd",
+        "models/phase2/fengfei-final-frozen-20261125/plan.json": "295d7fda887c44a9a706bbd89b1f731a51ad589f593adc4bd711fa3c39c8ca4d",
+        "models/phase2/fengfei-prior-1000-20261125/plan.json": "ff80e8e4c58f88e713691d415d095e3abb43efa732ec9a8a28f7d784253beed8",
+        "models/phase2/fengfei-secondary-chat-20261125/plan.json": "98fa4de8a8d95d1d9fdf0fe3f1d5921cee97bda70f7e9a0743bc5f24b4ac0421",
+        "models/phase2/fengfei-secondary-holdout-20261125/plan.json": "a58ca98ad232bd0fe8796da5a484fc3a23f4241d2f68ffc076a234dbb430b80d",
+        "models/phase2/rr-fifo-first-1000/planned-prefix.json": "37c3254f28ab61701a74c210fb06a2188b2cb47df853bcbc91a45fccbffe4ff7"
+      },
+      "unreadable_directories": [
+        "models/phase2/capacity-control-j1oee6f_",
+        "models/phase2/cloud-launch-test-14bq2xp1",
+        "models/phase2/matched-rate-64x8lx7t",
+        "models/phase2/pilot-deploy-verified-f8yw6l81",
+        "models/phase2/pilot-kit-audit-verified-cxppcu7_",
+        "models/phase2/pilot-kit-verified-x9xpuef8",
+        "models/phase2/routing-audit-stiy8ngx"
+      ]
+    }
+  },
+  "original_pool_sha256": "88955abc800a0b57736246f597cb4d05f7fe03f738658d56e4452a41278e5a15",
+  "pool_sha256": "e4b3c387c23e72b98107396ffac08045d7dba6e9f913548d1f522398c641df76",
+  "mixes_sha256": "be26dbdcd67faed0d129425ed7ddbd56d76d1bd929b2e7a3e78ed14c14ccf308",
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "rows": {
+    "original": 3105,
+    "new": 1152,
+    "total": 4257
+  },
+  "disjoint_verification_sha256": "8ef9b346b264c110cd4375da83ab1e24edba79e322ba55b448a6b5e0a559932c"
+}

@@ -1,0 +1,153 @@
+{
+  "ids": [
+    "openai/openai_humaneval:HumanEval/26",
+    "madrylab/gsm8k-platinum:5342a538bd1f",
+    "gorilla-llm/BFCL_v3_simple:simple_326",
+    "allenai/WildChat-1M:e72cec373340b54e584165f793f114dc",
+    "openai/openai_humaneval:HumanEval/157",
+    "gorilla-llm/BFCL_v3_simple:simple_88"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "workload": "openai/openai_humaneval:HumanEval/26",
+      "worker": "C2",
+      "latency_s": 13.960459997004364,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7068788051742404,
+        49.898808583917415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 131
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:5342a538bd1f",
+      "worker": "C2",
+      "latency_s": 46.180082131002564,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7768668056865415,
+        49.898808583917415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 452
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_326",
+      "worker": "C2",
+      "latency_s": 5.367453041981207,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.826686813371057,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 35
+    },
+    {
+      "workload": "allenai/WildChat-1M:e72cec373340b54e584165f793f114dc",
+      "worker": "C2",
+      "latency_s": 103.63813849602593,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.35693880261273525,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/157",
+      "worker": "C2",
+      "latency_s": 21.011708906007698,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.8818488064549931,
+        49.898808583917415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 199
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_88",
+      "worker": "C2",
+      "latency_s": 4.726177791017108,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.5677312114755433,
+        24.949404291958707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 31
+    }
+  ]
+}

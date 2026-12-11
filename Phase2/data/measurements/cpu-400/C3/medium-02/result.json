@@ -1,0 +1,270 @@
+{
+  "ids": [
+    "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+    "allenai/WildChat-1M:9e9b6563c56e1f0be4fe2815391c070e",
+    "google/IFEval:3150",
+    "abisee/cnn_dailymail:5315e98b3e55382430bc11901a308a5a3721f50d",
+    "gorilla-llm/BFCL_v3_simple:simple_294",
+    "allenai/WildChat-1M:0d389ad8cdaef73c7a6b11866085543a",
+    "HuggingFaceH4/MATH-500:test/precalculus/826.json",
+    "mbpp-sanitized:230"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    4.138793900597294,
+    8.277587801194588,
+    12.416381701791883
+  ],
+  "observations": [
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+      "worker": "C3",
+      "latency_s": 21.08782559298561,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.46857919834813944,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 596
+    },
+    {
+      "workload": "google/IFEval:3150",
+      "worker": "C3",
+      "latency_s": 24.236674900981598,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+          "elapsed": 0.0015863310254644603,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.30906287550621964,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.466992867322675,
+        35.45278428619713,
+        0.0,
+        0.0015863310254644603,
+        1.0
+      ],
+      "output_tokens": 81
+    },
+    {
+      "workload": "allenai/WildChat-1M:9e9b6563c56e1f0be4fe2815391c070e",
+      "worker": "C3",
+      "latency_s": 35.365382150019286,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+          "elapsed": 0.002360421000048518,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3150"
+        ]
+      },
+      "features": [
+        1.0,
+        0.12960701230905985,
+        35.45278428619713,
+        0.30906287550621964,
+        35.45278428619713,
+        0.4662187773480909,
+        35.45278428619713,
+        1.0,
+        0.002360421000048518,
+        1.0
+      ],
+      "output_tokens": 319
+    },
+    {
+      "workload": "abisee/cnn_dailymail:5315e98b3e55382430bc11901a308a5a3721f50d",
+      "worker": "C3",
+      "latency_s": 50.68263210298028,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+          "elapsed": 0.002856352017261088,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3150",
+          "allenai/WildChat-1M:9e9b6563c56e1f0be4fe2815391c070e"
+        ]
+      },
+      "features": [
+        1.0,
+        9.74046546353473,
+        8.863196071549282,
+        0.4386698878152795,
+        70.90556857239426,
+        0.46572284633087835,
+        35.45278428619713,
+        2.0,
+        0.002856352017261088,
+        1.0
+      ],
+      "output_tokens": 137
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_294",
+      "worker": "C3",
+      "latency_s": 54.30581431699102,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+          "elapsed": 0.0031426650239154696,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3150",
+          "allenai/WildChat-1M:9e9b6563c56e1f0be4fe2815391c070e",
+          "abisee/cnn_dailymail:5315e98b3e55382430bc11901a308a5a3721f50d"
+        ]
+      },
+      "features": [
+        1.0,
+        2.4425936935168973,
+        8.863196071549282,
+        10.179135351350007,
+        79.76876464394354,
+        0.46543653332422397,
+        35.45278428619713,
+        3.0,
+        0.0031426650239154696,
+        1.0
+      ],
+      "output_tokens": 37
+    },
+    {
+      "workload": "allenai/WildChat-1M:0d389ad8cdaef73c7a6b11866085543a",
+      "worker": "C3",
+      "latency_s": 86.5968841649883,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+          "elapsed": 4.133594792016083,
+          "processed": 59,
+          "total": 59,
+          "decoded": 106
+        },
+        "waiting": [
+          "google/IFEval:3150",
+          "allenai/WildChat-1M:9e9b6563c56e1f0be4fe2815391c070e",
+          "abisee/cnn_dailymail:5315e98b3e55382430bc11901a308a5a3721f50d",
+          "gorilla-llm/BFCL_v3_simple:simple_294"
+        ]
+      },
+      "features": [
+        1.0,
+        0.5981862106571993,
+        35.45278428619713,
+        12.621729044866905,
+        88.63196071549282,
+        0.0,
+        31.782867162821255,
+        4.0,
+        4.133594792016083,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/precalculus/826.json",
+      "worker": "C3",
+      "latency_s": 119.35084312301478,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+          "elapsed": 8.276043855003081,
+          "processed": 59,
+          "total": 59,
+          "decoded": 227
+        },
+        "waiting": [
+          "google/IFEval:3150",
+          "allenai/WildChat-1M:9e9b6563c56e1f0be4fe2815391c070e",
+          "abisee/cnn_dailymail:5315e98b3e55382430bc11901a308a5a3721f50d",
+          "gorilla-llm/BFCL_v3_simple:simple_294",
+          "allenai/WildChat-1M:0d389ad8cdaef73c7a6b11866085543a"
+        ]
+      },
+      "features": [
+        1.0,
+        0.9371583966962789,
+        35.45278428619713,
+        13.219915255524105,
+        124.08474500168995,
+        0.0,
+        27.59362214462804,
+        5.0,
+        8.276043855003081,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "mbpp-sanitized:230",
+      "worker": "C3",
+      "latency_s": 116.9031557069975,
+      "state": {
+        "active": {
+          "workload": "HuggingFaceH4/MATH-500:test/number_theory/255.json",
+          "elapsed": 12.411236896004993,
+          "processed": 59,
+          "total": 59,
+          "decoded": 346
+        },
+        "waiting": [
+          "google/IFEval:3150",
+          "allenai/WildChat-1M:9e9b6563c56e1f0be4fe2815391c070e",
+          "abisee/cnn_dailymail:5315e98b3e55382430bc11901a308a5a3721f50d",
+          "gorilla-llm/BFCL_v3_simple:simple_294",
+          "allenai/WildChat-1M:0d389ad8cdaef73c7a6b11866085543a",
+          "HuggingFaceH4/MATH-500:test/precalculus/826.json"
+        ]
+      },
+      "features": [
+        1.0,
+        0.927188626518659,
+        17.726392143098565,
+        14.157073652220383,
+        159.53752928788708,
+        0.0,
+        23.473620845743802,
+        6.0,
+        12.411236896004993,
+        1.0
+      ],
+      "output_tokens": 22
+    }
+  ]
+}

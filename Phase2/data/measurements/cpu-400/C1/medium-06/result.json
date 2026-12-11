@@ -1,0 +1,267 @@
+{
+  "ids": [
+    "platinum-bench/hotpotqa:5a851b0d5542997175ce1f7f",
+    "google/IFEval:3506",
+    "gorilla-llm/BFCL_v3_simple:simple_356",
+    "allenai/WildChat-1M:59aedcb0c68f21c6ddfdce543a847cd8",
+    "allenai/WildChat-1M:0ddd2879a8ad2a2be3fe4397c2ad1d83",
+    "allenai/WildChat-1M:f0855dd0c8ce24aaa749ff6b5ba6c89c",
+    "allenai/WildChat-1M:762e29d3c0710273b2e47767973488fa",
+    "google/IFEval:3287"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    5.118474404005139,
+    10.236948808010277,
+    15.355423212015417
+  ],
+  "observations": [
+    {
+      "workload": "platinum-bench/hotpotqa:5a851b0d5542997175ce1f7f",
+      "worker": "C1",
+      "latency_s": 4.303123891004361,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.7880961622624951,
+        2.9051015491040624,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 56
+    },
+    {
+      "workload": "google/IFEval:3506",
+      "worker": "C1",
+      "latency_s": 17.917482430988457,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a851b0d5542997175ce1f7f",
+          "elapsed": 0.0019668950117193162,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.7885393013704172,
+        46.481624785665,
+        0.0,
+        0.0,
+        1.7861292672507758,
+        2.9051015491040624,
+        0.0,
+        0.0019668950117193162,
+        1.0
+      ],
+      "output_tokens": 282
+    },
+    {
+      "workload": "gorilla-llm/BFCL_v3_simple:simple_356",
+      "worker": "C1",
+      "latency_s": 22.467519992991583,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a851b0d5542997175ce1f7f",
+          "elapsed": 0.003336698020575568,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3506"
+        ]
+      },
+      "features": [
+        1.0,
+        3.0430953320492153,
+        11.62040619641625,
+        0.7885393013704172,
+        46.481624785665,
+        1.7847594642419196,
+        2.9051015491040624,
+        1.0,
+        0.003336698020575568,
+        1.0
+      ],
+      "output_tokens": 34
+    },
+    {
+      "workload": "allenai/WildChat-1M:59aedcb0c68f21c6ddfdce543a847cd8",
+      "worker": "C1",
+      "latency_s": 70.24661408900283,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a851b0d5542997175ce1f7f",
+          "elapsed": 0.007698030007304624,
+          "processed": 0,
+          "total": 173,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3506",
+          "gorilla-llm/BFCL_v3_simple:simple_356"
+        ]
+      },
+      "features": [
+        1.0,
+        0.3776103696703406,
+        46.481624785665,
+        3.8316346334196325,
+        58.102030982081246,
+        1.7880961622624951,
+        2.9051015491040624,
+        2.0,
+        0.007698030007304624,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:0ddd2879a8ad2a2be3fe4397c2ad1d83",
+      "worker": "C1",
+      "latency_s": 117.98379004999879,
+      "state": {
+        "active": {
+          "workload": "platinum-bench/hotpotqa:5a851b0d5542997175ce1f7f",
+          "elapsed": 0.007936783018521965,
+          "processed": 0,
+          "total": 173,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3506",
+          "gorilla-llm/BFCL_v3_simple:simple_356",
+          "allenai/WildChat-1M:59aedcb0c68f21c6ddfdce543a847cd8"
+        ]
+      },
+      "features": [
+        1.0,
+        0.3442918076406047,
+        46.481624785665,
+        4.209245003089973,
+        104.58365576774625,
+        1.7880961622624951,
+        2.9051015491040624,
+        3.0,
+        0.007936783018521965,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:f0855dd0c8ce24aaa749ff6b5ba6c89c",
+      "worker": "C1",
+      "latency_s": 161.29646887400304,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:3506",
+          "elapsed": 0.8105418290069792,
+          "processed": 0,
+          "total": 83,
+          "decoded": 0
+        },
+        "waiting": [
+          "gorilla-llm/BFCL_v3_simple:simple_356",
+          "allenai/WildChat-1M:59aedcb0c68f21c6ddfdce543a847cd8",
+          "allenai/WildChat-1M:0ddd2879a8ad2a2be3fe4397c2ad1d83"
+        ]
+      },
+      "features": [
+        1.0,
+        0.9773444862055874,
+        46.481624785665,
+        3.764997509360161,
+        104.58365576774625,
+        0.7885393013704172,
+        46.481624785665,
+        3.0,
+        0.8105418290069792,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "allenai/WildChat-1M:762e29d3c0710273b2e47767973488fa",
+      "worker": "C1",
+      "latency_s": 172.42983965700842,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:3506",
+          "elapsed": 5.929045822995249,
+          "processed": 83,
+          "total": 83,
+          "decoded": 112
+        },
+        "waiting": [
+          "gorilla-llm/BFCL_v3_simple:simple_356",
+          "allenai/WildChat-1M:59aedcb0c68f21c6ddfdce543a847cd8",
+          "allenai/WildChat-1M:0ddd2879a8ad2a2be3fe4397c2ad1d83",
+          "allenai/WildChat-1M:f0855dd0c8ce24aaa749ff6b5ba6c89c"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6774774279379641,
+        46.481624785665,
+        4.742341995565748,
+        151.06528055341124,
+        0.0,
+        41.39769707473289,
+        4.0,
+        5.929045822995249,
+        1.0
+      ],
+      "output_tokens": 343
+    },
+    {
+      "workload": "google/IFEval:3287",
+      "worker": "C1",
+      "latency_s": 190.48966595201637,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:3506",
+          "elapsed": 11.047484601993347,
+          "processed": 83,
+          "total": 83,
+          "decoded": 225
+        },
+        "waiting": [
+          "gorilla-llm/BFCL_v3_simple:simple_356",
+          "allenai/WildChat-1M:59aedcb0c68f21c6ddfdce543a847cd8",
+          "allenai/WildChat-1M:0ddd2879a8ad2a2be3fe4397c2ad1d83",
+          "allenai/WildChat-1M:f0855dd0c8ce24aaa749ff6b5ba6c89c",
+          "allenai/WildChat-1M:762e29d3c0710273b2e47767973488fa"
+        ]
+      },
+      "features": [
+        1.0,
+        0.5219908051325296,
+        46.481624785665,
+        5.4198194235037125,
+        197.54690533907623,
+        0.0,
+        36.26837715209603,
+        5.0,
+        11.047484601993347,
+        1.0
+      ],
+      "output_tokens": 497
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "ids": [
+    "google/IFEval:279",
+    "google/IFEval:1546",
+    "abisee/cnn_dailymail:6764bea1a546f024cc4faf37f7de0980ecd7341d",
+    "allenai/WildChat-1M:5936b901f0f0c138b9efdcfe0069a6ac",
+    "mbpp-sanitized:253",
+    "platinum-bench/squad:573098f38ab72b1400f9c5d5",
+    "allenai/WildChat-1M:6f3ab08be8f4f1bb8934e56e1024ee93",
+    "openai/openai_humaneval:HumanEval/117"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    8.805562717694961,
+    17.611125435389923,
+    26.416688153084884
+  ],
+  "observations": [
+    {
+      "workload": "google/IFEval:279",
+      "worker": "C2",
+      "latency_s": 3.4820773350074887,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.34294120251027504,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 30
+    },
+    {
+      "workload": "google/IFEval:1546",
+      "worker": "C2",
+      "latency_s": 107.06280319899088,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:279",
+          "elapsed": 0.003665058990009129,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.2869508021004342,
+        99.79761716783483,
+        0.0,
+        0.0,
+        0.3392761435202659,
+        99.79761716783483,
+        0.0,
+        0.003665058990009129,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "abisee/cnn_dailymail:6764bea1a546f024cc4faf37f7de0980ecd7341d",
+      "worker": "C2",
+      "latency_s": 126.54434907701216,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:279",
+          "elapsed": 0.007620370975928381,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:1546"
+        ]
+      },
+      "features": [
+        1.0,
+        3.9473232288937785,
+        24.949404291958707,
+        0.2869508021004342,
+        99.79761716783483,
+        0.33532083153434666,
+        99.79761716783483,
+        1.0,
+        0.007620370975928381,
+        1.0
+      ],
+      "output_tokens": 156
+    },
+    {
+      "workload": "allenai/WildChat-1M:5936b901f0f0c138b9efdcfe0069a6ac",
+      "worker": "C2",
+      "latency_s": 193.01000591099728,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:279",
+          "elapsed": 0.008293817983940244,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:1546",
+          "abisee/cnn_dailymail:6764bea1a546f024cc4faf37f7de0980ecd7341d"
+        ]
+      },
+      "features": [
+        1.0,
+        0.05599040040984083,
+        99.79761716783483,
+        4.234274030994213,
+        124.74702145979353,
+        0.3346473845263348,
+        99.79761716783483,
+        2.0,
+        0.008293817983940244,
+        1.0
+      ],
+      "output_tokens": 661
+    },
+    {
+      "workload": "mbpp-sanitized:253",
+      "worker": "C2",
+      "latency_s": 197.85544646001654,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:279",
+          "elapsed": 0.008489457977702841,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:1546",
+          "abisee/cnn_dailymail:6764bea1a546f024cc4faf37f7de0980ecd7341d",
+          "allenai/WildChat-1M:5936b901f0f0c138b9efdcfe0069a6ac"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6158944045082491,
+        49.898808583917415,
+        4.2902644314040534,
+        224.54463862762836,
+        0.3344517445325722,
+        99.79761716783483,
+        3.0,
+        0.008489457977702841,
+        1.0
+      ],
+      "output_tokens": 41
+    },
+    {
+      "workload": "platinum-bench/squad:573098f38ab72b1400f9c5d5",
+      "worker": "C2",
+      "latency_s": 191.4852403140103,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:1546",
+          "elapsed": 5.322645958978683,
+          "processed": 53,
+          "total": 53,
+          "decoded": 48
+        },
+        "waiting": [
+          "abisee/cnn_dailymail:6764bea1a546f024cc4faf37f7de0980ecd7341d",
+          "allenai/WildChat-1M:5936b901f0f0c138b9efdcfe0069a6ac",
+          "mbpp-sanitized:253"
+        ]
+      },
+      "features": [
+        1.0,
+        1.623721611885384,
+        6.237351072989677,
+        4.619208033811868,
+        174.64583004371093,
+        0.0,
+        95.11960386309256,
+        3.0,
+        5.322645958978683,
+        1.0
+      ],
+      "output_tokens": 8
+    },
+    {
+      "workload": "allenai/WildChat-1M:6f3ab08be8f4f1bb8934e56e1024ee93",
+      "worker": "C2",
+      "latency_s": 307.5193029300135,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:1546",
+          "elapsed": 14.130822401988553,
+          "processed": 53,
+          "total": 53,
+          "decoded": 137
+        },
+        "waiting": [
+          "abisee/cnn_dailymail:6764bea1a546f024cc4faf37f7de0980ecd7341d",
+          "allenai/WildChat-1M:5936b901f0f0c138b9efdcfe0069a6ac",
+          "mbpp-sanitized:253",
+          "platinum-bench/squad:573098f38ab72b1400f9c5d5"
+        ]
+      },
+      "features": [
+        1.0,
+        16.20222211859769,
+        99.79761716783483,
+        6.242929645697252,
+        180.88318111670063,
+        0.0,
+        86.4457875272163,
+        4.0,
+        14.130822401988553,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/117",
+      "worker": "C2",
+      "latency_s": 328.5208497720014,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:1546",
+          "elapsed": 22.933758478990057,
+          "processed": 53,
+          "total": 53,
+          "decoded": 225
+        },
+        "waiting": [
+          "abisee/cnn_dailymail:6764bea1a546f024cc4faf37f7de0980ecd7341d",
+          "allenai/WildChat-1M:5936b901f0f0c138b9efdcfe0069a6ac",
+          "mbpp-sanitized:253",
+          "platinum-bench/squad:573098f38ab72b1400f9c5d5",
+          "allenai/WildChat-1M:6f3ab08be8f4f1bb8934e56e1024ee93"
+        ]
+      },
+      "features": [
+        1.0,
+        1.420756410399711,
+        49.898808583917415,
+        22.44515176429494,
+        280.68079828453546,
+        0.0,
+        77.86942980185549,
+        5.0,
+        22.933758478990057,
+        1.0
+      ],
+      "output_tokens": 283
+    }
+  ]
+}

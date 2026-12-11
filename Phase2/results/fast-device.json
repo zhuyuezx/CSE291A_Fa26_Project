@@ -1,0 +1,251 @@
+{
+  "cpu_fixed": {
+    "label": "CPU fleet (C1, C2, C3), fixed",
+    "device": "C3",
+    "idle_share": 0.135,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "idle": {
+          "p95_s": 56.50192665142413,
+          "mean_s": 16.792234087515137,
+          "requests": 135
+        },
+        "busy": {
+          "p95_s": 92.40367671353579,
+          "mean_s": 28.917825823177758,
+          "requests": 865
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "idle": {
+          "p95_s": 36.63935880697147,
+          "mean_s": 10.805320020459419,
+          "requests": 135
+        },
+        "busy": {
+          "p95_s": 81.18082915256491,
+          "mean_s": 26.877681138795218,
+          "requests": 865
+        }
+      },
+      "tail-capability-prior": {
+        "name": "Frozen prior",
+        "idle": {
+          "p95_s": 36.462506983479216,
+          "mean_s": 10.83739244668465,
+          "requests": 135
+        },
+        "busy": {
+          "p95_s": 71.02761602407543,
+          "mean_s": 23.76583309915859,
+          "requests": 865
+        }
+      },
+      "ep-capability": {
+        "name": "EP",
+        "idle": {
+          "p95_s": 37.540923615601514,
+          "mean_s": 11.166963570623675,
+          "requests": 135
+        },
+        "busy": {
+          "p95_s": 77.3028552901767,
+          "mean_s": 24.813852146899457,
+          "requests": 865
+        }
+      },
+      "ep-ect": {
+        "name": "EPI",
+        "idle": {
+          "p95_s": 39.477297967963864,
+          "mean_s": 11.934022265433004,
+          "requests": 135
+        },
+        "busy": {
+          "p95_s": 86.93879742622039,
+          "mean_s": 28.740077694159694,
+          "requests": 865
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "idle": {
+          "p95_s": 37.23318805220424,
+          "mean_s": 11.193459083900096,
+          "requests": 135
+        },
+        "busy": {
+          "p95_s": 76.87037597957124,
+          "mean_s": 24.556487209087393,
+          "requests": 865
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "idle": {
+          "p95_s": 36.2815423802449,
+          "mean_s": 11.216812635954795,
+          "requests": 135
+        },
+        "busy": {
+          "p95_s": 74.86607970252317,
+          "mean_s": 22.90342161285802,
+          "requests": 865
+        }
+      }
+    }
+  },
+  "gpu_fixed_pooled": {
+    "label": "GPU fleet, fixed, traces 1+2 pooled",
+    "device": "T4",
+    "idle_share": 0.031000000000000028,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "idle": {
+          "p95_s": 36.88171397982023,
+          "mean_s": 12.734674311022902,
+          "requests": 62
+        },
+        "busy": {
+          "p95_s": 92.62977511711085,
+          "mean_s": 36.493250149160794,
+          "requests": 1938
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "idle": {
+          "p95_s": 8.977876778199516,
+          "mean_s": 2.4936076227648387,
+          "requests": 62
+        },
+        "busy": {
+          "p95_s": 89.95482880096188,
+          "mean_s": 31.547208363788524,
+          "requests": 1938
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "idle": {
+          "p95_s": 9.010821789885028,
+          "mean_s": 2.987944068040023,
+          "requests": 62
+        },
+        "busy": {
+          "p95_s": 84.26589604888864,
+          "mean_s": 28.2417379819291,
+          "requests": 1938
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "idle": {
+          "p95_s": 9.033214679000821,
+          "mean_s": 2.915322239878095,
+          "requests": 62
+        },
+        "busy": {
+          "p95_s": 72.64903667679687,
+          "mean_s": 23.79858901846294,
+          "requests": 1938
+        }
+      }
+    }
+  },
+  "mixed_fixed_pooled": {
+    "label": "Mixed fleet, fixed, traces 1+2 pooled",
+    "device": "T4",
+    "idle_share": 0.033499999999999974,
+    "methods": {
+      "goodserve": {
+        "name": "GoodServe",
+        "idle": {
+          "p95_s": 46.845945302268774,
+          "mean_s": 19.649872268511928,
+          "requests": 67
+        },
+        "busy": {
+          "p95_s": 88.12062404217772,
+          "mean_s": 36.805311876706746,
+          "requests": 1933
+        }
+      },
+      "ect": {
+        "name": "ECT",
+        "idle": {
+          "p95_s": 9.130635628572463,
+          "mean_s": 2.567693343136767,
+          "requests": 67
+        },
+        "busy": {
+          "p95_s": 76.56340267854785,
+          "mean_s": 28.086085609131374,
+          "requests": 1933
+        }
+      },
+      "ro-g": {
+        "name": "RO-G",
+        "idle": {
+          "p95_s": 9.254849239622217,
+          "mean_s": 3.279325318243817,
+          "requests": 67
+        },
+        "busy": {
+          "p95_s": 71.50012336595512,
+          "mean_s": 26.674990115112802,
+          "requests": 1933
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "idle": {
+          "p95_s": 9.11532207485783,
+          "mean_s": 3.0465093728947283,
+          "requests": 67
+        },
+        "busy": {
+          "p95_s": 68.98751876188567,
+          "mean_s": 24.415453303431555,
+          "requests": 1933
+        }
+      }
+    }
+  },
+  "six_fixed_pooled": {
+    "label": "Six-device fleet, fixed, traces 1+2 pooled",
+    "device": "T4",
+    "idle_share": 0.025499999999999967,
+    "methods": {
+      "ect": {
+        "name": "ECT",
+        "idle": {
+          "p95_s": 8.960118324920245,
+          "mean_s": 2.4848772756906383,
+          "requests": 51
+        },
+        "busy": {
+          "p95_s": 68.56885285785847,
+          "mean_s": 23.760104980033567,
+          "requests": 1949
+        }
+      },
+      "ro-s": {
+        "name": "RO-S",
+        "idle": {
+          "p95_s": 11.33515460571516,
+          "mean_s": 3.455803650390399,
+          "requests": 51
+        },
+        "busy": {
+          "p95_s": 71.1953289413018,
+          "mean_s": 21.801034843866766,
+          "requests": 1949
+        }
+      }
+    }
+  }
+}

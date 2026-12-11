@@ -1,131 +1,151 @@
-# Phase 2: status and how to work on the fleet
+# RO-S: Rollout with Sequencing for Routing Requests on Heterogeneous LLM Serving Fleets
 
-*Last updated 2026-11-22 (Nov 21, evening PT). Phase 2 code and the final report are due **Dec 10**.*
+Code, frozen inputs and raw request logs for the Phase 2 report,
+[`report/final_report.pdf`](report/final_report.pdf) (source: [`report/final_report.tex`](report/final_report.tex)).
+CSE 291A, Fall 2026, Option 3: adaptive routing across heterogeneous machines.
 
-## What changed after Phase 1
+A small LLM is often served by unequal devices (CPUs, fractional GPUs, full GPUs) that run the same
+weights at very different speeds. RO-S is the router in front of such a fleet. It keeps one queue per
+device and makes two decisions for every request:
 
-The instructor's feedback on Phase 1 ([Phase1/comment.txt](../Phase1/comment.txt)): the heterogeneity to study is **different devices, not different models**. Phase 1 only compared models on one MacBook.
+1. **Which device (rollout).** It estimates the request's service time on each device from the
+   serving model's own prompt embedding (a ridge length predictor) and each device's measured prefill
+   and decode rates. Every device within 25% of the earliest completion time is a candidate. For each
+   candidate it simulates 16 sampled futures of the next 20 arrivals, routed by earliest completion
+   time (ECT), and keeps the device with the lowest summed squared latency.
+2. **Which queue position (sequencing).** The request may move ahead of at most one waiting request,
+   never the running one. The position minimizes a 4th-power cost of waiting, so a request that has
+   already waited long is not overtaken.
 
-So Phase 2 is organized like this:
+The router decides in 79 ms at the median, almost all of it the embedding call; the plan itself takes
+about 2 ms.
 
-- **Core study:** the *same* model on every machine (Qwen3.5-2B, Q4_K_M, one identical GGUF file). The router decides **which machine** runs each request, using measured per-machine profiles and each machine's current queue. It is compared against always-one-machine, round-robin, and a simple load-aware baseline, as Option 3 requires.
-- **Optional extension:** choosing a different model per request (the Phase 1 GSM8K tier work), reported separately with answer quality.
-- **AWS only.** The laptops are dropped.
-- **Text only, for now.** Image requests are out of scope. Endpoints are set up without the vision projector (`VISION=0`, the default in `setup_node.sh`). G1's 3 GB GPU cannot hold the 2B model plus the projector anyway: it runs out of memory reserving the vision encoder's buffers. The early C1, C2, and G2 tests included images; their text results are unaffected.
+## Main results
 
-## The fleet
+Real AWS fleets, 1,000 requests per trace (two traces pooled on the GPU and mixed fleets). p95
+end-to-end latency in seconds; † = RO-S's p95 is separably lower (95% paired block bootstrap).
+Goodput is requests per second that finish within the 25 s SLO.
 
-Everything is in **us-west-2 (Oregon)**, in the shared group account. Every endpoint runs `llama-server` from llama.cpp `b12617` on port 8080: thinking off, 4 request slots, 16K shared context, prompt cache off.
-
-| Name | Instance | Hardware | Zone | Private IP | $/h | Status |
+| Fleet | GoodServe | ECT | RO-S w/o insertion | **RO-S** | RO-S vs ECT | Goodput vs ECT |
 |---|---|---|---|---|---|---|
-| **R** (router) | `m7g.large` | Graviton3, 2 vCPU, 8 GiB | 2d | 172.31.60.152, Elastic IP **32.191.208.76** | ~0.08 | ready |
-| **C1** | `c7g.xlarge` | Graviton3 (Arm), 4 cores, 8 GiB | 2d | 172.31.61.18 | 0.145 | ready, tested |
-| **C2** | `c7i.xlarge` | Xeon Sapphire Rapids (x86, AMX), 2 cores × 2 threads, 8 GiB | 2b | 172.31.41.144 | 0.179 | ready, tested |
-| **G1** | `g6f.large` | 1/8 NVIDIA L4 (**3 GB** VRAM), 2 vCPU | 2d | 172.31.56.6 | ~0.20 | ready, tested (text-only) |
-| **G2** | `g4dn.xlarge` | NVIDIA T4 (16 GB), 4 vCPU | 2c | 172.31.11.54 | 0.526 | ready, tested |
+| CPU (C1, C2, C3) | 88.0† | 77.8 | 74.7 | **70.6** | −9.3% | +7% |
+| GPU (T4, L4A, L4B) | 90.7† | 88.1† | 82.9 | **72.4** | −17.8% | +22% |
+| Mixed (T4, C2, C3) | 87.3† | 76.0 | 70.5 | **68.1** | −10.4% | +17% |
 
-Running everything costs about **$1.15/h**. With all instances stopped, the disks and the Elastic IP still cost about **$0.55/day**. The group cap is **$20/day**.
+- Throughput, network traffic and answer quality do not change across policies.
+- Against the simple baselines (one device alone, round robin, least outstanding), routing matters
+  once the fast device is busy. While it is idle, sending every request to it is as good as any policy.
+- When a device leaves mid-run (GPU fleet), RO-S has the lowest p95 of all methods (96.3 s against
+  105.5 s for ECT, separable).
+- Weak cases: RO-S does not lower p95 on six real devices, and is 4% worse than ECT when a CPU leaves
+  the mixed fleet (the report traces this to length prediction on the slow CPU).
 
-The CPU pair (C1 vs. C2) varies CPU architecture at an equal vCPU count and roughly equal price. The GPU pair (G1 vs. G2) varies GPU share and memory: G1 can hold the 2B model plus its vision projector, but not the 4B. The private IPs never change; public addresses change on every stop/start, except the router's Elastic IP.
+The full tables, including p50, p99, mean, SLO share and every run, are in the report.
 
-## Getting connected (once per person)
+## Setup
 
-1. Get the team key `cse291_router_key.pem` from Jason (it is never in the repo). Save it as `~/.ssh/cse291_router_key.pem`.
-2. Add this line at the **top** of `~/.ssh/config` (create the file if needed):
-   ```
-   Include <path to this repo>/Phase2/deploy/ssh_config
-   ```
-3. Connect with `ssh cse-router`, `ssh cse-c1`, `ssh cse-c2`, `ssh cse-g1` or `ssh cse-g2`. The endpoints are reached *through* the router. VS Code Remote-SSH lists the same names.
-
-SSH is allowed from the **UCSD campus network** (`128.54.0.0/16`). From home, add your own IP as an extra SSH rule in security group `launch-wizard-8` (EC2 → Security Groups), with your name in the description. If SSH suddenly times out, check your IP first.
-
-## Ground rules
-
-1. **One experiment at a time.** The endpoints are shared; two load tests at once ruin both sets of numbers. Run every measurement on the router through the lock:
-   ```bash
-   fleet-run status                                       # who holds the fleet; each endpoint's health and busy slots
-   fleet-run <your-name> python3 my_experiment.py         # refused if someone else is running
-   fleet-run --wait <your-name> python3 my_experiment.py  # queue instead
-   ```
-2. **Measure from the router, develop on your laptop.** Share code and results through git. Heavy work on the router distorts the latency it measures.
-3. **Whoever starts instances stops them.** Stop, don't terminate. Check the EC2 console before you leave.
-4. **Don't `apt upgrade` the GPU nodes.** G1's driver was installed by hand for its exact kernel.
-
-## Quick checks
+Python 3.10. Run everything from `Phase2/`.
 
 ```bash
-ssh cse-router
-fleet-run status
-# one request to C1 from the router; "timings" gives prefill and decode token counts and milliseconds
-curl -s http://172.31.61.18:8080/v1/chat/completions -H 'Content-Type: application/json' \
-  -d '{"messages":[{"role":"user","content":"What is 17*23?"}],"max_tokens":16}' | jq '.choices[0].message.content, .timings'
+pip install -r requirements.txt
+python -m pytest tests            # 19 unit tests, under 1 s
 ```
 
-On an endpoint, server settings are in `/opt/llm/server.env` (then `sudo systemctl restart llama-server`), logs come from `journalctl -u llama-server -f`, and hardware and software versions are in `/opt/llm/node_info.txt`.
+`ros/live/client.py` and `ros/prep/make_plan.py` import two helpers from `../Phase1/harness`
+(the prompt builder and the arrival generator), so keep the repository layout as is.
 
-## Results so far
+## Reproducing the report
 
-The full comparison is in [results/README.md](../results/README.md), and each node's report and raw logs are in `results/<node>/`.
+Every number in the report is computed from files in this folder. The analysis commands read the raw
+request logs in `results/physical/` and take seconds to minutes; the simulation scripts take a few
+minutes each on a 16-core machine.
 
-| | C1 (Arm, 4 cores) | C2 (x86 + AMX, 2 cores) | G1 (1/8 L4) | G2 (T4) |
-|---|---|---|---|---|
-| Prefill, 512-token prompt | 95 tok/s | 155 tok/s | 1,280 tok/s | **4,430 tok/s** |
-| Decode | 22.5 tok/s | 10.3 tok/s | 16.6 tok/s | **124.6 tok/s** |
-| Short chat (204 → 32), end-to-end | 3.5 s | 4.5 s | 2.4 s | **0.35 s** |
-| Long output (203 → 256) | 13.9 s | 26.1 s | 17.3 s | **2.26 s** |
-| Long prompt (2168 → 32) | 32.6 s | 16.8 s | 3.9 s | **0.80 s** |
-| Batching gain at 4 concurrent | 1.4× | 1.7× | **2.8×** | 1.9× |
+| Report | Command | Output |
+|---|---|---|
+| Table 3 (fixed fleets), Table 4 (churn), Tables 16–18 (all hardware runs) | `python -m ros.analysis.main_table` | `results/main-table.json` |
+| Figures 2 and 3 | `python -m ros.analysis.figures` | `results/figures.json` |
+| Section 5.1, fast device idle vs busy | `python -m ros.analysis.fast_device` | `results/fast-device.json` |
+| Table 22 (answer quality) | `python -m ros.analysis.quality` | `results/quality.json` |
+| Table 2, Table 6, Tables 14–15 (simple baselines, held-out mixes) | `scripts/simulation/run_baselines.sh results/simulation/course-baselines` | `results/simulation/course-baselines/` |
+| Table 5 (ablation) | `scripts/simulation/run_study.sh results/simulation/ablation "1171 1181" "ect-embed ect-queue ro-e ro-g ro-s-unlimited ro-s ro-s-oracle"` | `results/simulation/ablation/` |
+| Table 13 (simulation gate) | `scripts/simulation/run_study.sh results/simulation/gate "1129 1151" "ro-g ro-s"` | `results/simulation/gate/` |
+| Table 20 (6, 8, 10 devices) | `scripts/simulation/run_stress.sh results/simulation/stress "1201 1213" "ect-embed ro-g ro-s"` | `results/simulation/stress/` |
+| Table 21 (heavier load) | `scripts/simulation/run_load_stress.sh results/simulation/load-stress "1223 1231" "ect-embed ro-g ro-s"` | `results/simulation/load-stress/` |
+| Appendix G (staged churn, six devices) | `scripts/simulation/run_staged_churn.sh results/simulation/staged-churn "1237 1249" "ect-embed ro-g ro-s"` | `results/simulation/staged-churn/` |
 
-- **G2 dominates when idle**, and it is also the cheapest per output token under load. The routing question is whether the other nodes help **under contention**.
-- **The other nodes differ by request shape.** C2 beats C1 when the prompt is more than about 6–11× the output length. G1 reads prompts 8–13× faster than the CPUs but generates at CPU speed, so C1 beats G1 on output-heavy requests. Images are out of scope (text only).
-- **CPU nodes saturate at about 4 simultaneous requests** (1.4–1.7× batching gain). G1 batches much better (2.8×).
-- **Cold start is about 14–18 s from disk, set by the disk's read speed**, and 1–2 s when the model is already in memory. **Network between nodes is about 2 ms per request.**
-- **First live router run (C1 + C2, naive policies):** using both nodes cuts mean latency by 40–55% against either node alone. Round-robin, JSQ and first-idle tie at about 11 s. The router adds 0.8 ms per request.
-- **Simulator (Phase2/router/):** shape-aware policies (SED, ECT-global) are 2–3× better than round-robin and JSQ.
+The report itself builds with the NeurIPS 2025 style file (`neurips_2025.sty`, not included):
+`cd report && tectonic final_report.tex` or `latexmk -pdf final_report.tex`.
 
-## Code layout
+Simulation tables report the median over cells (4 folds × 2 seeds × loads × steady/bursty arrivals);
+each JSON keeps every cell in `rows`.
+
+### Physical runs
+
+A physical run needs, on AWS:
+
+- one `llama-server` per device (`scripts/setup/cpu_worker.sh`, `scripts/setup/gpu_worker.sh`: pinned
+  llama.cpp build and model file);
+- an embedding server on one GPU (the GPU setup script writes `~/fengfei-gpu-setup/embed-server.sh`);
+- a speed probe per device (`python -m ros.live.anchor`);
+- a plan and a bundle (`ros.prep.make_plan`, `ros.prep.make_bundle`). The ones used in the report are
+  in `data/plans/` and `data/bundles/`.
+
+Then, for example:
+
+```bash
+scripts/physical/fixed.sh gpu trace1 ect goodserve ro-g ro-s
+scripts/physical/join.sh  gpu "L4B@500" ect goodserve ro-g ro-s
+scripts/physical/leave.sh gpu "L4B@500" ect goodserve ro-g ro-s
+scripts/physical/leave.sh six "L4B@300 C3@600" ect ro-s      # staged: two devices leave in turn
+```
+
+Each policy writes `results/physical/<fleet>/<scenario>/<policy>/`. A policy that already has a
+`result.json` is skipped. The bundles pin the embedding server's address; a different host needs new
+bundles. Fleet definitions are in `scripts/physical/fleets.sh`.
+
+## Method ids
+
+| Id | Report name |
+|---|---|
+| `ro-s` | RO-S |
+| `ro-g` | RO-S w/o insertion (rollout only) |
+| `ect` | ECT (earliest completion time) |
+| `goodserve` | GoodServe adaptation |
+| `round-robin`, `least-outstanding`, `always-<device>` | simple baselines |
+| `ect-embed`, `ect-queue`, `ro-e`, `ro-s-unlimited`, `ro-s-oracle` | ablation variants (Table 5) |
+| `fifo`, `tail-capability-prior`, `ep-capability`, `ep-ect` | earlier baselines in `results/main-table.json` |
+
+## Layout
 
 ```
-Phase2/
-  README.md            this file
-  deploy/
-    README.md          how the instances were launched and set up (AMIs, disks, GPU drivers, cost hygiene)
-    setup_node.sh      turns a fresh instance into an endpoint (build llama.cpp, fetch hash-checked models, systemd service)
-    setup_router.sh    router setup: tools, Python venv at /opt/fleet/venv, fleet-run
-    fleet-run.sh       the experiment lock (installed on the router as `fleet-run`)
-    endpoints.json     the fleet: names, instance types, zones, private IPs
-    ssh_config         SSH shortcuts (cse-router, cse-c1, ...)
-  harness/
-    endpoint_test.py   request-level tests on one endpoint: length grid, concurrency, optional images (standard library only)
-    run_node_tests.sh  full single-node suite: llama-bench, cold start, endpoint_test.py, memory
-    interference_test.py  what a long prompt does to a sequence already decoding on the same node
-  router/              see router/README.md
-    fit_profiles.py    per-node cost profiles from results/<node>/server.jsonl -> profiles.json (C1 C2 G1 G2)
-    nodemodel.py       fluid model of one llama-server, used by the simulator and by ECT
-    policies.py        always-node, round-robin, random, JSQ, first-idle, best-idle, SED, ECT, ECT-global, ECT-oracle
-    router.py          the routing service: OpenAI-compatible proxy on the router node that runs any policy live
-    simulate.py        model validation, and the policy grid over mixes, arrivals, and loads
-    live.py            replays a trace on the real fleet, routing in-process or through router.py (--router)
-results/               (repo root) measurements per node, router baselines, and the comparison README
+ros/                 the method and everything needed to run and evaluate it
+  routers/           base.py (queues, HTTP proxy, ECT, round robin), baselines.py, rog.py, ros.py
+  live/              dispatch.py (physical run), replay.py, client.py, anchor.py (device speed probe)
+  sim/               engine.py (event replay), fleet.py (measured fleets), policies.py, run.py
+  analysis/          runs.py (load logs), stats.py (paired block bootstrap), main_table.py, figures.py,
+                     fast_device.py, quality.py
+  prep/              make_plan.py, make_bundle.py, embed_prompts.py, length_fit.py, length_oof.py, true_lengths.py
+scripts/             setup/ (devices), physical/ (fixed, join, leave), simulation/ (studies)
+data/                frozen inputs and the request pool; see data/README.md
+results/             physical/<fleet>/<scenario>/<method>/ (raw logs), simulation/, and the analysis JSON files
+report/              final report (.tex and .pdf)
+docs/                objective, ablation notes, novelty, experiment log
+tests/               unit tests
+deploy/, harness/, router/
+                     fleet setup, single-node tests and the first router prototype from the start of
+                     Phase 2 (see deploy/README.md, deploy/OPERATIONS.md, router/README.md)
+archive/             superseded research code and notes, kept for the record
 ```
 
-**Running the router on the router node:** pull the repo into your own clone there. `router.py` needs `/opt/fleet/venv/bin/python` (for `aiohttp`); everything else runs with plain `python3`.
+## Older run records
 
-## Next steps (open for anyone to pick up)
+Physical runs recorded before the method ids were renamed keep the old id inside `result.json`
+(`ro-seq` = `ro-s`, `ro-ect` = `ro-g`, `goodserve-dispatch` = `goodserve`); `ros.analysis.runs.load_run`
+accepts both. The CPU-fleet baseline runs were made by an earlier version of the dispatcher with the same
+routing rules, so their `experiment.json` has a different schema. `results/physical/cpu-fleet/fixed-trace2/`
+holds runs we declared invalid (see its `INVALID.md`); no table uses them.
 
-Done: all four nodes measured and profiled; the routing service, policies (including ECT-global and SED), simulator, and live runner merged and verified end to end.
+## License
 
-1. **Text-only dev/held-out mixes.** Mixes A and C include images. Define text-only versions (e.g. A without `img`, renormalized) and decide which mix is dev and which are held out.
-2. **Best configuration per node.** For example, C2 is 16–22% faster with 4 threads instead of 2. Also re-measure C1's decode batching cleanly (`llama-batched-bench`); its fitted batch factors are not monotonic.
-3. **Four-node simulation.** Re-run `simulate.py grid` with G1 and G2. The main question: when G2 is busy, do C1, C2 and G1 still help?
-4. **Network and transfer cost (E3).** Router → endpoint latency versus payload size, for large prompts.
-5. **Evaluation on the live fleet** through `router.py`: steady and bursty arrivals at several loads, the fastest node idle vs. busy, held-out mixes, repeated runs with confidence intervals.
-6. **Report.**
-
-## Known issues
-
-- **Port 22 is reachable between nodes,** but the campus-only SSH rule shouldn't allow that. Please check that no inbound rule in `launch-wizard-8` has source `0.0.0.0/0`.
-- **The router cannot SSH to the endpoints** (it has no key for them). That's by design for now: router experiments only need HTTP on port 8080.
-- **The CUDA versions differ:** G1 uses CUDA 13.0 with the GRID driver (required for fractional GPUs), and G2 uses CUDA 13.2 from AWS's Deep Learning AMI. Both are recorded in `node_info.txt`.
-- **Idle-stop alarms are not set up yet.** Until they are, stopping instances is manual.
+MIT, see [`../LICENSE`](../LICENSE). The request pool is built from public datasets under their own
+licenses (listed in `data/README.md`).

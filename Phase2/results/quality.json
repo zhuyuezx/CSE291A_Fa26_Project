@@ -1,0 +1,812 @@
+{
+  "scorers": [
+    "mc_letter",
+    "gsm8k_number",
+    "math_boxed",
+    "qa_em_f1",
+    "rouge_l",
+    "bfcl_ast"
+  ],
+  "per_run": {
+    "cpu_fixed": {
+      "label": "CPU fleet (C1, C2, C3), fixed",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "qa_em_f1": 0.6921779570466622,
+          "mc_letter": 0.7636363636363637,
+          "gsm8k_number": 0.8230088495575221,
+          "rouge_l": 0.1574856781223082,
+          "math_boxed": 0.4166666666666667,
+          "bfcl_ast": 0.95,
+          "macro": 0.6338292525049205,
+          "scored": 810
+        },
+        "ect": {
+          "name": "ECT",
+          "qa_em_f1": 0.69459000472337,
+          "mc_letter": 0.7696969696969697,
+          "gsm8k_number": 0.8230088495575221,
+          "rouge_l": 0.15284472987027709,
+          "math_boxed": 0.4583333333333333,
+          "bfcl_ast": 0.95,
+          "macro": 0.6414123145302453,
+          "scored": 810
+        },
+        "tail-capability-prior": {
+          "name": "Frozen prior",
+          "qa_em_f1": 0.6941985967821654,
+          "mc_letter": 0.7696969696969697,
+          "gsm8k_number": 0.827433628318584,
+          "rouge_l": 0.1547791986692272,
+          "math_boxed": 0.4166666666666667,
+          "bfcl_ast": 0.95,
+          "macro": 0.6354625100222688,
+          "scored": 810
+        },
+        "ep-capability": {
+          "name": "EP",
+          "qa_em_f1": 0.6953797711056192,
+          "mc_letter": 0.7757575757575758,
+          "gsm8k_number": 0.831858407079646,
+          "rouge_l": 0.158180407926695,
+          "math_boxed": 0.4583333333333333,
+          "bfcl_ast": 0.95,
+          "macro": 0.6449182492004781,
+          "scored": 810
+        },
+        "ep-ect": {
+          "name": "EPI",
+          "qa_em_f1": 0.7016712974463554,
+          "mc_letter": 0.7696969696969697,
+          "gsm8k_number": 0.827433628318584,
+          "rouge_l": 0.15785767273873458,
+          "math_boxed": 0.4583333333333333,
+          "bfcl_ast": 0.95,
+          "macro": 0.6441654835889962,
+          "scored": 810
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "qa_em_f1": 0.6951938300625353,
+          "mc_letter": 0.7696969696969697,
+          "gsm8k_number": 0.8141592920353983,
+          "rouge_l": 0.15670674628903142,
+          "math_boxed": 0.4583333333333333,
+          "bfcl_ast": 0.95,
+          "macro": 0.6406816952362112,
+          "scored": 810
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "qa_em_f1": 0.692315983271645,
+          "mc_letter": 0.7757575757575758,
+          "gsm8k_number": 0.8141592920353983,
+          "rouge_l": 0.15759169098575082,
+          "math_boxed": 0.4166666666666667,
+          "bfcl_ast": 0.95,
+          "macro": 0.6344152014528394,
+          "scored": 810
+        }
+      }
+    },
+    "gpu_fixed_t1": {
+      "label": "GPU fleet (T4, L4A, L4B), fixed, trace 1",
+      "methods": {
+        "fifo": {
+          "name": "FIFO",
+          "mc_letter": 0.5944444444444444,
+          "math_boxed": 0.41333333333333333,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.489290484595334,
+          "rouge_l": 0.1562509245481072,
+          "bfcl_ast": 0.7,
+          "macro": 0.5211087533757587,
+          "scored": 720
+        },
+        "round-robin": {
+          "name": "Round robin",
+          "mc_letter": 0.6055555555555555,
+          "math_boxed": 0.41333333333333333,
+          "gsm8k_number": 0.7333333333333333,
+          "qa_em_f1": 0.4943752513044463,
+          "rouge_l": 0.15370318929096172,
+          "bfcl_ast": 0.7,
+          "macro": 0.5167167771362716,
+          "scored": 720
+        },
+        "goodserve": {
+          "name": "GoodServe",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.4927616667345035,
+          "rouge_l": 0.1529399135115724,
+          "bfcl_ast": 0.7,
+          "macro": 0.5242835967076793,
+          "scored": 720
+        },
+        "ect": {
+          "name": "ECT",
+          "mc_letter": 0.6055555555555555,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.49413412036782667,
+          "rouge_l": 0.15428995182615146,
+          "bfcl_ast": 0.7,
+          "macro": 0.5278854935138112,
+          "scored": 720
+        },
+        "tail-capability-prior": {
+          "name": "Frozen prior",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.4957708893959,
+          "rouge_l": 0.1556053359617953,
+          "bfcl_ast": 0.7,
+          "macro": 0.5274515931151714,
+          "scored": 720
+        },
+        "ep-ect": {
+          "name": "EPI",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.49950721714138113,
+          "rouge_l": 0.152435057139903,
+          "bfcl_ast": 0.7,
+          "macro": 0.5275459346024363,
+          "scored": 720
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.4973133819910242,
+          "rouge_l": 0.15607168009167874,
+          "bfcl_ast": 0.7,
+          "macro": 0.5255641770137838,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.49781890545306934,
+          "rouge_l": 0.15588193614280244,
+          "bfcl_ast": 0.7,
+          "macro": 0.5256168069326453,
+          "scored": 720
+        }
+      }
+    },
+    "gpu_fixed_pooled": {
+      "label": "GPU fleet, fixed, traces 1+2 pooled",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7533333333333333,
+          "qa_em_f1": 0.4927001231511392,
+          "rouge_l": 0.15078458228482233,
+          "bfcl_ast": 0.7,
+          "macro": 0.5228030064615492,
+          "scored": 1440
+        },
+        "ect": {
+          "name": "ECT",
+          "mc_letter": 0.6027777777777777,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7666666666666667,
+          "qa_em_f1": 0.49049222996704306,
+          "rouge_l": 0.15339239471942673,
+          "bfcl_ast": 0.7,
+          "macro": 0.5255548448551522,
+          "scored": 1440
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.4966287157800422,
+          "rouge_l": 0.15492084190502647,
+          "bfcl_ast": 0.7,
+          "macro": 0.5252582596141782,
+          "scored": 1440
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.4925556640943422,
+          "rouge_l": 0.15459688904923008,
+          "bfcl_ast": 0.7,
+          "macro": 0.5245254255239287,
+          "scored": 1440
+        }
+      }
+    },
+    "gpu_join": {
+      "label": "GPU fleet, L4B joins at request 500",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.4914266339698641,
+          "rouge_l": 0.1561412857694915,
+          "bfcl_ast": 0.7,
+          "macro": 0.5268168755121149,
+          "scored": 720
+        },
+        "ect": {
+          "name": "ECT",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.4916347822742857,
+          "rouge_l": 0.15318671366960998,
+          "bfcl_ast": 0.7,
+          "macro": 0.5263591382128715,
+          "scored": 720
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.4928707768237814,
+          "rouge_l": 0.15455336149812232,
+          "bfcl_ast": 0.7,
+          "macro": 0.5245706897203174,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.49264630993264785,
+          "rouge_l": 0.15158775398933064,
+          "bfcl_ast": 0.7,
+          "macro": 0.5240390106536631,
+          "scored": 720
+        }
+      }
+    },
+    "gpu_leave": {
+      "label": "GPU fleet, L4B leaves at request 500",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.48788419908496733,
+          "rouge_l": 0.15419288891449226,
+          "bfcl_ast": 0.7,
+          "macro": 0.5259017368887989,
+          "scored": 720
+        },
+        "ect": {
+          "name": "ECT",
+          "mc_letter": 0.6055555555555555,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.49429792053162674,
+          "rouge_l": 0.15531665582502702,
+          "bfcl_ast": 0.7,
+          "macro": 0.5280839108742571,
+          "scored": 720
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.4970247817024239,
+          "rouge_l": 0.15448855922982768,
+          "bfcl_ast": 0.7,
+          "macro": 0.5252522234887086,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "mc_letter": 0.6,
+          "math_boxed": 0.44,
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.50308538776303,
+          "rouge_l": 0.15431106357075994,
+          "bfcl_ast": 0.7,
+          "macro": 0.5262327418889651,
+          "scored": 720
+        }
+      }
+    },
+    "mixed_fixed": {
+      "label": "Mixed fleet (T4, C2, C3), fixed",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "math_boxed": 0.4266666666666667,
+          "qa_em_f1": 0.5103603844894193,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15727904706767717,
+          "macro": 0.5257176830372938,
+          "scored": 720
+        },
+        "ect": {
+          "name": "ECT",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.5074387421537238,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15367498372233496,
+          "macro": 0.5259263617200839,
+          "scored": 720
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "math_boxed": 0.4533333333333333,
+          "qa_em_f1": 0.5139871141590948,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.5888888888888889,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15364869589694657,
+          "macro": 0.5283096720463774,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.5109315638698952,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15442754311455914,
+          "macro": 0.5266339252381498,
+          "scored": 720
+        }
+      }
+    },
+    "mixed_fixed_t2": {
+      "label": "Mixed fleet, fixed, trace 2",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "gsm8k_number": 0.7733333333333333,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "qa_em_f1": 0.4978680392558076,
+          "rouge_l": 0.15431430085894943,
+          "math_boxed": 0.44,
+          "macro": 0.5266600196487558,
+          "scored": 720
+        },
+        "ect": {
+          "name": "ECT",
+          "gsm8k_number": 0.7733333333333333,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "qa_em_f1": 0.5183163693625427,
+          "rouge_l": 0.15781005539635445,
+          "math_boxed": 0.44,
+          "macro": 0.5306507004227792,
+          "scored": 720
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "gsm8k_number": 0.7733333333333333,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "qa_em_f1": 0.5080222629456439,
+          "rouge_l": 0.15567934381263412,
+          "math_boxed": 0.44,
+          "macro": 0.528579897422676,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.5888888888888889,
+          "bfcl_ast": 0.7,
+          "qa_em_f1": 0.512704753018715,
+          "rouge_l": 0.15532995616887016,
+          "math_boxed": 0.44,
+          "macro": 0.5261539330127457,
+          "scored": 720
+        }
+      }
+    },
+    "mixed_fixed_pooled": {
+      "label": "Mixed fleet, fixed, traces 1+2 pooled",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "math_boxed": 0.43333333333333335,
+          "qa_em_f1": 0.5041142118726136,
+          "gsm8k_number": 0.7666666666666667,
+          "mc_letter": 0.5972222222222222,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.1557966739633133,
+          "macro": 0.5261888513430248,
+          "scored": 1440
+        },
+        "ect": {
+          "name": "ECT",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.5128775557581333,
+          "gsm8k_number": 0.7666666666666667,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15574251955934468,
+          "macro": 0.5282885310714315,
+          "scored": 1440
+        },
+        "ro-g": {
+          "name": "RO-G",
+          "math_boxed": 0.44666666666666666,
+          "qa_em_f1": 0.5110046885523696,
+          "gsm8k_number": 0.7666666666666667,
+          "mc_letter": 0.5916666666666667,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.1546640198547903,
+          "macro": 0.5284447847345266,
+          "scored": 1440
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.511818158444305,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.5916666666666667,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.1548787496417146,
+          "macro": 0.5263939291254477,
+          "scored": 1440
+        }
+      }
+    },
+    "mixed_join": {
+      "label": "Mixed fleet, C3 joins at request 500",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.48758377789117696,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15433081154971143,
+          "macro": 0.5236524315734814,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.5055333777331618,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15555296429586826,
+          "macro": 0.5259217977455791,
+          "scored": 720
+        }
+      }
+    },
+    "mixed_leave": {
+      "label": "Mixed fleet, C3 leaves at request 500",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.5068587062499798,
+          "gsm8k_number": 0.7733333333333333,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15321954774509886,
+          "macro": 0.5279760052954762,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.5060097212716773,
+          "gsm8k_number": 0.7866666666666666,
+          "mc_letter": 0.5888888888888889,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15549579076514147,
+          "macro": 0.5295101779320625,
+          "scored": 720
+        }
+      }
+    },
+    "mixed_heavy": {
+      "label": "Mixed fleet, fixed, 1.5x load",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "math_boxed": 0.44,
+          "qa_em_f1": 0.5122811297762927,
+          "gsm8k_number": 0.76,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15810690425626817,
+          "macro": 0.5283980056720935,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "math_boxed": 0.4533333333333333,
+          "qa_em_f1": 0.49630459477725036,
+          "gsm8k_number": 0.8,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15277982214150662,
+          "macro": 0.5337362917086818,
+          "scored": 720
+        }
+      }
+    },
+    "six_fixed": {
+      "label": "Six-device fleet (C1, C2, C3, T4, L4A, L4B), fixed, trace 1",
+      "methods": {
+        "goodserve": {
+          "name": "GoodServe",
+          "gsm8k_number": 0.7866666666666666,
+          "qa_em_f1": 0.5102237674754345,
+          "math_boxed": 0.44,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15217167636299864,
+          "macro": 0.53151035175085,
+          "scored": 720
+        },
+        "ect": {
+          "name": "ECT",
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.5023109681198118,
+          "math_boxed": 0.44,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.14607956810822156,
+          "macro": 0.5260280523343018,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "gsm8k_number": 0.7466666666666667,
+          "qa_em_f1": 0.4949372978277816,
+          "math_boxed": 0.48,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15072910076068186,
+          "macro": 0.5287221775425217,
+          "scored": 720
+        }
+      }
+    },
+    "six_fixed_t2": {
+      "label": "Six-device fleet, fixed, trace 2",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "qa_em_f1": 0.4984350781095307,
+          "mc_letter": 0.5944444444444444,
+          "gsm8k_number": 0.76,
+          "rouge_l": 0.1477546353627728,
+          "math_boxed": 0.4533333333333333,
+          "bfcl_ast": 0.7,
+          "macro": 0.5256612485416802,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "qa_em_f1": 0.4977257373533562,
+          "mc_letter": 0.6,
+          "gsm8k_number": 0.7466666666666667,
+          "rouge_l": 0.15201519942803352,
+          "math_boxed": 0.4533333333333333,
+          "bfcl_ast": 0.7,
+          "macro": 0.5249568227968983,
+          "scored": 720
+        }
+      }
+    },
+    "six_fixed_pooled": {
+      "label": "Six-device fleet, fixed, traces 1+2 pooled",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "gsm8k_number": 0.7666666666666667,
+          "qa_em_f1": 0.5003730231146711,
+          "math_boxed": 0.44666666666666666,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.14691710173549724,
+          "macro": 0.525844650437991,
+          "scored": 1440
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "gsm8k_number": 0.7466666666666667,
+          "qa_em_f1": 0.49633151759056887,
+          "math_boxed": 0.4666666666666667,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.15137215009435775,
+          "macro": 0.5268395001697099,
+          "scored": 1440
+        }
+      }
+    },
+    "cpu_fixed_sameday": {
+      "label": "CPU fleet, fixed, RO-S and ECT on the same day",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "qa_em_f1": 0.6977646078979731,
+          "mc_letter": 0.7696969696969697,
+          "gsm8k_number": 0.8185840707964602,
+          "rouge_l": 0.15166043409520902,
+          "math_boxed": 0.4583333333333333,
+          "bfcl_ast": 0.95,
+          "macro": 0.6410065693033241,
+          "scored": 810
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "qa_em_f1": 0.692315983271645,
+          "mc_letter": 0.7757575757575758,
+          "gsm8k_number": 0.8141592920353983,
+          "rouge_l": 0.15759169098575082,
+          "math_boxed": 0.4166666666666667,
+          "bfcl_ast": 0.95,
+          "macro": 0.6344152014528394,
+          "scored": 810
+        }
+      }
+    },
+    "six_leave": {
+      "label": "Six-device fleet, L4B leaves at 300, C3 at 600",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "gsm8k_number": 0.76,
+          "qa_em_f1": 0.5003264087214292,
+          "math_boxed": 0.44,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.1500972729228889,
+          "macro": 0.5241446876814605,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.5060914741818607,
+          "math_boxed": 0.4533333333333333,
+          "mc_letter": 0.6,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.14847505666248928,
+          "macro": 0.5302055329185027,
+          "scored": 720
+        }
+      }
+    },
+    "six_join": {
+      "label": "Six-device fleet, C3 joins at 300, L4B at 600",
+      "methods": {
+        "ect": {
+          "name": "ECT",
+          "gsm8k_number": 0.7733333333333333,
+          "qa_em_f1": 0.4944127349307131,
+          "math_boxed": 0.44,
+          "mc_letter": 0.5888888888888889,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.1489000306938605,
+          "macro": 0.5242558313077993,
+          "scored": 720
+        },
+        "ro-s": {
+          "name": "RO-S",
+          "gsm8k_number": 0.8,
+          "qa_em_f1": 0.5001382741401275,
+          "math_boxed": 0.44,
+          "mc_letter": 0.5944444444444444,
+          "bfcl_ast": 0.7,
+          "rouge_l": 0.1500939927695524,
+          "macro": 0.530779451892354,
+          "scored": 720
+        }
+      }
+    }
+  },
+  "device_pairs": {
+    "C1-C2": {
+      "requests": 693,
+      "C1": 0.655282121411752,
+      "C2": 0.6722277748553387
+    },
+    "C1-C3": {
+      "requests": 695,
+      "C1": 0.6692178633197626,
+      "C3": 0.6849163242578739
+    },
+    "C1-L4A": {
+      "requests": 270,
+      "C1": 0.5758756012488956,
+      "L4A": 0.580367502217779
+    },
+    "C1-L4B": {
+      "requests": 266,
+      "C1": 0.5732571892376008,
+      "L4B": 0.5778166375894749
+    },
+    "C1-T4": {
+      "requests": 289,
+      "C1": 0.5899183817896256,
+      "T4": 0.5902896972532783
+    },
+    "C2-C3": {
+      "requests": 850,
+      "C2": 0.6339053802987941,
+      "C3": 0.636819032576195
+    },
+    "C2-L4A": {
+      "requests": 543,
+      "C2": 0.5450326701389286,
+      "L4A": 0.5379104690739848
+    },
+    "C2-L4B": {
+      "requests": 542,
+      "C2": 0.5460382654712883,
+      "L4B": 0.5389029238139736
+    },
+    "C2-T4": {
+      "requests": 539,
+      "C2": 0.5435115767818892,
+      "T4": 0.5287802937969664
+    },
+    "C3-L4A": {
+      "requests": 561,
+      "C3": 0.5720946006821724,
+      "L4A": 0.5529445305911016
+    },
+    "C3-L4B": {
+      "requests": 552,
+      "C3": 0.5777990416353238,
+      "L4B": 0.5565251479376957
+    },
+    "C3-T4": {
+      "requests": 601,
+      "C3": 0.5822713327499147,
+      "T4": 0.5589786173616443
+    },
+    "L4A-L4B": {
+      "requests": 613,
+      "L4A": 0.5304313043898822,
+      "L4B": 0.5304313043898822
+    },
+    "L4A-T4": {
+      "requests": 657,
+      "L4A": 0.5299153570639236,
+      "T4": 0.5312916500376742
+    },
+    "L4B-T4": {
+      "requests": 642,
+      "L4B": 0.5345083950015541,
+      "T4": 0.5328015795556883
+    }
+  }
+}

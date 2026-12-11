@@ -29,3 +29,7 @@ models/
 .DS_Store
 .vscode/
 .idea/
+
+# Local only
+sites/
+reference/device-routing-literature.md

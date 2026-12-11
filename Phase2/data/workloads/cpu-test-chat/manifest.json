@@ -1,0 +1,26 @@
+{
+  "purpose": "Separate post hoc chat-tail validation; no primary-test change",
+  "source": "https://huggingface.co/datasets/allenai/WildChat-1M",
+  "viewer_api": "https://datasets-server.huggingface.co/rows",
+  "start_offset": 6000,
+  "page_sha256": {
+    "6000": "f4eaab4fd51fb3d9d3ec0c7a843bd7b6172b4a83db743fb628fde75eff2a4030",
+    "6100": "bb15c662c4a47663602007076c9aed6ac5568516ebeb2c1991a3cc2d7c9a8d52",
+    "6200": "eadb64856a5b771feb5e90a5e5a03a1195b458386fa6544e477343dee25d106e",
+    "6300": "fb53ee7bacbac722c82a9efa4e84029a2dfd534dbb91c91703096381e6c4c00b",
+    "6400": "d43792772016026f8b2b2d59afe8807785cb234854e9b88431c87929ac57205a",
+    "6500": "1226cb5705c0dbc1d160ec89a20ff055a88242b2df7a2dc24e986f4a7215d88b",
+    "6600": "71dbfefa7aca273880d6c901f40f65b4ea823f50e299f1002efea315fc5d1d87"
+  },
+  "original_pool_sha256": "9889fd8337c80d66cbe63a058e62fa6163aff725651108176b836bcdc588b871",
+  "new_pool_sha256": "c3a87f28636b98d56e5dc42c6ccb9582cee7363d3d06481004cedce3f4fa5097",
+  "added_chat": 150,
+  "rejections": {
+    "language_or_filter": 480,
+    "duplicate": 20,
+    "length": 31,
+    "empty": 1
+  },
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "repository_sha_at_collection": "7d6490e462285cf85d91eabea0f9a954fbddcd1f"
+}

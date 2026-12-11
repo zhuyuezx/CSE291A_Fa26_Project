@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "ff80e8e4c58f88e713691d415d095e3abb43efa732ec9a8a28f7d784253beed8",
+  "dataset_sha256": "9889fd8337c80d66cbe63a058e62fa6163aff725651108176b836bcdc588b871",
+  "endpoints": {
+    "C1": "http://172.31.61.18:8080",
+    "C2": "http://172.31.41.144:8080",
+    "C3": "http://172.31.55.63:8080"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  }
+}

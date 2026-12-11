@@ -1,0 +1,201 @@
+{
+  "ids": [
+    "allenai/WildChat-1M:b9aee384843037960c6adff19973e120",
+    "HuggingFaceH4/MATH-500:test/prealgebra/1458.json",
+    "dgslibisey/MuSiQue:3hop1__673934_831637_91775",
+    "allenai/WildChat-1M:d5fd279b6cea1c2fc050456327b42a1c",
+    "openai/openai_humaneval:HumanEval/155",
+    "allenai/WildChat-1M:361bb4ff80ac24eabddf4817ded353b5",
+    "dgslibisey/MuSiQue:3hop1__145427_106426_157788",
+    "HuggingFaceH4/MATH-500:test/precalculus/263.json"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "workload": "allenai/WildChat-1M:b9aee384843037960c6adff19973e120",
+      "worker": "C1",
+      "latency_s": 49.96347203798359,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.2323436559923078,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/prealgebra/1458.json",
+      "worker": "C1",
+      "latency_s": 11.148951967974426,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.39982274435683124,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 238
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:3hop1__673934_831637_91775",
+      "worker": "C1",
+      "latency_s": 33.12275744200451,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        25.144408145107384,
+        2.9051015491040624,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 12
+    },
+    {
+      "workload": "allenai/WildChat-1M:d5fd279b6cea1c2fc050456327b42a1c",
+      "worker": "C1",
+      "latency_s": 43.96004014700884,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.07774331140271719,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 950
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/155",
+      "worker": "C1",
+      "latency_s": 8.452999803004786,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.9440259241758515,
+        23.2408123928325,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 167
+    },
+    {
+      "workload": "allenai/WildChat-1M:361bb4ff80ac24eabddf4817ded353b5",
+      "worker": "C1",
+      "latency_s": 44.524253367999336,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        2.432255028170723,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 904
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:3hop1__145427_106426_157788",
+      "worker": "C1",
+      "latency_s": 30.213247792009497,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        22.85653355239885,
+        2.9051015491040624,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 33
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/precalculus/263.json",
+      "worker": "C1",
+      "latency_s": 49.538614095014054,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.8325209116354764,
+        46.481624785665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 1024
+    }
+  ]
+}

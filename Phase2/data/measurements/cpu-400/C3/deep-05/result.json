@@ -1,0 +1,985 @@
+{
+  "ids": [
+    "google/IFEval:251",
+    "google/IFEval:3428",
+    "mbpp-sanitized:397",
+    "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+    "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+    "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+    "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+    "mbpp-sanitized:59",
+    "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+    "openai/openai_humaneval:HumanEval/16",
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+    "mbpp-sanitized:463",
+    "mbpp-sanitized:301",
+    "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+    "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+    "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+    "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+    "google/IFEval:1759",
+    "mmlu-redux-2.0:high_school_biology:dc63e066aa",
+    "allenai/WildChat-1M:9fa6739be924510993bbcd70ba41c816",
+    "platinum-bench/squad:572a020f6aef051400155199",
+    "google/IFEval:2292",
+    "madrylab/gsm8k-platinum:d4234f237d1d",
+    "google/IFEval:3732"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    0.01,
+    0.012,
+    0.014,
+    0.016,
+    0.018000000000000002,
+    0.02,
+    0.022,
+    0.024,
+    0.026000000000000002,
+    0.028,
+    0.03,
+    0.032,
+    0.034,
+    4.138793900597294,
+    8.277587801194588,
+    12.416381701791883,
+    16.555175602389177,
+    20.69396950298647,
+    24.832763403583765
+  ],
+  "observations": [
+    {
+      "workload": "google/IFEval:251",
+      "worker": "C3",
+      "latency_s": 4.94609940299415,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.2592140246181197,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 134
+    },
+    {
+      "workload": "google/IFEval:3428",
+      "worker": "C3",
+      "latency_s": 8.288774205982918,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.0028163730166852474,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.3489419562166996,
+        35.45278428619713,
+        0.0,
+        0.0,
+        0.25639765160143446,
+        35.45278428619713,
+        0.0,
+        0.0028163730166852474,
+        1.0
+      ],
+      "output_tokens": 85
+    },
+    {
+      "workload": "mbpp-sanitized:397",
+      "worker": "C3",
+      "latency_s": 10.467520665988559,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.006629954004893079,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428"
+        ]
+      },
+      "features": [
+        1.0,
+        0.847430465097699,
+        17.726392143098565,
+        0.3489419562166996,
+        35.45278428619713,
+        0.2592140246181197,
+        35.45278428619713,
+        1.0,
+        0.006629954004893079,
+        1.0
+      ],
+      "output_tokens": 38
+    },
+    {
+      "workload": "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+      "worker": "C3",
+      "latency_s": 27.363109811005415,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.008826923003653064,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397"
+        ]
+      },
+      "features": [
+        1.0,
+        9.331704886252309,
+        8.863196071549282,
+        1.1963724213143987,
+        53.179176429295694,
+        0.2592140246181197,
+        35.45278428619713,
+        2.0,
+        0.008826923003653064,
+        1.0
+      ],
+      "output_tokens": 195
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+      "worker": "C3",
+      "latency_s": 32.79187834600452,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.010392333992058411,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2"
+        ]
+      },
+      "features": [
+        1.0,
+        3.309963698969836,
+        2.2157990178873206,
+        10.528077307566708,
+        62.04237250084498,
+        0.2592140246181197,
+        35.45278428619713,
+        3.0,
+        0.010392333992058411,
+        1.0
+      ],
+      "output_tokens": 64
+    },
+    {
+      "workload": "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+      "worker": "C3",
+      "latency_s": 65.80141500002355,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.010961983993183821,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da"
+        ]
+      },
+      "features": [
+        1.0,
+        0.20936517373001975,
+        35.45278428619713,
+        13.838041006536544,
+        64.2581715187323,
+        0.2592140246181197,
+        35.45278428619713,
+        4.0,
+        0.010961983993183821,
+        1.0
+      ],
+      "output_tokens": 927
+    },
+    {
+      "workload": "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+      "worker": "C3",
+      "latency_s": 78.16263475798769,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.01199990400345996,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28"
+        ]
+      },
+      "features": [
+        1.0,
+        0.5383675895914793,
+        35.45278428619713,
+        14.047406180266563,
+        99.71095580492943,
+        0.2592140246181197,
+        35.45278428619713,
+        5.0,
+        0.01199990400345996,
+        1.0
+      ],
+      "output_tokens": 339
+    },
+    {
+      "workload": "mbpp-sanitized:59",
+      "worker": "C3",
+      "latency_s": 83.14302861999022,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.01307516501401551,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec"
+        ]
+      },
+      "features": [
+        1.0,
+        0.7078536826110192,
+        17.726392143098565,
+        14.585773769858044,
+        135.16374009112656,
+        0.2592140246181197,
+        35.45278428619713,
+        6.0,
+        0.01307516501401551,
+        1.0
+      ],
+      "output_tokens": 122
+    },
+    {
+      "workload": "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+      "worker": "C3",
+      "latency_s": 125.42357714200625,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.01506934899953194,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59"
+        ]
+      },
+      "features": [
+        1.0,
+        5.244099113428114,
+        35.45278428619713,
+        15.293627452469062,
+        152.89013223422512,
+        0.2592140246181197,
+        35.45278428619713,
+        7.0,
+        0.01506934899953194,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "openai/openai_humaneval:HumanEval/16",
+      "worker": "C3",
+      "latency_s": 130.44941648101667,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.0171109719958622,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526"
+        ]
+      },
+      "features": [
+        1.0,
+        0.847430465097699,
+        17.726392143098565,
+        20.537726565897177,
+        188.34291652042225,
+        0.2592140246181197,
+        35.45278428619713,
+        8.0,
+        0.0171109719958622,
+        1.0
+      ],
+      "output_tokens": 121
+    },
+    {
+      "workload": "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+      "worker": "C3",
+      "latency_s": 162.27289978400222,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.019176033994881436,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6679746019005393,
+        35.45278428619713,
+        21.385157030994876,
+        206.06930866352081,
+        0.2592140246181197,
+        35.45278428619713,
+        9.0,
+        0.019176033994881436,
+        1.0
+      ],
+      "output_tokens": 881
+    },
+    {
+      "workload": "mbpp-sanitized:463",
+      "worker": "C3",
+      "latency_s": 173.16737045100308,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.021051749004982412,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json"
+        ]
+      },
+      "features": [
+        1.0,
+        1.1963724213143987,
+        17.726392143098565,
+        22.053131632895415,
+        241.52209294971794,
+        0.2592140246181197,
+        35.45278428619713,
+        10.0,
+        0.021051749004982412,
+        1.0
+      ],
+      "output_tokens": 280
+    },
+    {
+      "workload": "mbpp-sanitized:301",
+      "worker": "C3",
+      "latency_s": 177.65635341699817,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.023010163014987484,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463"
+        ]
+      },
+      "features": [
+        1.0,
+        0.9670677072291389,
+        17.726392143098565,
+        23.24950405420981,
+        259.2484850928165,
+        0.2592140246181197,
+        35.45278428619713,
+        11.0,
+        0.023010163014987484,
+        1.0
+      ],
+      "output_tokens": 102
+    },
+    {
+      "workload": "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+      "worker": "C3",
+      "latency_s": 194.16846305900253,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.025036328996066004,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301"
+        ]
+      },
+      "features": [
+        1.0,
+        0.04984885088809994,
+        35.45278428619713,
+        24.216571761438953,
+        276.9748772359151,
+        0.2592140246181197,
+        35.45278428619713,
+        12.0,
+        0.025036328996066004,
+        1.0
+      ],
+      "output_tokens": 470
+    },
+    {
+      "workload": "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+      "worker": "C3",
+      "latency_s": 267.2768810200214,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.027220502990530804,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea"
+        ]
+      },
+      "features": [
+        1.0,
+        24.316269463215153,
+        35.45278428619713,
+        24.266420612327053,
+        312.4276615221122,
+        0.2592140246181197,
+        35.45278428619713,
+        13.0,
+        0.027220502990530804,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+      "worker": "C3",
+      "latency_s": 303.08895541500533,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.02918190899072215,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466"
+        ]
+      },
+      "features": [
+        1.0,
+        26.36007234962725,
+        2.2157990178873206,
+        48.5826900755422,
+        347.88044580830933,
+        0.2592140246181197,
+        35.45278428619713,
+        14.0,
+        0.02918190899072215,
+        1.0
+      ],
+      "output_tokens": 8
+    },
+    {
+      "workload": "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+      "worker": "C3",
+      "latency_s": 313.38242882999475,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.03109440900152549,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460"
+        ]
+      },
+      "features": [
+        1.0,
+        2.562230935648337,
+        35.45278428619713,
+        74.94276242516945,
+        350.09624482619665,
+        0.2592140246181197,
+        35.45278428619713,
+        15.0,
+        0.03109440900152549,
+        1.0
+      ],
+      "output_tokens": 221
+    },
+    {
+      "workload": "google/IFEval:1759",
+      "worker": "C3",
+      "latency_s": 349.9708552279917,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 0.033086681010900065,
+          "processed": 0,
+          "total": 38,
+          "decoded": 0
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+          "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5"
+        ]
+      },
+      "features": [
+        1.0,
+        0.2592140246181197,
+        35.45278428619713,
+        77.50499336081779,
+        385.5490291123938,
+        0.2592140246181197,
+        35.45278428619713,
+        16.0,
+        0.033086681010900065,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "mmlu-redux-2.0:high_school_biology:dc63e066aa",
+      "worker": "C3",
+      "latency_s": 346.6139476829849,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:251",
+          "elapsed": 4.138259707018733,
+          "processed": 38,
+          "total": 38,
+          "decoded": 110
+        },
+        "waiting": [
+          "google/IFEval:3428",
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+          "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+          "google/IFEval:1759"
+        ]
+      },
+      "features": [
+        1.0,
+        0.5882164404795793,
+        0.2769748772359151,
+        77.76420738543591,
+        421.0018133985909,
+        0.0,
+        31.644379724203297,
+        17.0,
+        4.138259707018733,
+        1.0
+      ],
+      "output_tokens": 2
+    },
+    {
+      "workload": "allenai/WildChat-1M:9fa6739be924510993bbcd70ba41c816",
+      "worker": "C3",
+      "latency_s": 378.9608092829876,
+      "state": {
+        "active": {
+          "workload": "google/IFEval:3428",
+          "elapsed": 3.3279222690034658,
+          "processed": 47,
+          "total": 47,
+          "decoded": 84
+        },
+        "waiting": [
+          "mbpp-sanitized:397",
+          "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+          "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+          "google/IFEval:1759",
+          "mmlu-redux-2.0:high_school_biology:dc63e066aa"
+        ]
+      },
+      "features": [
+        1.0,
+        0.09969770177619988,
+        35.45278428619713,
+        78.00348186969879,
+        385.8260039896297,
+        0.0,
+        32.54454807522002,
+        17.0,
+        3.3279222690034658,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "platinum-bench/squad:572a020f6aef051400155199",
+      "worker": "C3",
+      "latency_s": 377.8520669329737,
+      "state": {
+        "active": {
+          "workload": "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "elapsed": 1.9373555650236085,
+          "processed": 0,
+          "total": 948,
+          "decoded": 0
+        },
+        "waiting": [
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+          "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+          "google/IFEval:1759",
+          "mmlu-redux-2.0:high_school_biology:dc63e066aa",
+          "allenai/WildChat-1M:9fa6739be924510993bbcd70ba41c816"
+        ]
+      },
+      "features": [
+        1.0,
+        2.0537726565897176,
+        2.2157990178873206,
+        67.92404422012498,
+        394.689200061179,
+        9.331704886252309,
+        8.863196071549282,
+        16.0,
+        1.9373555650236085,
+        1.0
+      ],
+      "output_tokens": 30
+    },
+    {
+      "workload": "google/IFEval:2292",
+      "worker": "C3",
+      "latency_s": 391.4659831740137,
+      "state": {
+        "active": {
+          "workload": "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "elapsed": 6.076192470995011,
+          "processed": 432,
+          "total": 948,
+          "decoded": 0
+        },
+        "waiting": [
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+          "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+          "google/IFEval:1759",
+          "mmlu-redux-2.0:high_school_biology:dc63e066aa",
+          "allenai/WildChat-1M:9fa6739be924510993bbcd70ba41c816",
+          "platinum-bench/squad:572a020f6aef051400155199"
+        ]
+      },
+      "features": [
+        1.0,
+        0.4187303474600395,
+        35.45278428619713,
+        69.9778168767147,
+        396.90499907906633,
+        5.079282406441131,
+        8.863196071549282,
+        17.0,
+        6.076192470995011,
+        1.0
+      ],
+      "output_tokens": 495
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:d4234f237d1d",
+      "worker": "C3",
+      "latency_s": 395.66822886498994,
+      "state": {
+        "active": {
+          "workload": "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "elapsed": 10.217456097016111,
+          "processed": 948,
+          "total": 948,
+          "decoded": 10
+        },
+        "waiting": [
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+          "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+          "google/IFEval:1759",
+          "mmlu-redux-2.0:high_school_biology:dc63e066aa",
+          "allenai/WildChat-1M:9fa6739be924510993bbcd70ba41c816",
+          "platinum-bench/squad:572a020f6aef051400155199",
+          "google/IFEval:2292"
+        ]
+      },
+      "features": [
+        1.0,
+        0.6978839124333992,
+        17.726392143098565,
+        70.39654722417474,
+        432.35778336526346,
+        0.0,
+        8.516977475004389,
+        18.0,
+        10.217456097016111,
+        1.0
+      ],
+      "output_tokens": 219
+    },
+    {
+      "workload": "google/IFEval:3732",
+      "worker": "C3",
+      "latency_s": 417.6385321619746,
+      "state": {
+        "active": {
+          "workload": "abisee/cnn_dailymail:5a7b59bcb8fd89e42a7b75753aad0a59aa4b65a2",
+          "elapsed": 14.353694436023943,
+          "processed": 948,
+          "total": 948,
+          "decoded": 125
+        },
+        "waiting": [
+          "platinum-bench/hotpotqa:5a88f7855542993b751ca8da",
+          "allenai/WildChat-1M:326eee2277b6711c54541679fac9af28",
+          "allenai/WildChat-1M:43469bf611d61f24baadedc6933ca0ec",
+          "mbpp-sanitized:59",
+          "allenai/WildChat-1M:ab00da44ffd03fa9a2bc19fb97abf526",
+          "openai/openai_humaneval:HumanEval/16",
+          "HuggingFaceH4/MATH-500:test/counting_and_probability/25149.json",
+          "mbpp-sanitized:463",
+          "mbpp-sanitized:301",
+          "allenai/WildChat-1M:da7dbca9880448752dd831e7ed45fcea",
+          "allenai/WildChat-1M:1ad3d918a22f9b3e8c54fe9bf69a9466",
+          "dgslibisey/MuSiQue:3hop1__622497_160088_85460",
+          "allenai/WildChat-1M:5a60d08a2c0a806aee87645fa9a6c7f5",
+          "google/IFEval:1759",
+          "mmlu-redux-2.0:high_school_biology:dc63e066aa",
+          "allenai/WildChat-1M:9fa6739be924510993bbcd70ba41c816",
+          "platinum-bench/squad:572a020f6aef051400155199",
+          "google/IFEval:2292",
+          "madrylab/gsm8k-platinum:d4234f237d1d"
+        ]
+      },
+      "features": [
+        1.0,
+        0.40876057728241955,
+        35.45278428619713,
+        71.09443113660814,
+        450.084175508362,
+        0.0,
+        4.535463614738109,
+        19.0,
+        14.353694436023943,
+        1.0
+      ],
+      "output_tokens": 733
+    }
+  ]
+}

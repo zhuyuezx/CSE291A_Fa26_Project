@@ -1,0 +1,269 @@
+{
+  "ids": [
+    "mbpp-sanitized:427",
+    "madrylab/gsm8k-platinum:651fd9585051",
+    "dgslibisey/MuSiQue:3hop2__88342_93066_90766",
+    "platinum-bench/hotpotqa:5ab4304a55429942dd415ec5",
+    "allenai/WildChat-1M:a4b70a38fda26dbd590d013ed0d23094",
+    "allenai/WildChat-1M:cf92788887f12597f40b0cecec0d144a",
+    "allenai/WildChat-1M:1beb3a1d910ce9a30fe7315cb6e174a5",
+    "abisee/cnn_dailymail:a921e8fd4e6f7248c7f9537338489061642e8b37"
+  ],
+  "attempt": "attempt-01",
+  "planned_arrivals_s": [
+    0.0,
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    4.138793900597294,
+    8.277587801194588,
+    12.416381701791883
+  ],
+  "observations": [
+    {
+      "workload": "mbpp-sanitized:427",
+      "worker": "C3",
+      "latency_s": 10.732884136989014,
+      "state": {
+        "active": null,
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        1.2761305827353586,
+        17.726392143098565,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_tokens": 273
+    },
+    {
+      "workload": "madrylab/gsm8k-platinum:651fd9585051",
+      "worker": "C3",
+      "latency_s": 20.763438922993373,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:427",
+          "elapsed": 0.0022677490196656436,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": []
+      },
+      "features": [
+        1.0,
+        0.8075513843872191,
+        17.726392143098565,
+        0.0,
+        0.0,
+        1.273862833715693,
+        17.726392143098565,
+        0.0,
+        0.0022677490196656436,
+        1.0
+      ],
+      "output_tokens": 267
+    },
+    {
+      "workload": "dgslibisey/MuSiQue:3hop2__88342_93066_90766",
+      "worker": "C3",
+      "latency_s": 71.06940740800928,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:427",
+          "elapsed": 0.0032828300027176738,
+          "processed": 0,
+          "total": 0,
+          "decoded": 0
+        },
+        "waiting": [
+          "madrylab/gsm8k-platinum:651fd9585051"
+        ]
+      },
+      "features": [
+        1.0,
+        33.75764182142128,
+        2.2157990178873206,
+        0.8075513843872191,
+        17.726392143098565,
+        1.272847752732641,
+        17.726392143098565,
+        1.0,
+        0.0032828300027176738,
+        1.0
+      ],
+      "output_tokens": 5
+    },
+    {
+      "workload": "platinum-bench/hotpotqa:5ab4304a55429942dd415ec5",
+      "worker": "C3",
+      "latency_s": 75.53979183500633,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:427",
+          "elapsed": 0.00850385901867412,
+          "processed": 0,
+          "total": 140,
+          "decoded": 0
+        },
+        "waiting": [
+          "madrylab/gsm8k-platinum:651fd9585051",
+          "dgslibisey/MuSiQue:3hop2__88342_93066_90766"
+        ]
+      },
+      "features": [
+        1.0,
+        2.7715961093783568,
+        2.2157990178873206,
+        34.5651932058085,
+        19.942191160985885,
+        1.2761305827353586,
+        17.726392143098565,
+        2.0,
+        0.00850385901867412,
+        1.0
+      ],
+      "output_tokens": 50
+    },
+    {
+      "workload": "allenai/WildChat-1M:a4b70a38fda26dbd590d013ed0d23094",
+      "worker": "C3",
+      "latency_s": 98.66245314097614,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:427",
+          "elapsed": 0.008755886025028303,
+          "processed": 0,
+          "total": 140,
+          "decoded": 0
+        },
+        "waiting": [
+          "madrylab/gsm8k-platinum:651fd9585051",
+          "dgslibisey/MuSiQue:3hop2__88342_93066_90766",
+          "platinum-bench/hotpotqa:5ab4304a55429942dd415ec5"
+        ]
+      },
+      "features": [
+        1.0,
+        0.37885126674955955,
+        35.45278428619713,
+        37.336789315186856,
+        22.157990178873206,
+        1.2761305827353586,
+        17.726392143098565,
+        3.0,
+        0.008755886025028303,
+        1.0
+      ],
+      "output_tokens": 654
+    },
+    {
+      "workload": "allenai/WildChat-1M:cf92788887f12597f40b0cecec0d144a",
+      "worker": "C3",
+      "latency_s": 98.12448800398852,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:427",
+          "elapsed": 4.138570541021181,
+          "processed": 140,
+          "total": 140,
+          "decoded": 82
+        },
+        "waiting": [
+          "madrylab/gsm8k-platinum:651fd9585051",
+          "dgslibisey/MuSiQue:3hop2__88342_93066_90766",
+          "platinum-bench/hotpotqa:5ab4304a55429942dd415ec5",
+          "allenai/WildChat-1M:a4b70a38fda26dbd590d013ed0d23094"
+        ]
+      },
+      "features": [
+        1.0,
+        0.20936517373001975,
+        35.45278428619713,
+        37.71564058193642,
+        57.610774465070335,
+        0.0,
+        14.887399651430435,
+        4.0,
+        4.138570541021181,
+        1.0
+      ],
+      "output_tokens": 97
+    },
+    {
+      "workload": "allenai/WildChat-1M:1beb3a1d910ce9a30fe7315cb6e174a5",
+      "worker": "C3",
+      "latency_s": 130.95694519099197,
+      "state": {
+        "active": {
+          "workload": "mbpp-sanitized:427",
+          "elapsed": 8.277088626025943,
+          "processed": 140,
+          "total": 140,
+          "decoded": 202
+        },
+        "waiting": [
+          "madrylab/gsm8k-platinum:651fd9585051",
+          "dgslibisey/MuSiQue:3hop2__88342_93066_90766",
+          "platinum-bench/hotpotqa:5ab4304a55429942dd415ec5",
+          "allenai/WildChat-1M:a4b70a38fda26dbd590d013ed0d23094",
+          "allenai/WildChat-1M:cf92788887f12597f40b0cecec0d144a"
+        ]
+      },
+      "features": [
+        1.0,
+        0.9072490861634189,
+        35.45278428619713,
+        37.92500575566643,
+        93.06355875126746,
+        0.0,
+        10.732776492891709,
+        5.0,
+        8.277088626025943,
+        1.0
+      ],
+      "output_tokens": 1024
+    },
+    {
+      "workload": "abisee/cnn_dailymail:a921e8fd4e6f7248c7f9537338489061642e8b37",
+      "worker": "C3",
+      "latency_s": 138.885155742988,
+      "state": {
+        "active": {
+          "workload": "madrylab/gsm8k-platinum:651fd9585051",
+          "elapsed": 1.678880718012806,
+          "processed": 93,
+          "total": 93,
+          "decoded": 24
+        },
+        "waiting": [
+          "dgslibisey/MuSiQue:3hop2__88342_93066_90766",
+          "platinum-bench/hotpotqa:5ab4304a55429942dd415ec5",
+          "allenai/WildChat-1M:a4b70a38fda26dbd590d013ed0d23094",
+          "allenai/WildChat-1M:cf92788887f12597f40b0cecec0d144a",
+          "allenai/WildChat-1M:1beb3a1d910ce9a30fe7315cb6e174a5"
+        ]
+      },
+      "features": [
+        1.0,
+        6.5301994663410925,
+        8.863196071549282,
+        38.024703457442634,
+        110.78995089436603,
+        0.0,
+        16.89546751139082,
+        5.0,
+        1.678880718012806,
+        1.0
+      ],
+      "output_tokens": 153
+    }
+  ]
+}

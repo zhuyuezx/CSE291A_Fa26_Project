@@ -1,0 +1,45 @@
+{
+  "new_rows": 1152,
+  "sets": {
+    "Phase2/data/workloads/pool.jsonl": {
+      "excluded_ids": 3105,
+      "excluded_texts": 3373,
+      "id_overlap": 0,
+      "alternate_id_overlap": 0,
+      "text_overlap": 0
+    },
+    "models/phase2/workloads-secondary-chat/pool.jsonl": {
+      "excluded_ids": 7255,
+      "excluded_texts": 7523,
+      "id_overlap": 0,
+      "alternate_id_overlap": 0,
+      "text_overlap": 0
+    },
+    "models/phase2/length-extension-20261127/prompts.jsonl": {
+      "excluded_ids": 1457,
+      "excluded_texts": 1457,
+      "id_overlap": 0,
+      "alternate_id_overlap": 0,
+      "text_overlap": 0
+    },
+    "models/phase2/length-extension2-20261127/prompts.jsonl": {
+      "excluded_ids": 2600,
+      "excluded_texts": 2600,
+      "id_overlap": 0,
+      "alternate_id_overlap": 0,
+      "text_overlap": 0
+    },
+    "models/phase2/**/plan*.json": {
+      "excluded_ids": 4441,
+      "excluded_texts": 0,
+      "id_overlap": 0,
+      "alternate_id_overlap": 0,
+      "text_overlap": 0
+    }
+  },
+  "rag_short_paragraph_overlap_with_used_prompts": 0,
+  "code_max_description_jaccard_vs_used": 0.6875,
+  "within_cohort_duplicate_ids": 0,
+  "within_cohort_duplicate_texts": 0,
+  "all_zero": true
+}

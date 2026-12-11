@@ -1,0 +1,71 @@
+{
+  "plan_sha256": "1a70980ca9bec90e64bdb4883b22bb53521833800fc7df3b6364389d76b96940",
+  "models_sha256": "9ace6d50be04774cba210b7f9717c1a0a8ca3a9752341f0ab8b297826478f2f6",
+  "capability_sha256": "8dad763b722e0bc71aaff79a2e67436f61e4148cb96e46dfe127637998e4570a",
+  "ep_bundle_sha256": "71ce872424e3a1f0e86281c21379b4bf3843fec9da486a77e0eea7c663e4ecb8",
+  "anchors_sha256": [
+    "59aebd6e3a2b808ea7d38b488ec5431e56e5b74b8c7ae2b1c860d2773e03ba99",
+    "80c148ffa096ed54e366f042444beabddabe566a6beaaf134929312f851c1257",
+    "ad20a27c97a4e8c3d61b4816220f1960cb61091e7eb9e7d34313e4054f8a63a3"
+  ],
+  "endpoints": {
+    "T4": "http://172.31.11.54:8080",
+    "L4A": "http://172.31.56.6:8080",
+    "L4B": "http://172.31.48.197:8080"
+  },
+  "deadline": 25.0,
+  "timeout": 5400.0,
+  "max_inflight": 256,
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "templates_sha256": {
+    "T4": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "L4A": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025",
+    "L4B": "22aed333a373c5b6a3e79f2dabb656fe37e3b68fed399f1719a4f7db6985e025"
+  },
+  "deployment": {
+    "T4": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "L4A": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    },
+    "L4B": {
+      "model": "Qwen3.5-2B-Q4_K_M.gguf",
+      "build": "b1-44c20b1",
+      "context": 16384
+    }
+  },
+  "hardware": {
+    "T4": {
+      "prefill_tps": 3308.416403506015,
+      "decode_tps": 118.06377710326164,
+      "health_rtt_s": 0.002146201964933425
+    },
+    "L4A": {
+      "prefill_tps": 875.0973702590835,
+      "decode_tps": 15.251312507060268,
+      "health_rtt_s": 0.0014087290037423372
+    },
+    "L4B": {
+      "prefill_tps": 879.4167812815306,
+      "decode_tps": 15.591066732606933,
+      "health_rtt_s": 0.001535571995191276
+    }
+  },
+  "join_at": 500,
+  "joining_worker": "L4B",
+  "leave_at": null,
+  "leaving_worker": null,
+  "ro_pool_sha256": "0025f703865ae92aea26dc3e7020848f2fbc2ff50027ba95f222e456f047be06",
+  "ro_beta": 0.25
+}

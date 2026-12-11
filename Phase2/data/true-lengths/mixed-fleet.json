@@ -1,0 +1,5012 @@
+{
+  "purpose": "measured output tokens per request and device (ro-s-oracle diagnostic)",
+  "plan_dataset_sha256": "e4b3c387c23e72b98107396ffac08045d7dba6e9f913548d1f522398c641df76",
+  "devices": [
+    "T4",
+    "C2",
+    "C3"
+  ],
+  "same": {},
+  "lengths": {
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/190.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:109": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:81cf1dbf1d590ab7fff247b97e11001d": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:57274a8ff1498d1400e8f5bd": {
+      "T4": 54,
+      "C2": 54,
+      "C3": 5
+    },
+    "rajpurkar/squad_v2:5ad24fb7d7d075001a428c95": {
+      "T4": 49,
+      "C2": 49,
+      "C3": 49
+    },
+    "allenai/IFBench_test:226": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:57274f49f1498d1400e8f620": {
+      "T4": 29,
+      "C2": 29,
+      "C3": 29
+    },
+    "madrylab/gsm8k-platinum:caa201487f85": {
+      "T4": 314,
+      "C2": 304,
+      "C3": 310
+    },
+    "hotpotqa/hotpot_qa:5a735bae55429901807dafef": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/IFBench_test:250": {
+      "T4": 44,
+      "C2": 76,
+      "C3": 1024
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:11340165656": {
+      "T4": 19,
+      "C2": 19,
+      "C3": 19
+    },
+    "rajpurkar/squad_v2:5a82458131013a001a335389": {
+      "T4": 60,
+      "C2": 60,
+      "C3": 60
+    },
+    "rajpurkar/squad_v2:5729e2b76aef0514001550ce": {
+      "T4": 39,
+      "C2": 40,
+      "C3": 40
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:73311636238": {
+      "T4": 220,
+      "C2": 217,
+      "C3": 215
+    },
+    "hotpotqa/hotpot_qa:5abc17c25542993a06baf85b": {
+      "T4": 9,
+      "C2": 9,
+      "C3": 9
+    },
+    "allenai/WildChat-1M:f28630d07dab08bf8c55bfe9b543fc6e": {
+      "T4": 1024,
+      "C2": 584,
+      "C3": 633
+    },
+    "mmlu-redux-2.0:econometrics:1b106ff588": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "allenai/WildChat-1M:25d364fff1b365145ca8c1c580daff07": {
+      "T4": 371,
+      "C2": 202,
+      "C3": 202
+    },
+    "rajpurkar/squad_v2:5728827b2ca10214002da42a": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "allenai/IFBench_test:163": {
+      "T4": 81,
+      "C2": 81,
+      "C3": 83
+    },
+    "allenai/IFBench_test:221": {
+      "T4": 1024,
+      "C2": 102,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5ad2442bd7d075001a428a3e": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/1252.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:prehistory:3c192ba893": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_344": {
+      "T4": 40,
+      "C2": 40,
+      "C3": 40
+    },
+    "rajpurkar/squad_v2:570d529fb3d812140066d6bc": {
+      "T4": 64,
+      "C2": 62,
+      "C3": 64
+    },
+    "hotpotqa/hotpot_qa:5a72c6f65542994cef4bc402": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 4
+    },
+    "allenai/WildChat-1M:349c126d750244e2c966ce4dd34aa814": {
+      "T4": 378,
+      "C2": 438,
+      "C3": 506
+    },
+    "mmlu-redux-2.0:high_school_physics:b790d2fcef": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:70946ee41cff": {
+      "T4": 284,
+      "C2": 284,
+      "C3": 284
+    },
+    "rajpurkar/squad_v2:5ad40639604f3c001a3ffe4d": {
+      "T4": 63,
+      "C2": 64,
+      "C3": 64
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:34189452307": {
+      "T4": 201,
+      "C2": 201,
+      "C3": 203
+    },
+    "allenai/WildChat-1M:18d78bd906c35c59552ef1c1bf03bc0c": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5730131c947a6a140053d054": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:20088617638": {
+      "T4": 300,
+      "C2": 196,
+      "C3": 196
+    },
+    "mmlu-redux-2.0:human_sexuality:b26cab3631": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/1566.json": {
+      "T4": 919,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "madrylab/gsm8k-platinum:f98ec0ef7cf2": {
+      "T4": 214,
+      "C2": 216,
+      "C3": 216
+    },
+    "rajpurkar/squad_v2:5726431d271a42140099d7f8": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 39
+    },
+    "mmlu-redux-2.0:miscellaneous:7c0aa9c7b2": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5acfea9277cf76001a68648d": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:72812434069": {
+      "T4": 407,
+      "C2": 473,
+      "C3": 426
+    },
+    "mmlu-redux-2.0:nutrition:a727004f5f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:285": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:b6932fb003632fa937735b94d7fab215": {
+      "T4": 1024,
+      "C2": 102,
+      "C3": 1024
+    },
+    "hotpotqa/hotpot_qa:5abd1529554299114383a1e3": {
+      "T4": 31,
+      "C2": 27,
+      "C3": 54
+    },
+    "rajpurkar/squad_v2:5726542ff1498d1400e8dc28": {
+      "T4": 49,
+      "C2": 49,
+      "C3": 49
+    },
+    "madrylab/gsm8k-platinum:1fbd9903dfd5": {
+      "T4": 164,
+      "C2": 170,
+      "C3": 215
+    },
+    "rajpurkar/squad_v2:5737a84dc3c5551400e51f5b": {
+      "T4": 31,
+      "C2": 31,
+      "C3": 31
+    },
+    "dgslibisey/MuSiQue:4hop1__131611_32392_823060_610794": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "abisee/cnn_dailymail:c61bca1995c65675d572f131b24bfd83acb6bdfa": {
+      "T4": 127,
+      "C2": 105,
+      "C3": 113
+    },
+    "allenai/IFBench_test:239": {
+      "T4": 84,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:moral_disputes:edb2682a9f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:09e80ea7130f9874415d8bde53be3e2c": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "madrylab/gsm8k-platinum:30a59fdbf442": {
+      "T4": 323,
+      "C2": 354,
+      "C3": 305
+    },
+    "allenai/IFBench_test:175": {
+      "T4": 197,
+      "C2": 1024,
+      "C3": 226
+    },
+    "allenai/IFBench_test:219": {
+      "T4": 105,
+      "C2": 35,
+      "C3": 35
+    },
+    "allenai/WildChat-1M:fa1fd1c05c064ed551ac1ad27f5a7c1c": {
+      "T4": 175,
+      "C2": 304,
+      "C3": 394
+    },
+    "abisee/cnn_dailymail:ebc4f4933e26041284191b5f96dec894ba8f7c64": {
+      "T4": 115,
+      "C2": 118,
+      "C3": 116
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:9781597925": {
+      "T4": 61,
+      "C2": 61,
+      "C3": 61
+    },
+    "allenai/WildChat-1M:e987d61b5a8636b9062620d0145c77be": {
+      "T4": 558,
+      "C2": 732,
+      "C3": 789
+    },
+    "abisee/cnn_dailymail:6394f51b120ceb3da5e7b53dd5167fc4cf80b514": {
+      "T4": 119,
+      "C2": 120,
+      "C3": 113
+    },
+    "madrylab/gsm8k-platinum:056663a4e2dd": {
+      "T4": 351,
+      "C2": 481,
+      "C3": 339
+    },
+    "rajpurkar/squad_v2:5ad257e2d7d075001a428d99": {
+      "T4": 24,
+      "C2": 24,
+      "C3": 14
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1512.json": {
+      "T4": 1024,
+      "C2": 686,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:formal_logic:da54bf62c1": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:14119930756": {
+      "T4": 143,
+      "C2": 111,
+      "C3": 102
+    },
+    "hotpotqa/hotpot_qa:5ab6644655429954757d327d": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:formal_logic:1f5c8c29e6": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/858.json": {
+      "T4": 516,
+      "C2": 498,
+      "C3": 498
+    },
+    "mmlu-redux-2.0:high_school_chemistry:d22852891a": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5abce7d755429959677d6b3a": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:25620946561": {
+      "T4": 149,
+      "C2": 210,
+      "C3": 151
+    },
+    "allenai/WildChat-1M:d9563f0b2be256ed88a6bfc39fe6452b": {
+      "T4": 849,
+      "C2": 786,
+      "C3": 656
+    },
+    "allenai/IFBench_test:161": {
+      "T4": 143,
+      "C2": 147,
+      "C3": 171
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/483.json": {
+      "T4": 703,
+      "C2": 702,
+      "C3": 701
+    },
+    "mmlu-redux-2.0:sociology:1aa19d046f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:573083dc2461fd1900a9ce70": {
+      "T4": 55,
+      "C2": 58,
+      "C3": 55
+    },
+    "mmlu-redux-2.0:electrical_engineering:2a528f0bee": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:8847454538": {
+      "T4": 118,
+      "C2": 54,
+      "C3": 118
+    },
+    "rajpurkar/squad_v2:5ad3ad01604f3c001a3febd4": {
+      "T4": 62,
+      "C2": 5,
+      "C3": 5
+    },
+    "hotpotqa/hotpot_qa:5ab878ba55429916710eb06c": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:dda2701ad04f670026463d7e18cf584f": {
+      "T4": 862,
+      "C2": 1014,
+      "C3": 982
+    },
+    "rajpurkar/squad_v2:5ad153e9645df0001a2d1797": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:572ffe6fb2c2fd14005686f0": {
+      "T4": 30,
+      "C2": 29,
+      "C3": 29
+    },
+    "rajpurkar/squad_v2:5a3e307f378766001a0024d7": {
+      "T4": 46,
+      "C2": 39,
+      "C3": 39
+    },
+    "dgslibisey/MuSiQue:2hop__557743_92763": {
+      "T4": 20,
+      "C2": 7,
+      "C3": 7
+    },
+    "mmlu-redux-2.0:high_school_european_history:0232d45a5d": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:70114443561": {
+      "T4": 59,
+      "C2": 150,
+      "C3": 59
+    },
+    "rajpurkar/squad_v2:56de4b5c4396321400ee2799": {
+      "T4": 33,
+      "C2": 33,
+      "C3": 34
+    },
+    "rajpurkar/squad_v2:5ad3dbc6604f3c001a3ff3eb": {
+      "T4": 37,
+      "C2": 37,
+      "C3": 37
+    },
+    "allenai/WildChat-1M:93da50c3f77625fd2ed7183d88f9bd3a": {
+      "T4": 601,
+      "C2": 459,
+      "C3": 673
+    },
+    "rajpurkar/squad_v2:5acfa09277cf76001a6855cb": {
+      "T4": 23,
+      "C2": 23,
+      "C3": 5
+    },
+    "rajpurkar/squad_v2:5727500f708984140094dbfe": {
+      "T4": 31,
+      "C2": 31,
+      "C3": 31
+    },
+    "rajpurkar/squad_v2:57286951ff5b5019007da211": {
+      "T4": 42,
+      "C2": 64,
+      "C3": 5
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:26130802033": {
+      "T4": 107,
+      "C2": 107,
+      "C3": 96
+    },
+    "allenai/WildChat-1M:c658c891e81adf85be463547da71fb4f": {
+      "T4": 720,
+      "C2": 817,
+      "C3": 839
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_287": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 39
+    },
+    "rajpurkar/squad_v2:5acfebe477cf76001a6864da": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "hotpotqa/hotpot_qa:5a7571095542992d0ec05f97": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "rajpurkar/squad_v2:570d32e4fed7b91900d45d01": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 39
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/2584.json": {
+      "T4": 481,
+      "C2": 502,
+      "C3": 476
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:22315393725": {
+      "T4": 21,
+      "C2": 21,
+      "C3": 21
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:30907654997": {
+      "T4": 49,
+      "C2": 54,
+      "C3": 49
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/73.json": {
+      "T4": 531,
+      "C2": 544,
+      "C3": 508
+    },
+    "allenai/IFBench_test:60": {
+      "T4": 82,
+      "C2": 86,
+      "C3": 72
+    },
+    "allenai/IFBench_test:162": {
+      "T4": 702,
+      "C2": 344,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:56e1bc3ae3433e1400423106": {
+      "T4": 64,
+      "C2": 5,
+      "C3": 5
+    },
+    "rajpurkar/squad_v2:5a3e4a34378766001a002553": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:57294209af94a219006aa202": {
+      "T4": 53,
+      "C2": 53,
+      "C3": 53
+    },
+    "allenai/WildChat-1M:acb6bb355f9e9632b8a6f6c29f36bc96": {
+      "T4": 942,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:us_foreign_policy:e17fdb3540": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_8": {
+      "T4": 26,
+      "C2": 26,
+      "C3": 26
+    },
+    "allenai/WildChat-1M:ae67e40e36ea04fa2315cc2a9a2f29fd": {
+      "T4": 824,
+      "C2": 644,
+      "C3": 548
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:24100401516": {
+      "T4": 262,
+      "C2": 169,
+      "C3": 275
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:3982467155": {
+      "T4": 209,
+      "C2": 208,
+      "C3": 209
+    },
+    "mmlu-redux-2.0:conceptual_physics:1dc686c43f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/345.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_117": {
+      "T4": 53,
+      "C2": 53,
+      "C3": 58
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:4494895629": {
+      "T4": 99,
+      "C2": 99,
+      "C3": 97
+    },
+    "dgslibisey/MuSiQue:2hop__60880_87295": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "mmlu-redux-2.0:college_medicine:0faf534580": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:167": {
+      "T4": 30,
+      "C2": 30,
+      "C3": 36
+    },
+    "rajpurkar/squad_v2:57265200708984140094c239": {
+      "T4": 39,
+      "C2": 40,
+      "C3": 39
+    },
+    "mmlu-redux-2.0:electrical_engineering:97c844fcbd": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5a38bd58a4b263001a8c18f1": {
+      "T4": 64,
+      "C2": 52,
+      "C3": 9
+    },
+    "allenai/IFBench_test:129": {
+      "T4": 743,
+      "C2": 468,
+      "C3": 424
+    },
+    "rajpurkar/squad_v2:56e1aff7cd28a01900c67a6b": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 48
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/342.json": {
+      "T4": 302,
+      "C2": 333,
+      "C3": 340
+    },
+    "madrylab/gsm8k-platinum:3e86357fe621": {
+      "T4": 504,
+      "C2": 504,
+      "C3": 512
+    },
+    "mmlu-redux-2.0:anatomy:dd64d3a47a": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:29744046910": {
+      "T4": 44,
+      "C2": 44,
+      "C3": 44
+    },
+    "rajpurkar/squad_v2:5ad4fbeb5b96ef001a10a884": {
+      "T4": 19,
+      "C2": 19,
+      "C3": 19
+    },
+    "rajpurkar/squad_v2:5ad4cd6e5b96ef001a10a126": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 6
+    },
+    "rajpurkar/squad_v2:5705e99452bb89140068968b": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:f8396d137c83eb3a3cde988ec5dbcfd0": {
+      "T4": 464,
+      "C2": 563,
+      "C3": 546
+    },
+    "mmlu-redux-2.0:human_sexuality:384905b75f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:3hop1__132968_40769_64047": {
+      "T4": 61,
+      "C2": 60,
+      "C3": 61
+    },
+    "allenai/WildChat-1M:7d828ef57004b544add5a0fb86fe9a60": {
+      "T4": 1024,
+      "C2": 502,
+      "C3": 502
+    },
+    "madrylab/gsm8k-platinum:9b3e9e78868a": {
+      "T4": 314,
+      "C2": 388,
+      "C3": 345
+    },
+    "mmlu-redux-2.0:high_school_mathematics:4fce1bb07c": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:professional_medicine:09d036daf6": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:abstract_algebra:8d4dc77b72": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5729f06f1d04691400779676": {
+      "T4": 54,
+      "C2": 47,
+      "C3": 54
+    },
+    "rajpurkar/squad_v2:572ffd75b2c2fd14005686e7": {
+      "T4": 31,
+      "C2": 46,
+      "C3": 45
+    },
+    "rajpurkar/squad_v2:57332b66d058e614000b575c": {
+      "T4": 54,
+      "C2": 54,
+      "C3": 54
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:74982506066": {
+      "T4": 210,
+      "C2": 232,
+      "C3": 245
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:26131001093": {
+      "T4": 338,
+      "C2": 338,
+      "C3": 314
+    },
+    "abisee/cnn_dailymail:a1563b38123f580b003afc07a6599affc7225785": {
+      "T4": 150,
+      "C2": 159,
+      "C3": 256
+    },
+    "dgslibisey/MuSiQue:3hop2__140194_16797_51068": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 6
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:72548577997": {
+      "T4": 317,
+      "C2": 288,
+      "C3": 314
+    },
+    "allenai/WildChat-1M:67fb0a473ed7973d4c74d03d4ec05dd7": {
+      "T4": 551,
+      "C2": 504,
+      "C3": 628
+    },
+    "dgslibisey/MuSiQue:2hop__30390_92972": {
+      "T4": 58,
+      "C2": 54,
+      "C3": 58
+    },
+    "madrylab/gsm8k-platinum:1cedac7eb3b3": {
+      "T4": 237,
+      "C2": 257,
+      "C3": 275
+    },
+    "abisee/cnn_dailymail:7b9b939914d2fae48df7344949075aa9a178f0a4": {
+      "T4": 115,
+      "C2": 133,
+      "C3": 122
+    },
+    "mmlu-redux-2.0:high_school_world_history:f74077d706": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:240": {
+      "T4": 398,
+      "C2": 394,
+      "C3": 1024
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/1102.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:572759dbdd62a815002e9b97": {
+      "T4": 57,
+      "C2": 64,
+      "C3": 57
+    },
+    "dgslibisey/MuSiQue:2hop__785711_73244": {
+      "T4": 12,
+      "C2": 15,
+      "C3": 12
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:34685436319": {
+      "T4": 81,
+      "C2": 81,
+      "C3": 81
+    },
+    "allenai/IFBench_test:169": {
+      "T4": 54,
+      "C2": 56,
+      "C3": 46
+    },
+    "hotpotqa/hotpot_qa:5abda4dd55429965af743d95": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:professional_law:46dae58262": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad28c93d7d075001a429a11": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5ad403df604f3c001a3ffd9c": {
+      "T4": 36,
+      "C2": 36,
+      "C3": 26
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/1199.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5ad2616fd7d075001a429038": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_216": {
+      "T4": 35,
+      "C2": 35,
+      "C3": 35
+    },
+    "mmlu-redux-2.0:moral_disputes:d4b6079e93": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5a63835a68151a001a92232f": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:0e7a48c1b2296aad39ee638fa3490934": {
+      "T4": 74,
+      "C2": 69,
+      "C3": 68
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/1994.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "dgslibisey/MuSiQue:2hop__706637_93362": {
+      "T4": 10,
+      "C2": 10,
+      "C3": 10
+    },
+    "hotpotqa/hotpot_qa:5a8796f75542996e4f308865": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:4255161234": {
+      "T4": 94,
+      "C2": 94,
+      "C3": 94
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/1275.json": {
+      "T4": 541,
+      "C2": 769,
+      "C3": 577
+    },
+    "rajpurkar/squad_v2:572824f13acd2414000df593": {
+      "T4": 42,
+      "C2": 42,
+      "C3": 42
+    },
+    "mmlu-redux-2.0:moral_disputes:23500f5920": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5ac3b5d3554299741d48a2f3": {
+      "T4": 46,
+      "C2": 46,
+      "C3": 46
+    },
+    "allenai/IFBench_test:184": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:prehistory:92cfdd5bcd": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:56de15dbcffd8e1900b4b5ca": {
+      "T4": 22,
+      "C2": 20,
+      "C3": 5
+    },
+    "rajpurkar/squad_v2:5ad271c2d7d075001a429472": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/14.json": {
+      "T4": 316,
+      "C2": 332,
+      "C3": 316
+    },
+    "mmlu-redux-2.0:nutrition:d9a2dddca7": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:229": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5ad0331877cf76001a686e19": {
+      "T4": 61,
+      "C2": 44,
+      "C3": 61
+    },
+    "mmlu-redux-2.0:college_physics:92bdf4204f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:6615e55485cf8b9530ac83e43b8f4dcc": {
+      "T4": 962,
+      "C2": 684,
+      "C3": 653
+    },
+    "mmlu-redux-2.0:formal_logic:8554ef38ab": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/1281.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:college_biology:c6b3569002": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:2hop__530579_13529": {
+      "T4": 42,
+      "C2": 42,
+      "C3": 23
+    },
+    "allenai/WildChat-1M:f4c1261ea322c8d253b1ec96184e7454": {
+      "T4": 674,
+      "C2": 595,
+      "C3": 592
+    },
+    "dgslibisey/MuSiQue:3hop1__527372_339990_54675": {
+      "T4": 26,
+      "C2": 15,
+      "C3": 15
+    },
+    "rajpurkar/squad_v2:5ad56fe65b96ef001a10aec4": {
+      "T4": 64,
+      "C2": 62,
+      "C3": 63
+    },
+    "mmlu-redux-2.0:machine_learning:6f9ce3dd92": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:294": {
+      "T4": 98,
+      "C2": 383,
+      "C3": 364
+    },
+    "hotpotqa/hotpot_qa:5a73ae3b55429978a71e907c": {
+      "T4": 47,
+      "C2": 57,
+      "C3": 47
+    },
+    "dgslibisey/MuSiQue:4hop1__51465_53706_795904_580996": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:20511562487": {
+      "T4": 512,
+      "C2": 407,
+      "C3": 390
+    },
+    "abisee/cnn_dailymail:c04a85245d800d3c8b96972f79afcd1acbb4739a": {
+      "T4": 149,
+      "C2": 157,
+      "C3": 255
+    },
+    "rajpurkar/squad_v2:572991943f37b319004784a1": {
+      "T4": 45,
+      "C2": 45,
+      "C3": 45
+    },
+    "rajpurkar/squad_v2:56e1febfe3433e1400423239": {
+      "T4": 39,
+      "C2": 31,
+      "C3": 7
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:31822294193": {
+      "T4": 65,
+      "C2": 65,
+      "C3": 65
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:70839459456": {
+      "T4": 47,
+      "C2": 89,
+      "C3": 53
+    },
+    "allenai/WildChat-1M:2b9c927832ac428c7dc0fa87628d55fc": {
+      "T4": 57,
+      "C2": 57,
+      "C3": 57
+    },
+    "dgslibisey/MuSiQue:2hop__123148_5385": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_biology:c8fb972e7b": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "abisee/cnn_dailymail:4c23f3a0257988748554630a6a9889152a74d280": {
+      "T4": 144,
+      "C2": 114,
+      "C3": 110
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:72389350436": {
+      "T4": 127,
+      "C2": 127,
+      "C3": 127
+    },
+    "allenai/WildChat-1M:255db887b9f7df54c9e7ab0578780c11": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 748
+    },
+    "madrylab/gsm8k-platinum:a60baa221167": {
+      "T4": 387,
+      "C2": 382,
+      "C3": 316
+    },
+    "mmlu-redux-2.0:high_school_government_and_politics:38f0a6e4ac": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:3hop1__857_846_7846": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "rajpurkar/squad_v2:5729727baf94a219006aa439": {
+      "T4": 48,
+      "C2": 48,
+      "C3": 48
+    },
+    "madrylab/gsm8k-platinum:381bd36ced80": {
+      "T4": 386,
+      "C2": 385,
+      "C3": 381
+    },
+    "rajpurkar/squad_v2:5733da01d058e614000b63fa": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 28
+    },
+    "mmlu-redux-2.0:high_school_geography:bac956d00c": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:computer_security:78e2934263": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:71659945778": {
+      "T4": 48,
+      "C2": 48,
+      "C3": 27
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/1291.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1002
+    },
+    "allenai/WildChat-1M:c41e65e7370c980766f6bf9695fe92f5": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:10": {
+      "T4": 75,
+      "C2": 75,
+      "C3": 1024
+    },
+    "abisee/cnn_dailymail:fec101a8aa079cd9fe726fa2c7f7fe56a82d5fb7": {
+      "T4": 156,
+      "C2": 155,
+      "C3": 141
+    },
+    "hotpotqa/hotpot_qa:5adc46665542994650320cc8": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:13281769514": {
+      "T4": 140,
+      "C2": 130,
+      "C3": 155
+    },
+    "rajpurkar/squad_v2:572855973acd2414000df929": {
+      "T4": 30,
+      "C2": 30,
+      "C3": 30
+    },
+    "rajpurkar/squad_v2:5a55319c134fea001a0e19be": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:6d168bfbb6aad433808628b44b63d611": {
+      "T4": 521,
+      "C2": 520,
+      "C3": 342
+    },
+    "rajpurkar/squad_v2:57337ddc4776f41900660bbc": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 40
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/776.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5acfe80877cf76001a6863f0": {
+      "T4": 33,
+      "C2": 33,
+      "C3": 31
+    },
+    "allenai/WildChat-1M:3af5056c5d60fce2cf99d4c286f95e02": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_99": {
+      "T4": 52,
+      "C2": 52,
+      "C3": 52
+    },
+    "hotpotqa/hotpot_qa:5a80abec5542996402f6a5e1": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:college_computer_science:972991cf80": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "abisee/cnn_dailymail:318203b9b3f62c9b609c902ef4540d259a2bc3f4": {
+      "T4": 169,
+      "C2": 151,
+      "C3": 149
+    },
+    "mmlu-redux-2.0:security_studies:53392e5746": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:college_physics:dcdffb541b": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:31039094990": {
+      "T4": 18,
+      "C2": 18,
+      "C3": 18
+    },
+    "allenai/IFBench_test:274": {
+      "T4": 134,
+      "C2": 134,
+      "C3": 133
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:1457496221": {
+      "T4": 108,
+      "C2": 157,
+      "C3": 159
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:3340089883": {
+      "T4": 105,
+      "C2": 110,
+      "C3": 105
+    },
+    "abisee/cnn_dailymail:02d9ae3f836987de3360ea6d5029707b4e563912": {
+      "T4": 90,
+      "C2": 98,
+      "C3": 90
+    },
+    "mmlu-redux-2.0:high_school_psychology:dc4da4376b": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5acfe40a77cf76001a686391": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_354": {
+      "T4": 35,
+      "C2": 35,
+      "C3": 35
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:28097083869": {
+      "T4": 203,
+      "C2": 204,
+      "C3": 203
+    },
+    "allenai/WildChat-1M:58b4d3dce037b7cb1691bfb304ce1676": {
+      "T4": 1024,
+      "C2": 525,
+      "C3": 1024
+    },
+    "dgslibisey/MuSiQue:3hop1__139773_88110_77129": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "allenai/IFBench_test:238": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5a7b086921c2de001afe9d01": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:89f4fc0bc12b472c76855ecb81a3ffd9": {
+      "T4": 180,
+      "C2": 179,
+      "C3": 178
+    },
+    "mmlu-redux-2.0:anatomy:e406e6d133": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:263": {
+      "T4": 134,
+      "C2": 98,
+      "C3": 124
+    },
+    "abisee/cnn_dailymail:d1c825891b2464e5af6ee3e0940687e551ef95e5": {
+      "T4": 137,
+      "C2": 149,
+      "C3": 176
+    },
+    "mmlu-redux-2.0:security_studies:60bd86e04f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "abisee/cnn_dailymail:cabb59d44b0b135f29e8ef31c5234dade3a8429c": {
+      "T4": 83,
+      "C2": 83,
+      "C3": 85
+    },
+    "rajpurkar/squad_v2:5ad10ece645df0001a2d0b9b": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "rajpurkar/squad_v2:5ad41b12604f3c001a4004fe": {
+      "T4": 7,
+      "C2": 7,
+      "C3": 7
+    },
+    "allenai/WildChat-1M:c6096b9f13ae5aed3fff158518e7c22e": {
+      "T4": 263,
+      "C2": 259,
+      "C3": 270
+    },
+    "allenai/WildChat-1M:136e5f86d9ff04436524e9e0927277fc": {
+      "T4": 1024,
+      "C2": 674,
+      "C3": 667
+    },
+    "mmlu-redux-2.0:public_relations:ab52e8c865": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5a638b3668151a001a92235c": {
+      "T4": 56,
+      "C2": 61,
+      "C3": 43
+    },
+    "rajpurkar/squad_v2:5729f4273f37b319004785fc": {
+      "T4": 58,
+      "C2": 57,
+      "C3": 58
+    },
+    "rajpurkar/squad_v2:5ad24a2ad7d075001a428bb9": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "madrylab/gsm8k-platinum:c5573d11879c": {
+      "T4": 308,
+      "C2": 313,
+      "C3": 308
+    },
+    "mmlu-redux-2.0:econometrics:5bc84a0aec": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:145": {
+      "T4": 680,
+      "C2": 429,
+      "C3": 800
+    },
+    "allenai/WildChat-1M:d218bb6b233eeb90d33cd7740b0c2e16": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5a25f6a3c93d92001a400369": {
+      "T4": 41,
+      "C2": 41,
+      "C3": 41
+    },
+    "rajpurkar/squad_v2:5ad5071f5b96ef001a10aa39": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:73980179410": {
+      "T4": 69,
+      "C2": 72,
+      "C3": 114
+    },
+    "mmlu-redux-2.0:high_school_biology:0f7e757fd1": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:6f41a1910970": {
+      "T4": 512,
+      "C2": 512,
+      "C3": 512
+    },
+    "rajpurkar/squad_v2:5728dafe3acd2414000e005f": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 6
+    },
+    "hotpotqa/hotpot_qa:5a7f84225542994857a76756": {
+      "T4": 56,
+      "C2": 61,
+      "C3": 56
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_85": {
+      "T4": 38,
+      "C2": 38,
+      "C3": 38
+    },
+    "rajpurkar/squad_v2:5a7505e497ca42001a521de1": {
+      "T4": 25,
+      "C2": 31,
+      "C3": 27
+    },
+    "mmlu-redux-2.0:high_school_world_history:e3aaa33eba": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/192.json": {
+      "T4": 328,
+      "C2": 349,
+      "C3": 349
+    },
+    "mmlu-redux-2.0:human_aging:a0a3bb7e5b": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:149": {
+      "T4": 152,
+      "C2": 141,
+      "C3": 180
+    },
+    "allenai/WildChat-1M:f0d084326b8339981cb51ffce0b99643": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:57268882f1498d1400e8e309": {
+      "T4": 38,
+      "C2": 37,
+      "C3": 38
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:22942828435": {
+      "T4": 112,
+      "C2": 112,
+      "C3": 133
+    },
+    "allenai/WildChat-1M:44239112e01e799c466f1f37cb83d9ea": {
+      "T4": 185,
+      "C2": 184,
+      "C3": 379
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:8629786121": {
+      "T4": 512,
+      "C2": 178,
+      "C3": 512
+    },
+    "rajpurkar/squad_v2:5a83a80ae60761001a2eb859": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:moral_scenarios:6a06f65310": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_biology:4c03e2d7d4": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5ae780bf554299540e5a55d0": {
+      "T4": 31,
+      "C2": 39,
+      "C3": 31
+    },
+    "rajpurkar/squad_v2:57275411dd62a815002e9b31": {
+      "T4": 23,
+      "C2": 7,
+      "C3": 23
+    },
+    "dgslibisey/MuSiQue:3hop2__304722_397371_63959": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "rajpurkar/squad_v2:5acf99b577cf76001a6853ee": {
+      "T4": 41,
+      "C2": 41,
+      "C3": 43
+    },
+    "madrylab/gsm8k-platinum:18879ca7fcbd": {
+      "T4": 244,
+      "C2": 244,
+      "C3": 408
+    },
+    "madrylab/gsm8k-platinum:fdf442be8459": {
+      "T4": 487,
+      "C2": 512,
+      "C3": 512
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:17725295766": {
+      "T4": 97,
+      "C2": 117,
+      "C3": 97
+    },
+    "madrylab/gsm8k-platinum:dddf98c35883": {
+      "T4": 512,
+      "C2": 512,
+      "C3": 512
+    },
+    "dgslibisey/MuSiQue:2hop__2299_38663": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "allenai/WildChat-1M:4ac1e5056b33fdcb3d90d4360ffdf791": {
+      "T4": 977,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5728667eff5b5019007da1ff": {
+      "T4": 33,
+      "C2": 33,
+      "C3": 33
+    },
+    "madrylab/gsm8k-platinum:4c97489ef6a0": {
+      "T4": 512,
+      "C2": 512,
+      "C3": 512
+    },
+    "madrylab/gsm8k-platinum:b89acf34b552": {
+      "T4": 465,
+      "C2": 463,
+      "C3": 458
+    },
+    "allenai/IFBench_test:158": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_133": {
+      "T4": 67,
+      "C2": 67,
+      "C3": 67
+    },
+    "mmlu-redux-2.0:high_school_computer_science:084b36939d": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:professional_law:8b92033155": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5730040f947a6a140053cf4d": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "madrylab/gsm8k-platinum:b67ec033ffd5": {
+      "T4": 328,
+      "C2": 294,
+      "C3": 305
+    },
+    "madrylab/gsm8k-platinum:9dd46be0f4ce": {
+      "T4": 305,
+      "C2": 294,
+      "C3": 305
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_140": {
+      "T4": 40,
+      "C2": 40,
+      "C3": 40
+    },
+    "rajpurkar/squad_v2:5728284e3acd2414000df5cd": {
+      "T4": 10,
+      "C2": 24,
+      "C3": 10
+    },
+    "mmlu-redux-2.0:high_school_statistics:77890b439d": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:professional_medicine:6a3af7e2c3": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:015769767720": {
+      "T4": 448,
+      "C2": 313,
+      "C3": 437
+    },
+    "rajpurkar/squad_v2:5725c41eec44d21400f3d50d": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:marketing:d6a996fede": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5a81f28431013a001a334fb3": {
+      "T4": 64,
+      "C2": 42,
+      "C3": 54
+    },
+    "mmlu-redux-2.0:college_mathematics:33e7c9a811": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "mmlu-redux-2.0:international_law:50045da042": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:ee6df0f41c45386762ecadb52b9f7ebf": {
+      "T4": 466,
+      "C2": 451,
+      "C3": 581
+    },
+    "hotpotqa/hotpot_qa:5ac14d0c5542991316484ae2": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "dgslibisey/MuSiQue:2hop__49887_573255": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "allenai/IFBench_test:289": {
+      "T4": 1024,
+      "C2": 253,
+      "C3": 250
+    },
+    "allenai/WildChat-1M:86e417d52df0e7729a7bff2ea33b620b": {
+      "T4": 480,
+      "C2": 441,
+      "C3": 468
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:33188107574": {
+      "T4": 48,
+      "C2": 69,
+      "C3": 48
+    },
+    "mmlu-redux-2.0:professional_medicine:80c2124db5": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/234.json": {
+      "T4": 1024,
+      "C2": 741,
+      "C3": 687
+    },
+    "rajpurkar/squad_v2:5a668c1af038b7001ab0bfa4": {
+      "T4": 57,
+      "C2": 63,
+      "C3": 51
+    },
+    "rajpurkar/squad_v2:5ad3f6f5604f3c001a3ffa0b": {
+      "T4": 64,
+      "C2": 63,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:high_school_government_and_politics:c60da27933": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:779947f87e9b6b58abb8801db8c370f3": {
+      "T4": 932,
+      "C2": 1024,
+      "C3": 733
+    },
+    "abisee/cnn_dailymail:e94cb0994cb22fdc097f82d5b1e5f0025ae675d1": {
+      "T4": 133,
+      "C2": 143,
+      "C3": 140
+    },
+    "madrylab/gsm8k-platinum:6ef4718b44a6": {
+      "T4": 375,
+      "C2": 301,
+      "C3": 320
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/2176.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "madrylab/gsm8k-platinum:f50320c85264": {
+      "T4": 512,
+      "C2": 512,
+      "C3": 512
+    },
+    "abisee/cnn_dailymail:34cbdd1c70fe7cdab02b8c04a114e1ad4266f915": {
+      "T4": 115,
+      "C2": 115,
+      "C3": 123
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/170.json": {
+      "T4": 688,
+      "C2": 631,
+      "C3": 614
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_332": {
+      "T4": 29,
+      "C2": 29,
+      "C3": 29
+    },
+    "madrylab/gsm8k-platinum:0b41634ad5e1": {
+      "T4": 285,
+      "C2": 234,
+      "C3": 296
+    },
+    "rajpurkar/squad_v2:5a2c07d5bfd06b001a5ae981": {
+      "T4": 61,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:b8fd24cb16fe3c4f8894e293492dee97": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:high_school_macroeconomics:e3d52e196f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_european_history:94d9e616e6": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:187": {
+      "T4": 1024,
+      "C2": 9,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:high_school_macroeconomics:fb5263b0b2": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:572a06866aef0514001551be": {
+      "T4": 29,
+      "C2": 29,
+      "C3": 29
+    },
+    "madrylab/gsm8k-platinum:dec5e65c11df": {
+      "T4": 221,
+      "C2": 222,
+      "C3": 209
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_280": {
+      "T4": 28,
+      "C2": 28,
+      "C3": 28
+    },
+    "madrylab/gsm8k-platinum:93f377dcc193": {
+      "T4": 359,
+      "C2": 282,
+      "C3": 282
+    },
+    "madrylab/gsm8k-platinum:07c0bbc54c89": {
+      "T4": 512,
+      "C2": 512,
+      "C3": 512
+    },
+    "rajpurkar/squad_v2:5a8235a931013a001a3352d8": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5ad3b6d8604f3c001a3fedff": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 55
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/368.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/1014.json": {
+      "T4": 534,
+      "C2": 560,
+      "C3": 541
+    },
+    "mmlu-redux-2.0:electrical_engineering:08451cd69c": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5705f7c875f01819005e77dd": {
+      "T4": 52,
+      "C2": 59,
+      "C3": 61
+    },
+    "abisee/cnn_dailymail:c039ee4295263d8d2411f82be1388320a8465725": {
+      "T4": 112,
+      "C2": 128,
+      "C3": 173
+    },
+    "allenai/IFBench_test:180": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5ad3b260604f3c001a3fed06": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:57107932a58dae1900cd69ce": {
+      "T4": 40,
+      "C2": 40,
+      "C3": 47
+    },
+    "madrylab/gsm8k-platinum:ebd665118f77": {
+      "T4": 512,
+      "C2": 328,
+      "C3": 512
+    },
+    "mmlu-redux-2.0:medical_genetics:4ae8b2cc0e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:572726c9708984140094da7c": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 4
+    },
+    "allenai/IFBench_test:80": {
+      "T4": 114,
+      "C2": 81,
+      "C3": 69
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:22754793433": {
+      "T4": 220,
+      "C2": 233,
+      "C3": 213
+    },
+    "allenai/IFBench_test:210": {
+      "T4": 519,
+      "C2": 476,
+      "C3": 269
+    },
+    "rajpurkar/squad_v2:5a25d89aef59cd001a623cf8": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5ad40a0e604f3c001a3fff7a": {
+      "T4": 50,
+      "C2": 51,
+      "C3": 56
+    },
+    "mmlu-redux-2.0:high_school_computer_science:7a0a731796": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:eca5cba65d61": {
+      "T4": 243,
+      "C2": 243,
+      "C3": 243
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:16194587": {
+      "T4": 131,
+      "C2": 247,
+      "C3": 232
+    },
+    "rajpurkar/squad_v2:5ad510be5b96ef001a10ab59": {
+      "T4": 63,
+      "C2": 64,
+      "C3": 50
+    },
+    "rajpurkar/squad_v2:572822233acd2414000df555": {
+      "T4": 28,
+      "C2": 28,
+      "C3": 28
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:34137582293": {
+      "T4": 79,
+      "C2": 224,
+      "C3": 185
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:3208332372": {
+      "T4": 52,
+      "C2": 45,
+      "C3": 52
+    },
+    "allenai/IFBench_test:291": {
+      "T4": 406,
+      "C2": 16,
+      "C3": 893
+    },
+    "dgslibisey/MuSiQue:2hop__37353_23241": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 6
+    },
+    "mmlu-redux-2.0:astronomy:262765d827": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5730909d8ab72b1400f9c58c": {
+      "T4": 44,
+      "C2": 32,
+      "C3": 32
+    },
+    "madrylab/gsm8k-platinum:4a9ab1bc4c6b": {
+      "T4": 199,
+      "C2": 197,
+      "C3": 197
+    },
+    "allenai/WildChat-1M:8cfb7bea6ed981aca3cdfb41df11144f": {
+      "T4": 947,
+      "C2": 669,
+      "C3": 718
+    },
+    "rajpurkar/squad_v2:5729081d3f37b31900477faf": {
+      "T4": 41,
+      "C2": 41,
+      "C3": 40
+    },
+    "madrylab/gsm8k-platinum:0d212148be9c": {
+      "T4": 384,
+      "C2": 318,
+      "C3": 279
+    },
+    "madrylab/gsm8k-platinum:c9537e27f622": {
+      "T4": 302,
+      "C2": 374,
+      "C3": 292
+    },
+    "rajpurkar/squad_v2:572905ce1d04691400778f85": {
+      "T4": 42,
+      "C2": 42,
+      "C3": 42
+    },
+    "hotpotqa/hotpot_qa:5a73984355429908901be307": {
+      "T4": 30,
+      "C2": 32,
+      "C3": 41
+    },
+    "mmlu-redux-2.0:moral_scenarios:f35d665b66": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:19785975160": {
+      "T4": 34,
+      "C2": 34,
+      "C3": 50
+    },
+    "allenai/WildChat-1M:34ec1d84a3aa1fa76f898bbb09ca470f": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:clinical_knowledge:185228ee99": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:24": {
+      "T4": 229,
+      "C2": 449,
+      "C3": 249
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1003.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:fbca507c5b5ff73221d3ee095df5f6c9": {
+      "T4": 109,
+      "C2": 110,
+      "C3": 196
+    },
+    "rajpurkar/squad_v2:5ad4b0f25b96ef001a109dbf": {
+      "T4": 63,
+      "C2": 62,
+      "C3": 62
+    },
+    "allenai/WildChat-1M:5eed3146520f797c9ea25c37ef9f53e1": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "dgslibisey/MuSiQue:3hop1__28841_547811_41132": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad4b1895b96ef001a109dc8": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:high_school_us_history:8f13621c40": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_244": {
+      "T4": 36,
+      "C2": 36,
+      "C3": 36
+    },
+    "allenai/IFBench_test:147": {
+      "T4": 1024,
+      "C2": 419,
+      "C3": 854
+    },
+    "rajpurkar/squad_v2:5737432bc3c5551400e51e99": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "rajpurkar/squad_v2:5728742cff5b5019007da24a": {
+      "T4": 13,
+      "C2": 13,
+      "C3": 13
+    },
+    "rajpurkar/squad_v2:5ad27d5dd7d075001a4296bc": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:76da23a4fa9d50b4d2be33f650038d13": {
+      "T4": 1024,
+      "C2": 1013,
+      "C3": 937
+    },
+    "rajpurkar/squad_v2:5acfac7177cf76001a6857fc": {
+      "T4": 43,
+      "C2": 43,
+      "C3": 43
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:20804431950": {
+      "T4": 55,
+      "C2": 55,
+      "C3": 76
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_267": {
+      "T4": 45,
+      "C2": 45,
+      "C3": 45
+    },
+    "mmlu-redux-2.0:econometrics:4a55673c73": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:12aef75c07b937d44b2686cf1f3744f1": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 964
+    },
+    "mmlu-redux-2.0:electrical_engineering:904d1b2557": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:57298ef11d04691400779531": {
+      "T4": 58,
+      "C2": 58,
+      "C3": 58
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/353.json": {
+      "T4": 602,
+      "C2": 590,
+      "C3": 453
+    },
+    "rajpurkar/squad_v2:57105da9a58dae1900cd699e": {
+      "T4": 33,
+      "C2": 33,
+      "C3": 33
+    },
+    "rajpurkar/squad_v2:5726deed5951b619008f80c5": {
+      "T4": 46,
+      "C2": 46,
+      "C3": 42
+    },
+    "allenai/IFBench_test:269": {
+      "T4": 54,
+      "C2": 28,
+      "C3": 54
+    },
+    "madrylab/gsm8k-platinum:4d5ee67e3884": {
+      "T4": 203,
+      "C2": 278,
+      "C3": 235
+    },
+    "rajpurkar/squad_v2:572a09abaf94a219006aa75c": {
+      "T4": 5,
+      "C2": 35,
+      "C3": 5
+    },
+    "allenai/IFBench_test:259": {
+      "T4": 1024,
+      "C2": 930,
+      "C3": 848
+    },
+    "rajpurkar/squad_v2:56e1efa0e3433e140042321c": {
+      "T4": 11,
+      "C2": 11,
+      "C3": 11
+    },
+    "mmlu-redux-2.0:human_aging:bdb4e63544": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5ab67ce2554299710c8d1ead": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/880.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:5931239a925f6ae879518c2f99e068e4": {
+      "T4": 507,
+      "C2": 792,
+      "C3": 757
+    },
+    "rajpurkar/squad_v2:5ad27f01d7d075001a429745": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/864.json": {
+      "T4": 340,
+      "C2": 340,
+      "C3": 374
+    },
+    "madrylab/gsm8k-platinum:2f2b03147716": {
+      "T4": 340,
+      "C2": 340,
+      "C3": 310
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/22.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 813
+    },
+    "allenai/WildChat-1M:4c4e8fa7ec464d87dbec5b0a173fc08c": {
+      "T4": 288,
+      "C2": 251,
+      "C3": 277
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:1426970158": {
+      "T4": 69,
+      "C2": 54,
+      "C3": 54
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:24516880553": {
+      "T4": 243,
+      "C2": 239,
+      "C3": 263
+    },
+    "madrylab/gsm8k-platinum:d84cf1deae19": {
+      "T4": 382,
+      "C2": 270,
+      "C3": 270
+    },
+    "rajpurkar/squad_v2:5726c5a9f1498d1400e8eac8": {
+      "T4": 11,
+      "C2": 11,
+      "C3": 11
+    },
+    "allenai/IFBench_test:154": {
+      "T4": 358,
+      "C2": 260,
+      "C3": 357
+    },
+    "rajpurkar/squad_v2:5728f3724b864d1900165116": {
+      "T4": 31,
+      "C2": 31,
+      "C3": 34
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:15611709601": {
+      "T4": 370,
+      "C2": 337,
+      "C3": 319
+    },
+    "madrylab/gsm8k-platinum:3036f1efe4e6": {
+      "T4": 450,
+      "C2": 512,
+      "C3": 448
+    },
+    "rajpurkar/squad_v2:5ad26367d7d075001a4290fe": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_337": {
+      "T4": 97,
+      "C2": 97,
+      "C3": 89
+    },
+    "rajpurkar/squad_v2:570953a7efce8f15003a7e00": {
+      "T4": 35,
+      "C2": 54,
+      "C3": 35
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1840.json": {
+      "T4": 362,
+      "C2": 362,
+      "C3": 363
+    },
+    "madrylab/gsm8k-platinum:21c04e2dcf9d": {
+      "T4": 512,
+      "C2": 476,
+      "C3": 497
+    },
+    "hotpotqa/hotpot_qa:5ae3b30f5542994393b9e74f": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "mmlu-redux-2.0:college_mathematics:b0b1b23407": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad24b13d7d075001a428bcc": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_57": {
+      "T4": 29,
+      "C2": 29,
+      "C3": 29
+    },
+    "allenai/WildChat-1M:606e7bc4647ac3c7b4f04b5144e43673": {
+      "T4": 851,
+      "C2": 1024,
+      "C3": 799
+    },
+    "mmlu-redux-2.0:nutrition:d34903b39a": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:80005895fdc9": {
+      "T4": 300,
+      "C2": 307,
+      "C3": 302
+    },
+    "mmlu-redux-2.0:clinical_knowledge:ccf2e5524d": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "abisee/cnn_dailymail:fd2065f233759c4d8231349129494584b14fd08a": {
+      "T4": 131,
+      "C2": 122,
+      "C3": 128
+    },
+    "rajpurkar/squad_v2:5acf8bbd77cf76001a6851b6": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5a835b42e60761001a2eb610": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:high_school_world_history:a634c6d148": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:4hop1__93601_46196_497223_15840": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad02ab477cf76001a686c69": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/IFBench_test:153": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:56e202e9e3433e1400423242": {
+      "T4": 46,
+      "C2": 46,
+      "C3": 48
+    },
+    "rajpurkar/squad_v2:57287ee3ff5b5019007da274": {
+      "T4": 42,
+      "C2": 43,
+      "C3": 42
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1555.json": {
+      "T4": 321,
+      "C2": 355,
+      "C3": 355
+    },
+    "hotpotqa/hotpot_qa:5abebb8f5542994516f4540a": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:philosophy:b2f00f4d07": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:34337919173": {
+      "T4": 512,
+      "C2": 154,
+      "C3": 299
+    },
+    "allenai/IFBench_test:100": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:econometrics:cadc8d4960": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:college_biology:1a04d0d222": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:57339c16d058e614000b5ec5": {
+      "T4": 32,
+      "C2": 8,
+      "C3": 8
+    },
+    "allenai/WildChat-1M:171084e299375280c0a56c7c190e4baa": {
+      "T4": 260,
+      "C2": 277,
+      "C3": 280
+    },
+    "allenai/IFBench_test:62": {
+      "T4": 87,
+      "C2": 87,
+      "C3": 87
+    },
+    "rajpurkar/squad_v2:5ad0440877cf76001a686f41": {
+      "T4": 58,
+      "C2": 57,
+      "C3": 55
+    },
+    "rajpurkar/squad_v2:572745c6708984140094db99": {
+      "T4": 23,
+      "C2": 19,
+      "C3": 23
+    },
+    "mmlu-redux-2.0:college_computer_science:45d1827f40": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:ef4892f9029f": {
+      "T4": 509,
+      "C2": 402,
+      "C3": 509
+    },
+    "allenai/IFBench_test:31": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:high_school_us_history:c85b27e5e3": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_52": {
+      "T4": 33,
+      "C2": 33,
+      "C3": 33
+    },
+    "mmlu-redux-2.0:electrical_engineering:4317acfa54": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5a77b13655429967ab105235": {
+      "T4": 7,
+      "C2": 7,
+      "C3": 7
+    },
+    "rajpurkar/squad_v2:57303048947a6a140053d256": {
+      "T4": 48,
+      "C2": 48,
+      "C3": 49
+    },
+    "madrylab/gsm8k-platinum:61aa5f5db02e": {
+      "T4": 335,
+      "C2": 330,
+      "C3": 335
+    },
+    "rajpurkar/squad_v2:57107a3ea58dae1900cd69de": {
+      "T4": 28,
+      "C2": 28,
+      "C3": 29
+    },
+    "mmlu-redux-2.0:philosophy:3504f7dee0": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5a8ce15d554299653c1aa12f": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:computer_security:a1b554f434": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:prehistory:9679b18a69": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad13b23645df0001a2d12fa": {
+      "T4": 7,
+      "C2": 7,
+      "C3": 7
+    },
+    "mmlu-redux-2.0:human_aging:4d6bd09b6e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:57115ac550c2381900b54a78": {
+      "T4": 39,
+      "C2": 46,
+      "C3": 45
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/1349.json": {
+      "T4": 894,
+      "C2": 800,
+      "C3": 795
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/2232.json": {
+      "T4": 435,
+      "C2": 476,
+      "C3": 467
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/521.json": {
+      "T4": 691,
+      "C2": 726,
+      "C3": 816
+    },
+    "allenai/IFBench_test:143": {
+      "T4": 371,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:55": {
+      "T4": 906,
+      "C2": 618,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5a75054b97ca42001a521dcd": {
+      "T4": 7,
+      "C2": 42,
+      "C3": 42
+    },
+    "madrylab/gsm8k-platinum:f1f9462a9cc1": {
+      "T4": 281,
+      "C2": 301,
+      "C3": 293
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/239.json": {
+      "T4": 731,
+      "C2": 887,
+      "C3": 915
+    },
+    "rajpurkar/squad_v2:5726ef73f1498d1400e8f05f": {
+      "T4": 64,
+      "C2": 62,
+      "C3": 62
+    },
+    "mmlu-redux-2.0:professional_psychology:b64739a520": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1930.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:571ce6655efbb31900334e34": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:53425addcc8fcf27ca149de517188dad": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:230": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:41191001341": {
+      "T4": 66,
+      "C2": 66,
+      "C3": 67
+    },
+    "allenai/WildChat-1M:cdb5a655fc81bedd92033dc58423bfe5": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 341
+    },
+    "allenai/WildChat-1M:4d3863996064aa2cb8988f34c8606736": {
+      "T4": 887,
+      "C2": 766,
+      "C3": 844
+    },
+    "allenai/WildChat-1M:05284db216e35dc2c188c3ed49edc3f9": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "madrylab/gsm8k-platinum:db5876116d2f": {
+      "T4": 416,
+      "C2": 384,
+      "C3": 366
+    },
+    "mmlu-redux-2.0:professional_medicine:3cc4bad3c2": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:global_facts:264770fc8e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_computer_science:d42eb40eb7": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5737aafd1c456719005744fe": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "mmlu-redux-2.0:high_school_chemistry:3ad69c14b8": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "mmlu-redux-2.0:high_school_computer_science:ecea6cb1b0": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:33": {
+      "T4": 83,
+      "C2": 83,
+      "C3": 83
+    },
+    "mmlu-redux-2.0:high_school_world_history:3b8bced1c4": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/132.json": {
+      "T4": 408,
+      "C2": 394,
+      "C3": 514
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/1105.json": {
+      "T4": 556,
+      "C2": 400,
+      "C3": 554
+    },
+    "mmlu-redux-2.0:human_aging:1f73c68493": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:77bf1fee867cdff48089777767671a35": {
+      "T4": 543,
+      "C2": 608,
+      "C3": 602
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_75": {
+      "T4": 41,
+      "C2": 41,
+      "C3": 41
+    },
+    "mmlu-redux-2.0:security_studies:5f2be383e1": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/105.json": {
+      "T4": 514,
+      "C2": 415,
+      "C3": 842
+    },
+    "madrylab/gsm8k-platinum:2687345fc988": {
+      "T4": 302,
+      "C2": 344,
+      "C3": 332
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_323": {
+      "T4": 28,
+      "C2": 28,
+      "C3": 28
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_129": {
+      "T4": 36,
+      "C2": 36,
+      "C3": 36
+    },
+    "rajpurkar/squad_v2:5729d51d3f37b31900478591": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 6
+    },
+    "rajpurkar/squad_v2:572863c72ca10214002da2d5": {
+      "T4": 29,
+      "C2": 29,
+      "C3": 29
+    },
+    "rajpurkar/squad_v2:572f57c704bcaa1900d7686f": {
+      "T4": 34,
+      "C2": 33,
+      "C3": 33
+    },
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/119.json": {
+      "T4": 923,
+      "C2": 1017,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:57060eaf75f01819005e7913": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "madrylab/gsm8k-platinum:3ddad2c0d41f": {
+      "T4": 293,
+      "C2": 287,
+      "C3": 314
+    },
+    "rajpurkar/squad_v2:5acf7ecb77cf76001a684fa5": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5a1c8ea7b4fb5d00187146d1": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:college_mathematics:116ee3150c": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "abisee/cnn_dailymail:0f9e4dd3454f98f77bfa02cc37dd2f6de08f3d69": {
+      "T4": 156,
+      "C2": 164,
+      "C3": 134
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:10307987211": {
+      "T4": 48,
+      "C2": 48,
+      "C3": 48
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:9820305944": {
+      "T4": 137,
+      "C2": 203,
+      "C3": 199
+    },
+    "hotpotqa/hotpot_qa:5ae3eeb25542995dadf2425e": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "abisee/cnn_dailymail:76934fca23c34d5e1bfd407b904f1536e85d8b84": {
+      "T4": 154,
+      "C2": 222,
+      "C3": 146
+    },
+    "rajpurkar/squad_v2:572742bd5951b619008f8788": {
+      "T4": 49,
+      "C2": 50,
+      "C3": 56
+    },
+    "mmlu-redux-2.0:public_relations:961ba769eb": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_biology:5d2ed1abaf": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:45bdfdbc49d5": {
+      "T4": 508,
+      "C2": 508,
+      "C3": 508
+    },
+    "rajpurkar/squad_v2:5726e985dd62a815002e94dc": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 39
+    },
+    "allenai/IFBench_test:102": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "allenai/WildChat-1M:31444044dde542b36bccdce51cde0ceb": {
+      "T4": 697,
+      "C2": 1024,
+      "C3": 799
+    },
+    "mmlu-redux-2.0:high_school_macroeconomics:e7ebad60d8": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/1303.json": {
+      "T4": 852,
+      "C2": 645,
+      "C3": 858
+    },
+    "hotpotqa/hotpot_qa:5ab56ed0554299637185c597": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:high_school_geography:6e95ef20f0": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:3bf62a3d9c85": {
+      "T4": 255,
+      "C2": 254,
+      "C3": 272
+    },
+    "allenai/WildChat-1M:bc1c047da380a9fd572f5e515321d11f": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5a58e9133e1742001a15ceaa": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:70961327171": {
+      "T4": 178,
+      "C2": 206,
+      "C3": 201
+    },
+    "rajpurkar/squad_v2:5ad14e86645df0001a2d16e0": {
+      "T4": 43,
+      "C2": 43,
+      "C3": 43
+    },
+    "rajpurkar/squad_v2:5ad3bbcc604f3c001a3feed1": {
+      "T4": 7,
+      "C2": 7,
+      "C3": 7
+    },
+    "madrylab/gsm8k-platinum:3e8a2c3b2ad8": {
+      "T4": 492,
+      "C2": 492,
+      "C3": 492
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:18309610704": {
+      "T4": 201,
+      "C2": 205,
+      "C3": 139
+    },
+    "dgslibisey/MuSiQue:3hop1__123190_519940_18967": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5a8b98665542995d1e6f1413": {
+      "T4": 40,
+      "C2": 40,
+      "C3": 40
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:1312898698": {
+      "T4": 138,
+      "C2": 126,
+      "C3": 126
+    },
+    "madrylab/gsm8k-platinum:979664a874ed": {
+      "T4": 285,
+      "C2": 302,
+      "C3": 293
+    },
+    "dgslibisey/MuSiQue:2hop__96411_159054": {
+      "T4": 30,
+      "C2": 30,
+      "C3": 30
+    },
+    "hotpotqa/hotpot_qa:5ae12f105542997b2ef7d11e": {
+      "T4": 38,
+      "C2": 6,
+      "C3": 6
+    },
+    "allenai/IFBench_test:47": {
+      "T4": 95,
+      "C2": 205,
+      "C3": 95
+    },
+    "dgslibisey/MuSiQue:4hop3__668721_132409_371500_35031": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "allenai/WildChat-1M:6dfb435b5d58c33b2f539be9a8f0517d": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "madrylab/gsm8k-platinum:d9bfe53cdde6": {
+      "T4": 452,
+      "C2": 384,
+      "C3": 432
+    },
+    "allenai/WildChat-1M:fb6deeee8bdf32f95a72a05e6ebb0127": {
+      "T4": 626,
+      "C2": 567,
+      "C3": 542
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/101.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:292": {
+      "T4": 189,
+      "C2": 280,
+      "C3": 268
+    },
+    "dgslibisey/MuSiQue:4hop1__166471_49925_13759_736921": {
+      "T4": 3,
+      "C2": 6,
+      "C3": 6
+    },
+    "madrylab/gsm8k-platinum:5181789e99b3": {
+      "T4": 307,
+      "C2": 308,
+      "C3": 308
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:33162406084": {
+      "T4": 125,
+      "C2": 184,
+      "C3": 145
+    },
+    "rajpurkar/squad_v2:5a669800f038b7001ab0c03f": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "allenai/WildChat-1M:63bc9f41dbd61b7d80543a99c0a29572": {
+      "T4": 1024,
+      "C2": 798,
+      "C3": 998
+    },
+    "madrylab/gsm8k-platinum:c6bac1cffd1c": {
+      "T4": 355,
+      "C2": 481,
+      "C3": 438
+    },
+    "madrylab/gsm8k-platinum:34c0d9f20a5e": {
+      "T4": 512,
+      "C2": 471,
+      "C3": 469
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:70611521171": {
+      "T4": 100,
+      "C2": 100,
+      "C3": 100
+    },
+    "rajpurkar/squad_v2:5ad0247477cf76001a686b91": {
+      "T4": 49,
+      "C2": 49,
+      "C3": 49
+    },
+    "hotpotqa/hotpot_qa:5abd36165542993062266bfb": {
+      "T4": 43,
+      "C2": 43,
+      "C3": 8
+    },
+    "madrylab/gsm8k-platinum:355c0b3a5bf3": {
+      "T4": 297,
+      "C2": 296,
+      "C3": 316
+    },
+    "rajpurkar/squad_v2:5ad10f94645df0001a2d0bc4": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5ad56aea5b96ef001a10ae48": {
+      "T4": 13,
+      "C2": 13,
+      "C3": 13
+    },
+    "rajpurkar/squad_v2:57274046dd62a815002e9a16": {
+      "T4": 38,
+      "C2": 38,
+      "C3": 38
+    },
+    "mmlu-redux-2.0:electrical_engineering:3d29041056": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:214": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:16502167351": {
+      "T4": 25,
+      "C2": 25,
+      "C3": 25
+    },
+    "mmlu-redux-2.0:moral_scenarios:6513dcfb65": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:39281460502": {
+      "T4": 298,
+      "C2": 297,
+      "C3": 313
+    },
+    "dgslibisey/MuSiQue:3hop2__809962_89048_66294": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "rajpurkar/squad_v2:5ad545545b96ef001a10ac09": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 6
+    },
+    "rajpurkar/squad_v2:5725dd7d89a1e219009abfea": {
+      "T4": 6,
+      "C2": 7,
+      "C3": 6
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1655.json": {
+      "T4": 886,
+      "C2": 847,
+      "C3": 839
+    },
+    "hotpotqa/hotpot_qa:5ae0380955429925eb1afc2e": {
+      "T4": 37,
+      "C2": 33,
+      "C3": 33
+    },
+    "allenai/IFBench_test:138": {
+      "T4": 469,
+      "C2": 604,
+      "C3": 436
+    },
+    "mmlu-redux-2.0:prehistory:59e62f3bc0": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad3d3af604f3c001a3ff297": {
+      "T4": 62,
+      "C2": 47,
+      "C3": 38
+    },
+    "allenai/WildChat-1M:ce5e041d988da9088082f86824151c65": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "dgslibisey/MuSiQue:3hop1__84887_538202_84283": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "dgslibisey/MuSiQue:2hop__864101_135373": {
+      "T4": 47,
+      "C2": 5,
+      "C3": 5
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:37049080159": {
+      "T4": 38,
+      "C2": 108,
+      "C3": 109
+    },
+    "hotpotqa/hotpot_qa:5a7b12a355429927d897bf2a": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:57300137b2c2fd140056871b": {
+      "T4": 24,
+      "C2": 25,
+      "C3": 25
+    },
+    "rajpurkar/squad_v2:5ad41260604f3c001a400240": {
+      "T4": 34,
+      "C2": 34,
+      "C3": 52
+    },
+    "mmlu-redux-2.0:high_school_macroeconomics:b8f5502779": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1730.json": {
+      "T4": 490,
+      "C2": 490,
+      "C3": 511
+    },
+    "rajpurkar/squad_v2:5729efab3f37b319004785d0": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 28
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:74835312725": {
+      "T4": 121,
+      "C2": 70,
+      "C3": 70
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:32083919705": {
+      "T4": 100,
+      "C2": 100,
+      "C3": 115
+    },
+    "mmlu-redux-2.0:econometrics:aa7f9ba824": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:56e1ddfce3433e14004231d8": {
+      "T4": 13,
+      "C2": 14,
+      "C3": 13
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/2080.json": {
+      "T4": 509,
+      "C2": 505,
+      "C3": 492
+    },
+    "rajpurkar/squad_v2:5ad280d4d7d075001a4297d9": {
+      "T4": 8,
+      "C2": 64,
+      "C3": 8
+    },
+    "mmlu-redux-2.0:high_school_us_history:f987334e79": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:572feddda23a5019007fcb5c": {
+      "T4": 64,
+      "C2": 47,
+      "C3": 47
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:6299343054": {
+      "T4": 238,
+      "C2": 222,
+      "C3": 242
+    },
+    "mmlu-redux-2.0:us_foreign_policy:7e88b59ee9": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:fa30ca7876e1c2c5692142b0ea04ef7f": {
+      "T4": 456,
+      "C2": 484,
+      "C3": 635
+    },
+    "mmlu-redux-2.0:computer_security:5bc8b204e0": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:8fa3d56562d71cd87a2aa3c3211c8d38": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 896
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/1151.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:272": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 115
+    },
+    "mmlu-redux-2.0:high_school_microeconomics:b6a1a1b763": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:5f9ca2549d87": {
+      "T4": 281,
+      "C2": 287,
+      "C3": 281
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:26112169936": {
+      "T4": 22,
+      "C2": 22,
+      "C3": 22
+    },
+    "allenai/WildChat-1M:9db5afc738e5348785e30f8863a5ad89": {
+      "T4": 738,
+      "C2": 661,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:286": {
+      "T4": 45,
+      "C2": 45,
+      "C3": 45
+    },
+    "rajpurkar/squad_v2:5710968aa58dae1900cd6a86": {
+      "T4": 38,
+      "C2": 40,
+      "C3": 40
+    },
+    "allenai/WildChat-1M:6df6c53cd6235c9debfd776fd9605aed": {
+      "T4": 345,
+      "C2": 339,
+      "C3": 339
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/956.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5729f39a6aef05140015514d": {
+      "T4": 60,
+      "C2": 60,
+      "C3": 64
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/1992.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5a2ec55da83784001a7d245b": {
+      "T4": 38,
+      "C2": 38,
+      "C3": 38
+    },
+    "rajpurkar/squad_v2:572699db5951b619008f779a": {
+      "T4": 41,
+      "C2": 41,
+      "C3": 41
+    },
+    "rajpurkar/squad_v2:5ad2a58bd7d075001a429dce": {
+      "T4": 48,
+      "C2": 41,
+      "C3": 41
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_96": {
+      "T4": 57,
+      "C2": 57,
+      "C3": 57
+    },
+    "dgslibisey/MuSiQue:3hop1__458916_651917_47686": {
+      "T4": 42,
+      "C2": 49,
+      "C3": 25
+    },
+    "abisee/cnn_dailymail:63672b76db58000da60ac0cd975760aa4a408525": {
+      "T4": 159,
+      "C2": 169,
+      "C3": 230
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_10": {
+      "T4": 30,
+      "C2": 30,
+      "C3": 30
+    },
+    "rajpurkar/squad_v2:5ad40b87604f3c001a400006": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "hotpotqa/hotpot_qa:5a888d535542997e5c09a617": {
+      "T4": 54,
+      "C2": 54,
+      "C3": 54
+    },
+    "mmlu-redux-2.0:human_sexuality:1a7d39d072": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:3hop1__587540_514761_594810": {
+      "T4": 42,
+      "C2": 34,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5ad567055b96ef001a10adea": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "rajpurkar/squad_v2:572686ac5951b619008f75ab": {
+      "T4": 41,
+      "C2": 41,
+      "C3": 37
+    },
+    "allenai/WildChat-1M:77abb869611aab153f6e7ab9dbe6299b": {
+      "T4": 419,
+      "C2": 584,
+      "C3": 866
+    },
+    "mmlu-redux-2.0:college_biology:3990c94c56": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:1279674026": {
+      "T4": 393,
+      "C2": 320,
+      "C3": 512
+    },
+    "madrylab/gsm8k-platinum:a8e9303c6d29": {
+      "T4": 153,
+      "C2": 150,
+      "C3": 198
+    },
+    "rajpurkar/squad_v2:572695285951b619008f774d": {
+      "T4": 11,
+      "C2": 11,
+      "C3": 11
+    },
+    "abisee/cnn_dailymail:15aa0fb09709a8e272431401fb76c657408aa227": {
+      "T4": 107,
+      "C2": 108,
+      "C3": 97
+    },
+    "allenai/WildChat-1M:1adf0828c8cf45f4cf6f375b5a5611b8": {
+      "T4": 221,
+      "C2": 669,
+      "C3": 198
+    },
+    "mmlu-redux-2.0:us_foreign_policy:7908c83f48": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_statistics:d5a16ee8af": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "abisee/cnn_dailymail:291b8bc73ab3b94ab624067247d0fc4af8dfc809": {
+      "T4": 130,
+      "C2": 126,
+      "C3": 131
+    },
+    "mmlu-redux-2.0:nutrition:d359cc7aac": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:3766033128": {
+      "T4": 352,
+      "C2": 512,
+      "C3": 256
+    },
+    "allenai/IFBench_test:152": {
+      "T4": 120,
+      "C2": 133,
+      "C3": 130
+    },
+    "rajpurkar/squad_v2:5acf8c4b77cf76001a6851bc": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:b99e4aef6259f7eb158ffb165d2bdc96": {
+      "T4": 835,
+      "C2": 899,
+      "C3": 906
+    },
+    "rajpurkar/squad_v2:572881704b864d1900164a54": {
+      "T4": 36,
+      "C2": 36,
+      "C3": 32
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:27057855670": {
+      "T4": 280,
+      "C2": 273,
+      "C3": 512
+    },
+    "mmlu-redux-2.0:high_school_world_history:3d795d9f5e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/178.json": {
+      "T4": 764,
+      "C2": 778,
+      "C3": 665
+    },
+    "dgslibisey/MuSiQue:2hop__857585_14251": {
+      "T4": 32,
+      "C2": 46,
+      "C3": 12
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:75069307864": {
+      "T4": 176,
+      "C2": 151,
+      "C3": 177
+    },
+    "mmlu-redux-2.0:us_foreign_policy:703a2fc2c8": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_psychology:c97d624bb4": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:professional_accounting:d6208b5f0a": {
+      "T4": 2,
+      "C2": 3,
+      "C3": 2
+    },
+    "allenai/IFBench_test:15": {
+      "T4": 83,
+      "C2": 83,
+      "C3": 98
+    },
+    "mmlu-redux-2.0:college_computer_science:59708f9934": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "mmlu-redux-2.0:prehistory:c14b705dd2": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:25803347939": {
+      "T4": 512,
+      "C2": 277,
+      "C3": 375
+    },
+    "mmlu-redux-2.0:medical_genetics:7b944b0832": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:b343cc0c5cf98ffba970ee1c33af7f0e": {
+      "T4": 442,
+      "C2": 417,
+      "C3": 466
+    },
+    "mmlu-redux-2.0:high_school_mathematics:6c0a9ec6ca": {
+      "T4": 3,
+      "C2": 2,
+      "C3": 3
+    },
+    "rajpurkar/squad_v2:57373d0cc3c5551400e51e87": {
+      "T4": 30,
+      "C2": 36,
+      "C3": 30
+    },
+    "mmlu-redux-2.0:management:816fde0964": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:marketing:1401e6a546": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:c41d1a912099": {
+      "T4": 298,
+      "C2": 298,
+      "C3": 308
+    },
+    "allenai/IFBench_test:58": {
+      "T4": 518,
+      "C2": 322,
+      "C3": 400
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:2310236464": {
+      "T4": 183,
+      "C2": 260,
+      "C3": 171
+    },
+    "allenai/WildChat-1M:5564e1b73749606120c89f44e626a157": {
+      "T4": 1024,
+      "C2": 970,
+      "C3": 896
+    },
+    "rajpurkar/squad_v2:5ad4f8255b96ef001a10a810": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:72460354228": {
+      "T4": 256,
+      "C2": 259,
+      "C3": 256
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/681.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5ad4fe635b96ef001a10a8bb": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5726516a708984140094c226": {
+      "T4": 27,
+      "C2": 27,
+      "C3": 27
+    },
+    "mmlu-redux-2.0:security_studies:a002af9129": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:international_law:7775755549": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:b5f16fcc70d1f4250c6dcc27a494d147": {
+      "T4": 262,
+      "C2": 355,
+      "C3": 298
+    },
+    "rajpurkar/squad_v2:5ad537a15b96ef001a10ab9c": {
+      "T4": 21,
+      "C2": 21,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5729fe5c3f37b31900478631": {
+      "T4": 49,
+      "C2": 49,
+      "C3": 49
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:18400165201": {
+      "T4": 234,
+      "C2": 231,
+      "C3": 209
+    },
+    "rajpurkar/squad_v2:5ad0220a77cf76001a686b2c": {
+      "T4": 22,
+      "C2": 22,
+      "C3": 22
+    },
+    "allenai/IFBench_test:223": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:387698d4b4e93d21d9e441d68e12fc84": {
+      "T4": 136,
+      "C2": 137,
+      "C3": 163
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1436.json": {
+      "T4": 481,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:elementary_mathematics:5b75588bcf": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:57300761947a6a140053cf9a": {
+      "T4": 64,
+      "C2": 48,
+      "C3": 64
+    },
+    "allenai/IFBench_test:228": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "abisee/cnn_dailymail:ac351092890e1f82ee66d97139d4aaa24f6a7131": {
+      "T4": 152,
+      "C2": 149,
+      "C3": 115
+    },
+    "allenai/WildChat-1M:47e70fec90bf742bfa79cce7fe7a3170": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/1082.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:human_aging:c56b1de7ce": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_government_and_politics:6a31f0d1f2": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_246": {
+      "T4": 29,
+      "C2": 29,
+      "C3": 29
+    },
+    "rajpurkar/squad_v2:5a59002d3e1742001a15cf3b": {
+      "T4": 24,
+      "C2": 24,
+      "C3": 24
+    },
+    "allenai/WildChat-1M:10f4184069221e76c366b6af50ab6484": {
+      "T4": 136,
+      "C2": 1024,
+      "C3": 129
+    },
+    "rajpurkar/squad_v2:57094ca7efce8f15003a7dd7": {
+      "T4": 37,
+      "C2": 37,
+      "C3": 37
+    },
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/71.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:college_computer_science:d8661b9dc1": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:moral_disputes:92b2110043": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:eddc654049baf6b7e0e3a57a6275b6d5": {
+      "T4": 701,
+      "C2": 457,
+      "C3": 984
+    },
+    "madrylab/gsm8k-platinum:a136a35fddc6": {
+      "T4": 333,
+      "C2": 509,
+      "C3": 509
+    },
+    "rajpurkar/squad_v2:57264e2f708984140094c1e1": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 39
+    },
+    "madrylab/gsm8k-platinum:0d9f5ee0e518": {
+      "T4": 284,
+      "C2": 278,
+      "C3": 273
+    },
+    "rajpurkar/squad_v2:5726f96ddd62a815002e969a": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 39
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:42873856577": {
+      "T4": 97,
+      "C2": 95,
+      "C3": 97
+    },
+    "mmlu-redux-2.0:professional_accounting:e7ed5ab9c4": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:2hop__29873_679424": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "mmlu-redux-2.0:management:b02ad4e62c": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:19310121496": {
+      "T4": 512,
+      "C2": 333,
+      "C3": 270
+    },
+    "rajpurkar/squad_v2:5a2ec77ba83784001a7d2467": {
+      "T4": 45,
+      "C2": 43,
+      "C3": 46
+    },
+    "mmlu-redux-2.0:public_relations:ceebe0dd47": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad53b9d5b96ef001a10abc8": {
+      "T4": 30,
+      "C2": 30,
+      "C3": 34
+    },
+    "rajpurkar/squad_v2:572659ea5951b619008f7052": {
+      "T4": 38,
+      "C2": 34,
+      "C3": 38
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:11475141979": {
+      "T4": 66,
+      "C2": 126,
+      "C3": 66
+    },
+    "abisee/cnn_dailymail:29679b665a99122ee7daf966d9febfcfc46a4a92": {
+      "T4": 141,
+      "C2": 148,
+      "C3": 131
+    },
+    "rajpurkar/squad_v2:5ad418fb604f3c001a400432": {
+      "T4": 39,
+      "C2": 39,
+      "C3": 39
+    },
+    "mmlu-redux-2.0:high_school_mathematics:ae84dc8181": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:40700909441": {
+      "T4": 214,
+      "C2": 230,
+      "C3": 214
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:72742753475": {
+      "T4": 127,
+      "C2": 141,
+      "C3": 76
+    },
+    "dgslibisey/MuSiQue:3hop1__145212_443779_52195": {
+      "T4": 46,
+      "C2": 8,
+      "C3": 8
+    },
+    "rajpurkar/squad_v2:5ad1373b645df0001a2d11d0": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 10
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/988.json": {
+      "T4": 418,
+      "C2": 361,
+      "C3": 418
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:5215780884": {
+      "T4": 141,
+      "C2": 137,
+      "C3": 141
+    },
+    "allenai/IFBench_test:275": {
+      "T4": 55,
+      "C2": 55,
+      "C3": 52
+    },
+    "madrylab/gsm8k-platinum:192b70be770e": {
+      "T4": 330,
+      "C2": 320,
+      "C3": 320
+    },
+    "rajpurkar/squad_v2:5ad295d4d7d075001a429afd": {
+      "T4": 36,
+      "C2": 36,
+      "C3": 36
+    },
+    "rajpurkar/squad_v2:5726baf2dd62a815002e8e77": {
+      "T4": 13,
+      "C2": 13,
+      "C3": 13
+    },
+    "madrylab/gsm8k-platinum:082f84cc3fa6": {
+      "T4": 232,
+      "C2": 232,
+      "C3": 233
+    },
+    "rajpurkar/squad_v2:57283f014b864d19001647eb": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 32
+    },
+    "mmlu-redux-2.0:anatomy:89bb00ecfe": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5726a09f708984140094cc3a": {
+      "T4": 10,
+      "C2": 23,
+      "C3": 10
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_119": {
+      "T4": 75,
+      "C2": 75,
+      "C3": 75
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:19332441693": {
+      "T4": 42,
+      "C2": 42,
+      "C3": 42
+    },
+    "allenai/IFBench_test:50": {
+      "T4": 1024,
+      "C2": 208,
+      "C3": 298
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:13695052582": {
+      "T4": 225,
+      "C2": 226,
+      "C3": 194
+    },
+    "rajpurkar/squad_v2:572fdbb004bcaa1900d76ddb": {
+      "T4": 35,
+      "C2": 32,
+      "C3": 37
+    },
+    "rajpurkar/squad_v2:5ad2bb5fd7d075001a42a083": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5a6cb89e4eec6b001a80a643": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:49f8d0444949b6829d661ce8956f4bba": {
+      "T4": 647,
+      "C2": 667,
+      "C3": 658
+    },
+    "rajpurkar/squad_v2:5acf8d4077cf76001a6851f7": {
+      "T4": 63,
+      "C2": 63,
+      "C3": 63
+    },
+    "allenai/WildChat-1M:ea2fcf196a065505d70e810c6afc4fc8": {
+      "T4": 371,
+      "C2": 394,
+      "C3": 401
+    },
+    "hotpotqa/hotpot_qa:5a735e9155429901807db00d": {
+      "T4": 64,
+      "C2": 22,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:college_computer_science:e23e6dacbb": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:4hop1__726391_153080_33897_81096": {
+      "T4": 64,
+      "C2": 58,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:college_chemistry:6742c9d11e": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "allenai/WildChat-1M:aa1ff40d0e6272c448d922d8d2687982": {
+      "T4": 764,
+      "C2": 862,
+      "C3": 988
+    },
+    "allenai/IFBench_test:87": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:7cbfa3a719af711e3f600b28de823803": {
+      "T4": 332,
+      "C2": 280,
+      "C3": 302
+    },
+    "mmlu-redux-2.0:miscellaneous:8fa0fb12f9": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5a838db9e60761001a2eb7ba": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5733f062d058e614000b6633": {
+      "T4": 32,
+      "C2": 11,
+      "C3": 33
+    },
+    "allenai/WildChat-1M:731501c6c23a4a37fb01bd87eafb7843": {
+      "T4": 483,
+      "C2": 533,
+      "C3": 527
+    },
+    "allenai/IFBench_test:116": {
+      "T4": 205,
+      "C2": 164,
+      "C3": 209
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/768.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5728705c2ca10214002da35a": {
+      "T4": 27,
+      "C2": 27,
+      "C3": 27
+    },
+    "rajpurkar/squad_v2:572872dd2ca10214002da37e": {
+      "T4": 9,
+      "C2": 9,
+      "C3": 35
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:14244483521": {
+      "T4": 70,
+      "C2": 70,
+      "C3": 70
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:4257780014": {
+      "T4": 59,
+      "C2": 59,
+      "C3": 59
+    },
+    "allenai/WildChat-1M:741c5b57f73d449e058d25e41ff68b80": {
+      "T4": 1024,
+      "C2": 856,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:67": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:40076354932": {
+      "T4": 96,
+      "C2": 76,
+      "C3": 119
+    },
+    "mmlu-redux-2.0:econometrics:aab37eb955": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:132": {
+      "T4": 276,
+      "C2": 226,
+      "C3": 220
+    },
+    "mmlu-redux-2.0:philosophy:fec962e139": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:693cc88c131673e7173ac229076ddeea": {
+      "T4": 909,
+      "C2": 1009,
+      "C3": 701
+    },
+    "allenai/IFBench_test:115": {
+      "T4": 67,
+      "C2": 67,
+      "C3": 67
+    },
+    "rajpurkar/squad_v2:572872822ca10214002da376": {
+      "T4": 27,
+      "C2": 27,
+      "C3": 27
+    },
+    "rajpurkar/squad_v2:5726f2375951b619008f8311": {
+      "T4": 45,
+      "C2": 45,
+      "C3": 45
+    },
+    "abisee/cnn_dailymail:7302dc6baffcc32badf689cdde2309b810b10a3c": {
+      "T4": 110,
+      "C2": 102,
+      "C3": 102
+    },
+    "mmlu-redux-2.0:anatomy:c4f49377f7": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5adec5055542995534e8c707": {
+      "T4": 63,
+      "C2": 8,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5711488ab654c5140001fc40": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 32
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:24767929483": {
+      "T4": 223,
+      "C2": 223,
+      "C3": 223
+    },
+    "rajpurkar/squad_v2:5a591f773e1742001a15cfa5": {
+      "T4": 28,
+      "C2": 42,
+      "C3": 28
+    },
+    "rajpurkar/squad_v2:572ffc0f947a6a140053cef0": {
+      "T4": 19,
+      "C2": 6,
+      "C3": 6
+    },
+    "allenai/IFBench_test:94": {
+      "T4": 1024,
+      "C2": 200,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:71": {
+      "T4": 184,
+      "C2": 189,
+      "C3": 181
+    },
+    "mmlu-redux-2.0:moral_scenarios:402fbe30c1": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:69": {
+      "T4": 582,
+      "C2": 532,
+      "C3": 705
+    },
+    "mmlu-redux-2.0:us_foreign_policy:e92902158e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "abisee/cnn_dailymail:27ae96b5554d0fa1216494b09fbeedb29b369038": {
+      "T4": 90,
+      "C2": 104,
+      "C3": 103
+    },
+    "mmlu-redux-2.0:nutrition:f52602ee9a": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/2023.json": {
+      "T4": 605,
+      "C2": 589,
+      "C3": 645
+    },
+    "madrylab/gsm8k-platinum:e2144c4b5eed": {
+      "T4": 512,
+      "C2": 300,
+      "C3": 316
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:36477909436": {
+      "T4": 108,
+      "C2": 118,
+      "C3": 108
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_94": {
+      "T4": 52,
+      "C2": 52,
+      "C3": 52
+    },
+    "rajpurkar/squad_v2:5a838a2ee60761001a2eb793": {
+      "T4": 64,
+      "C2": 55,
+      "C3": 55
+    },
+    "rajpurkar/squad_v2:5733cff84776f419006612b6": {
+      "T4": 51,
+      "C2": 54,
+      "C3": 51
+    },
+    "allenai/IFBench_test:61": {
+      "T4": 76,
+      "C2": 76,
+      "C3": 76
+    },
+    "rajpurkar/squad_v2:57268220f1498d1400e8e218": {
+      "T4": 44,
+      "C2": 37,
+      "C3": 37
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1388.json": {
+      "T4": 492,
+      "C2": 490,
+      "C3": 490
+    },
+    "dgslibisey/MuSiQue:3hop2__127483_19639_10557": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:conceptual_physics:d07cdaeb58": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "rajpurkar/squad_v2:5ad56bcd5b96ef001a10ae62": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/IFBench_test:103": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:sociology:7ea5aaccfd": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/826.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:571095a8a58dae1900cd6a79": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 32
+    },
+    "allenai/WildChat-1M:35fcb89855a3ee347327484ab50682f6": {
+      "T4": 610,
+      "C2": 698,
+      "C3": 677
+    },
+    "mmlu-redux-2.0:moral_scenarios:9c51cf6a76": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad3c75a604f3c001a3ff047": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5a57f0ea770dc0001aeefee4": {
+      "T4": 58,
+      "C2": 58,
+      "C3": 58
+    },
+    "rajpurkar/squad_v2:5ad40cdb604f3c001a400092": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "HuggingFaceH4/MATH-500:test/precalculus/499.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5a25a709ef59cd001a623c0f": {
+      "T4": 48,
+      "C2": 45,
+      "C3": 46
+    },
+    "rajpurkar/squad_v2:5a839654e60761001a2eb7f5": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:machine_learning:f251eeb071": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:572941273f37b319004781b1": {
+      "T4": 12,
+      "C2": 12,
+      "C3": 12
+    },
+    "mmlu-redux-2.0:high_school_psychology:8afd3a3874": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/1000.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "madrylab/gsm8k-platinum:edbe49364404": {
+      "T4": 460,
+      "C2": 399,
+      "C3": 486
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:25745518466": {
+      "T4": 53,
+      "C2": 53,
+      "C3": 32
+    },
+    "mmlu-redux-2.0:high_school_chemistry:8f1349530d": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5a1c6d30b4fb5d0018714623": {
+      "T4": 31,
+      "C2": 31,
+      "C3": 29
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/13.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:57283c464b864d19001647c8": {
+      "T4": 26,
+      "C2": 26,
+      "C3": 26
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/134.json": {
+      "T4": 470,
+      "C2": 437,
+      "C3": 751
+    },
+    "madrylab/gsm8k-platinum:6061e715cb04": {
+      "T4": 221,
+      "C2": 284,
+      "C3": 285
+    },
+    "rajpurkar/squad_v2:5a3e495c378766001a002549": {
+      "T4": 21,
+      "C2": 21,
+      "C3": 21
+    },
+    "madrylab/gsm8k-platinum:57cc2544481f": {
+      "T4": 332,
+      "C2": 319,
+      "C3": 332
+    },
+    "mmlu-redux-2.0:professional_accounting:6d146381dc": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5730285a04bcaa1900d77270": {
+      "T4": 29,
+      "C2": 38,
+      "C3": 29
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:9466325468": {
+      "T4": 37,
+      "C2": 37,
+      "C3": 37
+    },
+    "mmlu-redux-2.0:human_sexuality:db0498c790": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:03a26567c5e025404377c35a38754080": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:72916176664": {
+      "T4": 379,
+      "C2": 417,
+      "C3": 366
+    },
+    "rajpurkar/squad_v2:5a592d703e1742001a15cfeb": {
+      "T4": 50,
+      "C2": 50,
+      "C3": 50
+    },
+    "rajpurkar/squad_v2:5a665338846392001a1e1acb": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:5729e2316aef0514001550c6": {
+      "T4": 26,
+      "C2": 26,
+      "C3": 25
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:10444209470": {
+      "T4": 75,
+      "C2": 75,
+      "C3": 134
+    },
+    "rajpurkar/squad_v2:5a82025a31013a001a3350b7": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "dgslibisey/MuSiQue:4hop3__31333_29339_508306_70744": {
+      "T4": 37,
+      "C2": 3,
+      "C3": 3
+    },
+    "mmlu-redux-2.0:electrical_engineering:486bc44c1e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad4bea25b96ef001a109ef9": {
+      "T4": 63,
+      "C2": 63,
+      "C3": 32
+    },
+    "rajpurkar/squad_v2:57115b2850c2381900b54a81": {
+      "T4": 38,
+      "C2": 38,
+      "C3": 38
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:7091524597": {
+      "T4": 190,
+      "C2": 244,
+      "C3": 181
+    },
+    "allenai/IFBench_test:44": {
+      "T4": 134,
+      "C2": 157,
+      "C3": 141
+    },
+    "dgslibisey/MuSiQue:2hop__754021_20057": {
+      "T4": 4,
+      "C2": 4,
+      "C3": 4
+    },
+    "rajpurkar/squad_v2:5ad267e2d7d075001a429249": {
+      "T4": 4,
+      "C2": 9,
+      "C3": 9
+    },
+    "rajpurkar/squad_v2:5ad248e0d7d075001a428b82": {
+      "T4": 35,
+      "C2": 35,
+      "C3": 35
+    },
+    "allenai/WildChat-1M:c5e11012344cc2fb13e896ef37e470fc": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 894
+    },
+    "rajpurkar/squad_v2:57115b8b50c2381900b54a8d": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 49
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/2058.json": {
+      "T4": 770,
+      "C2": 832,
+      "C3": 793
+    },
+    "mmlu-redux-2.0:world_religions:2e2b2ce5fb": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:572fdd03a23a5019007fca9f": {
+      "T4": 64,
+      "C2": 9,
+      "C3": 9
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_135": {
+      "T4": 37,
+      "C2": 37,
+      "C3": 37
+    },
+    "dgslibisey/MuSiQue:3hop1__49610_89752_75165": {
+      "T4": 64,
+      "C2": 49,
+      "C3": 55
+    },
+    "mmlu-redux-2.0:abstract_algebra:515b1cf95d": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:654dce845d9fd1aea442f7c72ad4ac88": {
+      "T4": 266,
+      "C2": 165,
+      "C3": 168
+    },
+    "hotpotqa/hotpot_qa:5a7fa48c5542994857a7679a": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:3c7713b49aede66d3cdcde217fbf7597": {
+      "T4": 841,
+      "C2": 1013,
+      "C3": 1007
+    },
+    "allenai/IFBench_test:178": {
+      "T4": 99,
+      "C2": 99,
+      "C3": 99
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_170": {
+      "T4": 42,
+      "C2": 42,
+      "C3": 42
+    },
+    "mmlu-redux-2.0:college_medicine:41097cbac4": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "hotpotqa/hotpot_qa:5ae765185542995703ce8c0f": {
+      "T4": 5,
+      "C2": 5,
+      "C3": 5
+    },
+    "mmlu-redux-2.0:high_school_chemistry:ac2fdad159": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:57300c67947a6a140053cff1": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "mmlu-redux-2.0:human_aging:9be419b7cf": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:29006638203": {
+      "T4": 237,
+      "C2": 233,
+      "C3": 237
+    },
+    "madrylab/gsm8k-platinum:77fbc551f661": {
+      "T4": 197,
+      "C2": 197,
+      "C3": 198
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:12695984016": {
+      "T4": 145,
+      "C2": 213,
+      "C3": 241
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:12283405048": {
+      "T4": 207,
+      "C2": 192,
+      "C3": 192
+    },
+    "abisee/cnn_dailymail:c894a7cc6478d8fa31e922be4c7d0744b3f1e149": {
+      "T4": 102,
+      "C2": 109,
+      "C3": 102
+    },
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/23957.json": {
+      "T4": 623,
+      "C2": 743,
+      "C3": 602
+    },
+    "madrylab/gsm8k-platinum:1c16408a99da": {
+      "T4": 370,
+      "C2": 308,
+      "C3": 308
+    },
+    "rajpurkar/squad_v2:5ad3afa9604f3c001a3fec89": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:0b57c35075bdd810e585cf1457e61d1a": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:395015751c37a48aa05b0415fa8d1ed8": {
+      "T4": 826,
+      "C2": 974,
+      "C3": 902
+    },
+    "abisee/cnn_dailymail:238caf9342942ae1ff6cddfe199c2e44ac887895": {
+      "T4": 110,
+      "C2": 102,
+      "C3": 100
+    },
+    "hotpotqa/hotpot_qa:5a8c8502554299585d9e36d0": {
+      "T4": 59,
+      "C2": 59,
+      "C3": 59
+    },
+    "mmlu-redux-2.0:logical_fallacies:8fc54d7731": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:14509803289": {
+      "T4": 333,
+      "C2": 422,
+      "C3": 329
+    },
+    "rajpurkar/squad_v2:571cc8815efbb31900334dee": {
+      "T4": 48,
+      "C2": 22,
+      "C3": 22
+    },
+    "allenai/WildChat-1M:8693bd1517f096e549e6da21486acd91": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5705eb3375f01819005e7767": {
+      "T4": 43,
+      "C2": 43,
+      "C3": 56
+    },
+    "allenai/IFBench_test:88": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:4c2f9a84430cd710a8a01f9befd44cb2": {
+      "T4": 211,
+      "C2": 234,
+      "C3": 173
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/1055.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "hotpotqa/hotpot_qa:5ab2bc6b554299545a2cfa40": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "rajpurkar/squad_v2:5ad044f077cf76001a686f59": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/IFBench_test:231": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:216": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:30066300211": {
+      "T4": 127,
+      "C2": 127,
+      "C3": 127
+    },
+    "abisee/cnn_dailymail:dea91b8a41ae327e8682c9347a91335c43854479": {
+      "T4": 121,
+      "C2": 116,
+      "C3": 174
+    },
+    "madrylab/gsm8k-platinum:da28b6973a4e": {
+      "T4": 341,
+      "C2": 435,
+      "C3": 467
+    },
+    "rajpurkar/squad_v2:57332c1e4776f4190066073b": {
+      "T4": 41,
+      "C2": 53,
+      "C3": 41
+    },
+    "rajpurkar/squad_v2:5725c071271a42140099d127": {
+      "T4": 33,
+      "C2": 33,
+      "C3": 41
+    },
+    "mmlu-redux-2.0:high_school_chemistry:3160b03aca": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "dgslibisey/MuSiQue:2hop__93230_319887": {
+      "T4": 53,
+      "C2": 15,
+      "C3": 53
+    },
+    "mmlu-redux-2.0:college_physics:477906da9a": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "allenai/WildChat-1M:666367e8f620efdfee6c5ebe2bddb245": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/IFBench_test:86": {
+      "T4": 318,
+      "C2": 1024,
+      "C3": 320
+    },
+    "mmlu-redux-2.0:college_mathematics:199f0dea79": {
+      "T4": 8,
+      "C2": 8,
+      "C3": 8
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/2037.json": {
+      "T4": 1024,
+      "C2": 661,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5725bcb6271a42140099d0eb": {
+      "T4": 38,
+      "C2": 7,
+      "C3": 7
+    },
+    "rajpurkar/squad_v2:573383d0d058e614000b5c37": {
+      "T4": 6,
+      "C2": 6,
+      "C3": 6
+    },
+    "rajpurkar/squad_v2:5725be0f271a42140099d11a": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 32
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_3": {
+      "T4": 33,
+      "C2": 33,
+      "C3": 33
+    },
+    "mmlu-redux-2.0:global_facts:be55c7888e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_physics:024291dad1": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "mmlu-redux-2.0:jurisprudence:4acc39d24e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:495ea7f19a18c9dc9251cd5203234268": {
+      "T4": 940,
+      "C2": 790,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:electrical_engineering:32b2a12849": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:5c8de3665ec5": {
+      "T4": 320,
+      "C2": 320,
+      "C3": 327
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/795.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 718
+    },
+    "mmlu-redux-2.0:anatomy:841cce9516": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:high_school_statistics:37fb261547": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/IFBench_test:171": {
+      "T4": 817,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "mmlu-redux-2.0:world_religions:5bd43b2ef7": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:17662673119": {
+      "T4": 159,
+      "C2": 128,
+      "C3": 133
+    },
+    "mmlu-redux-2.0:international_law:1cb5eda1bd": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad0394877cf76001a686e56": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:college_chemistry:044c590599": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "mmlu-redux-2.0:college_medicine:4808e7a38e": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_77": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 32
+    },
+    "mmlu-redux-2.0:professional_medicine:5fbb326070": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "HuggingFaceH4/MATH-500:test/algebra/853.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "hotpotqa/hotpot_qa:5a7f1e805542993067513640": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "rajpurkar/squad_v2:572807802ca10214002d9bfb": {
+      "T4": 7,
+      "C2": 53,
+      "C3": 7
+    },
+    "allenai/WildChat-1M:2034e9cf34c3a17f78c3bb23fb432230": {
+      "T4": 849,
+      "C2": 673,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:5725cc38ec44d21400f3d5bb": {
+      "T4": 9,
+      "C2": 9,
+      "C3": 9
+    },
+    "rajpurkar/squad_v2:5ad2647bd7d075001a429156": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "hotpotqa/hotpot_qa:5a7b68525542997c3ec97151": {
+      "T4": 45,
+      "C2": 45,
+      "C3": 45
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/846.json": {
+      "T4": 439,
+      "C2": 433,
+      "C3": 462
+    },
+    "rajpurkar/squad_v2:5acfef1b77cf76001a68657b": {
+      "T4": 41,
+      "C2": 40,
+      "C3": 41
+    },
+    "allenai/IFBench_test:111": {
+      "T4": 430,
+      "C2": 451,
+      "C3": 466
+    },
+    "madrylab/gsm8k-platinum:df95977f6f49": {
+      "T4": 280,
+      "C2": 293,
+      "C3": 275
+    },
+    "mmlu-redux-2.0:global_facts:1c5715429f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:57265c10f1498d1400e8dd37": {
+      "T4": 47,
+      "C2": 47,
+      "C3": 47
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:19830982745": {
+      "T4": 346,
+      "C2": 194,
+      "C3": 215
+    },
+    "rajpurkar/squad_v2:5706074552bb8914006897d8": {
+      "T4": 14,
+      "C2": 14,
+      "C3": 14
+    },
+    "rajpurkar/squad_v2:573312fcd058e614000b56e8": {
+      "T4": 18,
+      "C2": 64,
+      "C3": 18
+    },
+    "allenai/WildChat-1M:913d9c318ce5bd754012f9711e5e5326": {
+      "T4": 1024,
+      "C2": 920,
+      "C3": 804
+    },
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/377.json": {
+      "T4": 1024,
+      "C2": 823,
+      "C3": 756
+    },
+    "rajpurkar/squad_v2:573330444776f41900660759": {
+      "T4": 50,
+      "C2": 50,
+      "C3": 51
+    },
+    "rajpurkar/squad_v2:57265642f1498d1400e8dc68": {
+      "T4": 44,
+      "C2": 44,
+      "C3": 41
+    },
+    "madrylab/gsm8k-platinum:185cc22a3f0a": {
+      "T4": 172,
+      "C2": 141,
+      "C3": 172
+    },
+    "rajpurkar/squad_v2:571a52cb4faf5e1900b8a96a": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "allenai/WildChat-1M:2ea5e8a63bb136e9ac60dc478308b8d0": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "HuggingFaceH4/MATH-500:test/counting_and_probability/1114.json": {
+      "T4": 753,
+      "C2": 742,
+      "C3": 924
+    },
+    "rajpurkar/squad_v2:5ad0327377cf76001a686e07": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "mmlu-redux-2.0:high_school_geography:8426b39f1f": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "madrylab/gsm8k-platinum:2c6abaf1a7ee": {
+      "T4": 291,
+      "C2": 222,
+      "C3": 206
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:37155641528": {
+      "T4": 259,
+      "C2": 245,
+      "C3": 512
+    },
+    "dgslibisey/MuSiQue:2hop__90773_715759": {
+      "T4": 22,
+      "C2": 20,
+      "C3": 20
+    },
+    "mmlu-redux-2.0:professional_law:054a8a69ce": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "gorilla-llm/BFCL_v3_simple:simple_195": {
+      "T4": 45,
+      "C2": 45,
+      "C3": 45
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:16366106902": {
+      "T4": 153,
+      "C2": 112,
+      "C3": 152
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:22852772316": {
+      "T4": 161,
+      "C2": 149,
+      "C3": 161
+    },
+    "rajpurkar/squad_v2:5a6ce6b54eec6b001a80a6a4": {
+      "T4": 47,
+      "C2": 47,
+      "C3": 47
+    },
+    "allenai/WildChat-1M:f3a46abb1a864364f88a78eff9be0691": {
+      "T4": 123,
+      "C2": 159,
+      "C3": 132
+    },
+    "mmlu-redux-2.0:high_school_microeconomics:7b85cf11e5": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "allenai/WildChat-1M:ca6a78ad93c650538c39293cf35b1a22": {
+      "T4": 172,
+      "C2": 177,
+      "C3": 195
+    },
+    "mmlu-redux-2.0:high_school_mathematics:a35fc2f4f5": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5ad258b4d7d075001a428ddc": {
+      "T4": 59,
+      "C2": 59,
+      "C3": 64
+    },
+    "madrylab/gsm8k-platinum:584c9b9edbd9": {
+      "T4": 261,
+      "C2": 258,
+      "C3": 258
+    },
+    "allenai/WildChat-1M:bf589d103f9e0b6ceb826d7cc704de50": {
+      "T4": 419,
+      "C2": 560,
+      "C3": 517
+    },
+    "madrylab/gsm8k-platinum:22da07d3121a": {
+      "T4": 512,
+      "C2": 375,
+      "C3": 359
+    },
+    "HuggingFaceH4/MATH-500:test/number_theory/847.json": {
+      "T4": 405,
+      "C2": 468,
+      "C3": 462
+    },
+    "mmlu-redux-2.0:nutrition:929476ab0b": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:5725fabc89a1e219009ac12a": {
+      "T4": 32,
+      "C2": 32,
+      "C3": 32
+    },
+    "madrylab/gsm8k-platinum:a1e97907dfd7": {
+      "T4": 381,
+      "C2": 431,
+      "C3": 403
+    },
+    "allenai/WildChat-1M:aa8564451cdda10e7fd32be151613743": {
+      "T4": 581,
+      "C2": 1024,
+      "C3": 779
+    },
+    "HuggingFaceH4/MATH-500:test/geometry/434.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "allenai/WildChat-1M:7a702bf69091371238c9b627f8aec4db": {
+      "T4": 1010,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:22695497587": {
+      "T4": 155,
+      "C2": 115,
+      "C3": 115
+    },
+    "allenai/IFBench_test:57": {
+      "T4": 598,
+      "C2": 202,
+      "C3": 459
+    },
+    "allenai/WildChat-1M:7ba9ccb350dc589c6c32feed580689b3": {
+      "T4": 452,
+      "C2": 489,
+      "C3": 459
+    },
+    "mmlu-redux-2.0:medical_genetics:7c9f60af23": {
+      "T4": 2,
+      "C2": 2,
+      "C3": 2
+    },
+    "rajpurkar/squad_v2:56e16182e3433e1400422e2a": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 64
+    },
+    "hotpotqa/hotpot_qa:5ab29b07554299194fa93440": {
+      "T4": 64,
+      "C2": 64,
+      "C3": 42
+    },
+    "allenai/IFBench_test:270": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "madrylab/gsm8k-platinum:c168bd7a7ad7": {
+      "T4": 354,
+      "C2": 408,
+      "C3": 342
+    },
+    "HuggingFaceH4/MATH-500:test/intermediate_algebra/894.json": {
+      "T4": 1024,
+      "C2": 1024,
+      "C3": 1024
+    },
+    "rajpurkar/squad_v2:57293bc91d0469140077919f": {
+      "T4": 47,
+      "C2": 48,
+      "C3": 48
+    },
+    "OpenCoder-LLM/opc-sft-stage2:educational_instruct:30697568314": {
+      "T4": 465,
+      "C2": 370,
+      "C3": 457
+    },
+    "abisee/cnn_dailymail:4be279326e44412e1315f4cfd066976652788565": {
+      "T4": 150,
+      "C2": 150,
+      "C3": 121
+    },
+    "abisee/cnn_dailymail:708dd3f80b57970e265ae0a5f1512bdce7169b8c": {
+      "T4": 192,
+      "C2": 128,
+      "C3": 191
+    },
+    "HuggingFaceH4/MATH-500:test/prealgebra/1742.json": {
+      "T4": 560,
+      "C2": 646,
+      "C3": 686
+    },
+    "allenai/IFBench_test:172": {
+      "T4": 285,
+      "C2": 289,
+      "C3": 204
+    },
+    "dgslibisey/MuSiQue:2hop__569582_304416": {
+      "T4": 3,
+      "C2": 3,
+      "C3": 3
+    },
+    "rajpurkar/squad_v2:57302faa04bcaa1900d77314": {
+      "T4": 32,
+      "C2": 5,
+      "C3": 39
+    }
+  }
+}
