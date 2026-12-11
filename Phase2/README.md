@@ -3,6 +3,7 @@
 Code, frozen inputs and raw request logs for the Phase 2 report,
 [`report/final_report.pdf`](report/final_report.pdf) (source: [`report/final_report.tex`](report/final_report.tex)).
 CSE 291A, Fall 2026, Option 3: adaptive routing across heterogeneous machines.
+Project page: [RO-S Device Routing](https://claude.ai/artifact/3QJeGdPcaEaC45PpxNYQGn).
 
 A small LLM is often served by unequal devices (CPUs, fractional GPUs, full GPUs) that run the same
 weights at very different speeds. RO-S is the router in front of such a fleet. It keeps one queue per
