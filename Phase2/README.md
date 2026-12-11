@@ -1,7 +1,6 @@
 # RO-S: Rollout with Sequencing for Routing Requests on Heterogeneous LLM Serving Fleets
 
-Code, frozen inputs and raw request logs for the Phase 2 report,
-[`report/final_report.pdf`](report/final_report.pdf) (source: [`report/final_report.tex`](report/final_report.tex)).
+Code, frozen inputs and raw request logs for the Phase 2 report.
 CSE 291A, Fall 2026, Option 3: adaptive routing across heterogeneous machines.
 Project page: [RO-S Device Routing](https://claude.ai/artifact/3QJeGdPcaEaC45PpxNYQGn).
 
@@ -74,9 +73,6 @@ minutes each on a 16-core machine.
 | Table 21 (heavier load) | `scripts/simulation/run_load_stress.sh results/simulation/load-stress "1223 1231" "ect-embed ro-g ro-s"` | `results/simulation/load-stress/` |
 | Appendix G (staged churn, six devices) | `scripts/simulation/run_staged_churn.sh results/simulation/staged-churn "1237 1249" "ect-embed ro-g ro-s"` | `results/simulation/staged-churn/` |
 
-The report itself builds with the NeurIPS 2025 style file (`neurips_2025.sty`, not included):
-`cd report && tectonic final_report.tex` or `latexmk -pdf final_report.tex`.
-
 Simulation tables report the median over cells (4 folds × 2 seeds × loads × steady/bursty arrivals);
 each JSON keeps every cell in `rows`.
 
@@ -129,7 +125,6 @@ ros/                 the method and everything needed to run and evaluate it
 scripts/             setup/ (devices), physical/ (fixed, join, leave), simulation/ (studies)
 data/                frozen inputs and the request pool; see data/README.md
 results/             physical/<fleet>/<scenario>/<method>/ (raw logs), simulation/, and the analysis JSON files
-report/              final report (.tex and .pdf)
 docs/                objective, ablation notes, novelty, experiment log
 tests/               unit tests
 deploy/, harness/, router/

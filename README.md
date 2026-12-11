@@ -9,18 +9,16 @@ already waited. On real AWS fleets it lowers p95 latency by 9–18% against earl
 routing and by 20–22% against a GoodServe adaptation.
 
 - **Project page:** [RO-S Device Routing](https://claude.ai/artifact/3QJeGdPcaEaC45PpxNYQGn)
-- **Final report:** [`Phase2/report/final_report.pdf`](Phase2/report/final_report.pdf)
-- **Code, data, raw logs and how to reproduce every table:** [`Phase2/README.md`](Phase2/README.md)
-- **Phase 1 report:** [`Phase1/report/phase1_report.pdf`](Phase1/report/phase1_report.pdf);
-  results in [`Phase1/results/findings.md`](Phase1/results/findings.md) and [`Phase1/results/results.md`](Phase1/results/results.md)
+- **Code, data, raw logs and how to reproduce every result:** [`Phase2/README.md`](Phase2/README.md)
+- **Phase 1 results:** [`Phase1/results/findings.md`](Phase1/results/findings.md) and [`Phase1/results/results.md`](Phase1/results/results.md)
 - **Single-node measurements of the first fleet:** [`results/README.md`](results/README.md)
 - **Related work:** [`reference/README.md`](reference/README.md)
 
 ## Repository
 
 ```
-Phase1/      measurement study on one machine: report, harness, results (layout below)
-Phase2/      RO-S: router, simulator, frozen data, raw logs of every run, final report
+Phase1/      measurement study on one machine: harness and results (layout below)
+Phase2/      RO-S: router, simulator, frozen data and raw logs of every run
 results/     per-node endpoint measurements and first router baselines (start of Phase 2)
 reference/   related work and usable benchmarks
 ```
@@ -41,7 +39,6 @@ reference/   related work and usable benchmarks
 reference/                 # related work and usable benchmarks
 Phase1/
   req.txt                  # course requirements
-  report/                  # Phase 1 report (.tex and .pdf)
   configs/                 # model architecture configs and device specs for cost estimation
   harness/                 # measurement code (see below)
   data/                    # GSM8K sample and generated chart images
@@ -72,14 +69,7 @@ Phase1/run_all.sh
 | `analyze.py` | Writes `results/summary/`, `results/figures/`, and `results/results.md` |
 | `theory.py` | Config-only roofline estimates of prefill, decode, memory, and load time |
 | `compare_theory.py` | Compares those estimates with the measurements; writes `results/theory.md` |
-| `report_tables.py` | Writes the report's Appendix B tables (`report/tables/`) from `results/summary/` |
-
-## Building the Phase 1 report
-
-```bash
-cd Phase1/report
-latexmk -pdf phase1_report.tex
-```
+| `report_tables.py` | Writes LaTeX tables of the E1/E5 results (`report/tables/`) from `results/summary/` |
 
 ## Timeline
 

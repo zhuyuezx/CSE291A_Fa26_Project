@@ -33,3 +33,7 @@ models/
 # Local only
 sites/
 reference/device-routing-literature.md
+
+# Reports are kept out of the repository
+Phase1/report/
+Phase2/report/
