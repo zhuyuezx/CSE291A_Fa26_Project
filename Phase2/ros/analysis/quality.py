@@ -175,9 +175,11 @@ def main():
         if entry:
             per_run[key] = {"label": label, "methods": entry}
 
-    # 2. per device pair over every logged answer
+    # 2. per device pair over every logged answer of the valid runs
     answers = defaultdict(dict)                   # workload -> device -> score
     for path in sorted(PHYSICAL.glob("*/*/*/attempt-*/requests.json")):
+        if (path.parents[2] / "INVALID.md").exists():
+            continue
         for r in json.loads(path.read_text(encoding="utf-8"))["requests"]:
             if r.get("ok") and r["workload"] in pool and r.get("endpoint"):
                 answers[r["workload"]].setdefault(r["endpoint"], score(pool[r["workload"]], r["response_text"]))
