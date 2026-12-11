@@ -1,8 +1,10 @@
 # RO-S: Rollout with Sequencing for Routing Requests on Heterogeneous LLM Serving Fleets
 
-Code, frozen inputs and raw request logs for the Phase 2 report.
+Jason Zhu, Hanyu Li, Mengyao Ma, Zavier Zhao, Fengfei Yu (UC San Diego)
+
+Code, frozen inputs and raw request logs for the paper.
 CSE 291A, Fall 2026, Option 3: adaptive routing across heterogeneous machines.
-Project page: [RO-S Device Routing](https://claude.ai/artifact/3QJeGdPcaEaC45PpxNYQGn).
+Project page and paper (PDF): [RO-S Device Routing](https://claude.ai/artifact/3QJeGdPcaEaC45PpxNYQGn).
 
 A small LLM is often served by unequal devices (CPUs, fractional GPUs, full GPUs) that run the same
 weights at very different speeds. RO-S is the router in front of such a fleet. It keeps one queue per
@@ -38,9 +40,9 @@ Goodput is requests per second that finish within the 25 s SLO.
 - When a device leaves mid-run (GPU fleet), RO-S has the lowest p95 of all methods (96.3 s against
   105.5 s for ECT, separable).
 - Weak cases: RO-S does not lower p95 on six real devices, and is 4% worse than ECT when a CPU leaves
-  the mixed fleet (the report traces this to length prediction on the slow CPU).
+  the mixed fleet (the paper traces this to length prediction on the slow CPU).
 
-The full tables, including p50, p99, mean, SLO share and every run, are in the report.
+The full tables, including p50, p99, mean, SLO share and every run, are in the paper.
 
 ## Setup
 
@@ -54,13 +56,13 @@ python -m pytest tests            # 19 unit tests, under 1 s
 `ros/live/client.py` and `ros/prep/make_plan.py` import two helpers from `../Phase1/harness`
 (the prompt builder and the arrival generator), so keep the repository layout as is.
 
-## Reproducing the report
+## Reproducing the paper
 
-Every number in the report is computed from files in this folder. The analysis commands read the raw
+Every number in the paper is computed from files in this folder. The analysis commands read the raw
 request logs in `results/physical/` and take seconds to minutes; the simulation scripts take a few
 minutes each on a 16-core machine.
 
-| Report | Command | Output |
+| Paper | Command | Output |
 |---|---|---|
 | Table 3 (fixed fleets), Table 4 (churn), Tables 16–18 (all hardware runs) | `python -m ros.analysis.main_table` | `results/main-table.json` |
 | Figures 2 and 3 | `python -m ros.analysis.figures` | `results/figures.json` |
@@ -84,7 +86,7 @@ A physical run needs, on AWS:
   llama.cpp build and model file);
 - an embedding server on one GPU (the GPU setup script writes `~/fengfei-gpu-setup/embed-server.sh`);
 - a speed probe per device (`python -m ros.live.anchor`);
-- a plan and a bundle (`ros.prep.make_plan`, `ros.prep.make_bundle`). The ones used in the report are
+- a plan and a bundle (`ros.prep.make_plan`, `ros.prep.make_bundle`). The ones used in the paper are
   in `data/plans/` and `data/bundles/`.
 
 Then, for example:
@@ -102,7 +104,7 @@ bundles. Fleet definitions are in `scripts/physical/fleets.sh`.
 
 ## Method ids
 
-| Id | Report name |
+| Id | Paper name |
 |---|---|
 | `ro-s` | RO-S |
 | `ro-g` | RO-S w/o insertion (rollout only) |

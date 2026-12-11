@@ -8,7 +8,7 @@ sampled future arrivals and picks the queue position with a cost that protects r
 already waited. On real AWS fleets it lowers p95 latency by 9–18% against earliest-completion-time
 routing and by 20–22% against a GoodServe adaptation.
 
-- **Project page:** [RO-S Device Routing](https://claude.ai/artifact/3QJeGdPcaEaC45PpxNYQGn)
+- **Project page and paper (PDF):** [RO-S Device Routing](https://claude.ai/artifact/3QJeGdPcaEaC45PpxNYQGn)
 - **Code, data, raw logs and how to reproduce every result:** [`Phase2/README.md`](Phase2/README.md)
 - **Phase 1 results:** [`Phase1/results/findings.md`](Phase1/results/findings.md) and [`Phase1/results/results.md`](Phase1/results/results.md)
 - **Single-node measurements of the first fleet:** [`results/README.md`](results/README.md)
